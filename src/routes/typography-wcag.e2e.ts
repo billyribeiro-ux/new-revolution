@@ -71,6 +71,11 @@ test.describe('Enterprise Typography & WCAG 2.2 AA Verification', () => {
 			expect(overflowAt320, `${route} overflows horizontally at 320px`).toBe(false);
 
 			// 2. WCAG 1.4.4: 200% root font-size preference (32px root at 1280px desktop)
+			// Start the resize after the shared navbar has mounted its text-fit observer.
+			await expect(page.locator('.nav-shell')).toHaveAttribute(
+				'style',
+				/--navigation-menu-height:/
+			);
 			await page.setViewportSize({ width: 1280, height: 900 });
 			const baseH1Size = await page
 				.locator('h1')

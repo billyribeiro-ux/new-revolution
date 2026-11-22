@@ -48,7 +48,7 @@
 				<a
 					class="brand"
 					href={resolve('/')}
-					aria-label="{BRAND.name} homepage"
+					aria-label="{BRAND.name} {BRAND.navTagline} homepage"
 					onclick={(e) => handleClick('/', 'top', e)}
 				>
 					<span class="brand-logo-wrap">

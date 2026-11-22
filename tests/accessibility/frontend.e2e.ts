@@ -87,7 +87,7 @@ for (const [browserName, browserType] of Object.entries({ chromium, firefox, web
 test('axe detects the original defects and ignores hidden decorative icons', async ({ page }) => {
 	await page.setContent(`<!doctype html><html lang="en"><head><title>Accessibility control</title></head>
 		<body><main><h1>Accessibility control</h1><svg role="img"><path d="M0 0h10v10z"/></svg>
-		<div id="scroll" style="width:100px;overflow:auto"><p style="width:600px">Wide content</p></div>
+		<div id="scroll" style="width:100px;overflow:auto"><p style="white-space:nowrap">Wide content that requires horizontal scrolling</p></div>
 		<div hidden><button></button></div></main></body></html>`);
 	const before = await auditAccessibility(page);
 	expect(before.violations.map((v) => v.id)).toEqual(

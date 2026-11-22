@@ -1,6 +1,7 @@
 # Master Engineering, Content & Launch Roadmap (`todo.md`)
 
-**Last Updated:** November 16, 2026 · **Branch:** `main`  
+**Last Updated:** November 22, 2026 · **Branch:** `main`
+
 **Verification Rule:** Check a box (`[x]`) **only** when backed by reproducible code, passing `pnpm` verification gates ([`docs/VITE_PLUS_WORKFLOW.md`](docs/VITE_PLUS_WORKFLOW.md)), and (for production/Search Console items) live HTTP/console proof. Temporary placeholders and feature gates are tracked in [`docs/TEMPORARY.md`](docs/TEMPORARY.md).
 
 ---
@@ -176,7 +177,7 @@ Tracked from the November 15 SEO audit (`docs/seo/audit/2026-11-15/`), [`docs/TE
 
 - [ ] **Documentation cleanup and SSOT rebuild:** Preserve unfinished implementation requirements and the owner-selected essential files, inventory stale or duplicated guidance and local agent artifacts, then rebuild one consistent set of project rules. The owner deferred this work until the next session.
 - [ ] **Warning-free production packaging:** Resolve the existing Vercel adapter optional-dependency tracing warning block through an approved dependency/toolchain plan. Current builds and native runtime checks pass, while the packaging warning remains visible.
-- [ ] **Intermittent enlarged-text reflow check:** Investigate the `/blog` 200% root-font overflow detected once in a concurrent full E2E run. The unchanged targeted rerun and final full rerun passed; retain the original failure and passing traces under `/private/tmp/rtp-micro-polish-gate/`.
+- [x] **Enlarged-text navigation reflow.** A delayed-hydration browser control reproduced the overflow at a 200% default font size. The navbar now uses the browser font preference when choosing its initial layout. The test waits for the text-fit observer before simulating a root-size change and retains the immediate 320px reflow assertion. The original November 16 evidence is under `/private/tmp/rtp-micro-polish-gate/`.
 - [ ] **Enlarged-text TOC rail:** Correct the existing horizontal displacement when the root font is programmatically doubled at a 1920px viewport. Vertical scrolling is bounded, while the external rail can move left of the viewport.
 - [ ] **Deep-reading initial TOC selection:** Preserve the exact active section before hydration on deep saved-position reloads. The top-of-page initial active-row fade is repaired, while a deep reload can initially identify the first section before calculating the current section.
 - [ ] **Hosted performance acceptance:** Verify the requested sub-100ms hosted article TTFB after deployment. The retained existing-deployment CDN HIT samples measured 121.25–122.28ms.

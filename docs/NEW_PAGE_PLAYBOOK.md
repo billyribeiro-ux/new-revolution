@@ -33,7 +33,7 @@ Before writing a single line of code:
    - **Archetype B Data Hub:** `src/routes/resources/etf-stocks-list/` + `src/lib/data/etf-stocks-list.ts`.
 3. **Run Svelte MCP First (Mandatory):**
    - Call `list-sections`, then `get-documentation` for all relevant Svelte 5 / SvelteKit sections (`$props`, `$state`, `$derived`, `snippet`, `@render`, `class`, `scoped-styles`, `kit/seo`, `kit/$app-paths`).
-   - After authoring/editing any `.svelte` or `.svelte.ts` file, run `svelte-autofixer` (`desired_svelte_version: "5.57.3"`) until **zero issues and zero suggestions** remain.
+   - After authoring/editing any `.svelte` or `.svelte.ts` file, run `svelte-autofixer` (`desired_svelte_version: "5.59.1"`) until **zero issues and zero suggestions** remain.
 
 ---
 
@@ -211,7 +211,7 @@ pnpm exec playwright test
 
 ### 5.3 Runtime & Visual Proof Checklist
 
-- [ ] `svelte-autofixer` (`5.57.3`) returned `0` issues and `0` suggestions on every touched `.svelte` / `.svelte.ts` file.
+- [ ] `svelte-autofixer` (`5.59.1`) returned `0` issues and `0` suggestions on every touched `.svelte` / `.svelte.ts` file.
 - [ ] `pnpm check:pages` passes all `99`+ prerendered contracts (`1` `<h1>`, valid `.skip` link, `https://www.revolutiontradingpros.com` canonical or clean `noindex` without canonical, valid JSON-LD).
 - [ ] Zero horizontal overflow (`scrollWidth <= clientWidth`) across `320px`, `375px`, `768px`, `1024px`, `1280px`, `1440px`, `1536px`, and `1920px`, and under `200%` root font scaling (`32px`).
 - [ ] Zero literal font-family names, zero `<link as="font">` tags, zero navigable `#fragment` links, zero `outline: none` without `:focus-visible`, and zero legacy $25k PDT claims.

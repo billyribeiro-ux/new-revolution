@@ -2,13 +2,14 @@ import { expect, test, type Page } from '@playwright/test';
 
 /*
  * Admin shell coherence: every admin page names itself (tab title, history, route announcements),
- * stays private (noindex) without inheriting the marketing meta, the editor has a heading, and
- * checkboxes meet WCAG 2.2 SC 2.5.8 (24x24 CSS px).
+ * stays private (noindex), declares a self-canonical, and keeps its metadata separate from marketing pages.
+ * The editor has a heading and checkboxes meet WCAG 2.2 SC 2.5.8 (24x24 CSS px).
  * Needs E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD and a seeded admin (docs/ADMIN_AND_OPS.md §2).
  * One login for the file: login is rate limited to 10 per email per 15 minutes.
  */
 const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL;
 const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD;
+const SITE_ORIGIN = 'https://www.revolutiontradingpros.com';
 test.skip(
 	!ADMIN_EMAIL || !ADMIN_PASSWORD,
 	'Set E2E_ADMIN_EMAIL and E2E_ADMIN_PASSWORD (seed: pnpm db:seed-admin, docs/ADMIN_AND_OPS.md §2).'
@@ -46,8 +47,9 @@ test.describe('Admin shell', () => {
 	});
 
 	for (const [path, title] of TITLES) {
-		test(`${path} has its own title, a noindex robots meta and no marketing meta`, async () => {
-			await page.goto(path);
+		test(`${path} has its own title, noindex and a production self-canonical`, async () => {
+			const response = await page.goto(path);
+			expect(response?.status()).toBe(200);
 			await page.waitForLoadState('networkidle');
 			await expect(page).toHaveTitle(title);
 			await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
@@ -57,7 +59,9 @@ test.describe('Admin shell', () => {
 			);
 			await expect(page.locator('meta[name="description"]')).toHaveCount(0);
 			await expect(page.locator('meta[property="og:title"]')).toHaveCount(0);
-			await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+			const canonical = page.locator('head link[rel="canonical"]');
+			await expect(canonical).toHaveCount(1);
+			await expect(canonical).toHaveAttribute('href', `${SITE_ORIGIN}${path}`);
 		});
 	}
 

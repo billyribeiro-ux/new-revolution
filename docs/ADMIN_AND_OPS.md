@@ -4,7 +4,7 @@
 
 ---
 
-## 1. `/admin` Architecture & Better Auth (`better-auth@1.7.25`)
+## 1. `/admin` Architecture & Better Auth (`better-auth@1.7.27`)
 
 1. **Authentication & Role Model (`src/lib/server/auth.ts`, `src/lib/server/auth-options.ts`):**
    - Uses `drizzleAdapter(db, { provider: 'pg' })` with `emailAndPassword` (`disableSignUp: process.env.NODE_ENV === 'production'`).
@@ -42,7 +42,7 @@ Registered as **`T2`** in [`docs/TEMPORARY.md`](TEMPORARY.md). Never deploy `ADM
 
 - `scripts/seed-admin.ts` exits non-zero **before opening any DB connection** when `NODE_ENV=production` or `VERCEL` is set unless `DATABASE_URL` points to local PGlite.
 - Hosted Production (`revolution-production` Neon DB) and Preview (`revolution-preview` Neon DB) reject missing or placeholder `DATABASE_URL` values at build/runtime (`T3`) and require a high-entropy 32+ character `BETTER_AUTH_SECRET` (`T7`).
-- For authenticated Playwright E2E runs (`admin-shell.e2e.ts`, `image-flow.e2e.ts`, `blog-system.e2e.ts`), always seed and revoke a disposable admin against an isolated `pglite://` path as documented in [`docs/VITE_PLUS_WORKFLOW.md`](VITE_PLUS_WORKFLOW.md) §3.
+- For authenticated Playwright checks, seed a disposable admin in an isolated PGlite database and pass its URL to Playwright. See [Vite+ workflow](VITE_PLUS_WORKFLOW.md) §3 for the full command sequence.
 
 ---
 

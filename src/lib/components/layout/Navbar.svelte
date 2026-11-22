@@ -19,6 +19,8 @@
 	import XIcon from 'phosphor-svelte/lib/XIcon';
 	import { NAV_ICONS } from './nav-icons.ts';
 
+	const DESKTOP_NAVIGATION_QUERY = '(min-width: 1024px) and (min-width: 64em)';
+
 	interface Props {
 		scrollPercent?: number;
 		onPreviewNavigate?: (href: string, targetId?: string, event?: MouseEvent) => void;
@@ -41,7 +43,7 @@
 
 	let mobileMenuOpen = $state(false);
 	let compactNavigation = $state(
-		typeof window !== 'undefined' ? !window.matchMedia('(min-width: 1024px)').matches : false
+		typeof window !== 'undefined' ? !window.matchMedia(DESKTOP_NAVIGATION_QUERY).matches : false
 	);
 	let openDropdownId = $state<string | null>(null);
 	let openMobileSubmenuId = $state<string | null>(null);
@@ -136,7 +138,7 @@
 		const brand = nav.querySelector<HTMLElement>('.brand');
 		const primary = nav.querySelector<HTMLElement>('.nav-links');
 		const actions = nav.querySelector<HTMLElement>('.nav-actions');
-		const desktop = window.matchMedia('(min-width: 1024px)');
+		const desktop = window.matchMedia(DESKTOP_NAVIGATION_QUERY);
 		let frame = 0;
 		let disposed = false;
 		let previousCompact: boolean | undefined;
@@ -261,7 +263,7 @@
 		<a
 			class="brand"
 			href={resolve('/')}
-			aria-label="{BRAND.name} homepage"
+			aria-label="{BRAND.name} {BRAND.navTagline} homepage"
 			onclick={(e) => handleLinkClick('/', 'top', e)}
 		>
 			<span class="brand-logo-wrap">
@@ -1253,7 +1255,6 @@
 		}
 
 		.nav-links {
-			display: flex;
 			gap: 0.08rem;
 		}
 
@@ -1266,7 +1267,6 @@
 		}
 
 		.nav-actions {
-			display: flex;
 			gap: 0.2rem;
 			margin-inline-start: 0;
 		}
@@ -1286,18 +1286,9 @@
 			justify-content: center;
 			white-space: nowrap;
 		}
-
-		.mobile-toggle {
-			display: none;
-		}
-
-		.mobile-nav,
-		.mobile-nav.open {
-			display: none;
-		}
 	}
 
-	@media (min-width: 1280px) {
+	@media (min-width: 1280px) and (min-width: 80em) {
 		.announcement-message {
 			white-space: normal;
 		}
@@ -1351,7 +1342,7 @@
 		}
 	}
 
-	@media (min-width: 1440px) {
+	@media (min-width: 1440px) and (min-width: 90em) {
 		.nav {
 			gap: 0.6rem;
 		}
@@ -1390,7 +1381,7 @@
 		}
 	}
 
-	@media (min-width: 1536px) {
+	@media (min-width: 1536px) and (min-width: 96em) {
 		.nav {
 			gap: 0.65rem;
 		}
@@ -1444,6 +1435,19 @@
 		max-inline-size: 100%;
 		white-space: normal;
 		overflow-wrap: anywhere;
+	}
+	/* Keep the initial layout compact when the browser's default font is enlarged. */
+	@media (min-width: 1024px) and (min-width: 64em) {
+		.nav-links,
+		.nav-actions {
+			display: flex;
+		}
+
+		.mobile-toggle,
+		.mobile-nav,
+		.mobile-nav.open {
+			display: none;
+		}
 	}
 	.nav-shell.is-compact .nav-links,
 	.nav-shell.is-compact .nav-actions {

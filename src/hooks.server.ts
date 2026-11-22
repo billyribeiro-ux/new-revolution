@@ -13,7 +13,7 @@ import { requestLogger } from '#lib/server/logger.ts';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { conceptCommerceResponse } from '#lib/server/commerce-guard';
 
-/** T17: Kit 3.2's dev stylesheet removal rebuilds CSS FontFaces and restarts optional-font rendering. */
+/** T17: Kit's dev stylesheet removal rebuilds CSS FontFaces and restarts optional-font rendering. */
 function transformRenderedHtml(html: string): string {
 	const escaped = escapeJsonLdBlocksInHtml(html);
 	return import.meta.env.DEV

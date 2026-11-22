@@ -26,6 +26,7 @@ const ADMIN_SKIP_REASON =
 	'Set E2E_ADMIN_EMAIL and E2E_ADMIN_PASSWORD to run the admin image-flow e2e (seed: pnpm db:seed-admin, docs/ADMIN_AND_OPS.md §2).';
 
 const LABEL = 'E2E image flow';
+const SITE_ORIGIN = 'https://www.revolutiontradingpros.com';
 const TITLE = `${LABEL} publishing check`;
 const TAG = 'e2e image flow tag';
 const COVER_ALT = 'Generated magenta test rectangle used as the featured image';
@@ -205,7 +206,7 @@ test.describe.serial('Admin image flow: upload, feature, insert, publish, public
 			await page
 				.getByLabel(`FAQ answer ${i}`)
 				.fill(
-					`${LABEL} answer ${i}: this check confirms the FAQ text is visible on the page and in the structured data.`
+					`${LABEL} answer ${i}: this check confirms the FAQ text is visible to readers on the article page.`
 				);
 		}
 
@@ -319,14 +320,17 @@ test.describe.serial('Admin image flow: upload, feature, insert, publish, public
 					(JSON.parse(match[1]) as { '@graph'?: Record<string, unknown>[] })['@graph'] ?? []
 			);
 			if (path === '/blog') {
+				const articleUrl = `${SITE_ORIGIN}/blog/${slug}`;
+				const articleId = `${articleUrl}#article`;
 				const blog = graphs.find((node) => node['@type'] === 'Blog');
-				expect(blog?.blogPost).toContainEqual(
+				expect(blog?.blogPost).toContainEqual({ '@id': articleId });
+				expect(graphs.filter((node) => node['@id'] === articleId)).toEqual([
 					expect.objectContaining({
 						'@type': 'BlogPosting',
 						headline: TITLE,
-						url: `https://www.revolutiontradingpros.com/blog/${slug}`
+						url: articleUrl
 					})
-				);
+				]);
 			} else if (isUnlaunchedRoute('/blog')) {
 				expect(graphs.some((node) => String(node['@id']).endsWith('/#latest-blogs'))).toBe(false);
 			}
@@ -682,7 +686,7 @@ test.describe.serial('Admin image flow: upload, feature, insert, publish, public
 			| undefined;
 		expect(posting, 'BlogPosting node').toBeTruthy();
 		expect(posting!.headline).toBe(TITLE);
-		expect(posting!['@id']).toBe(`https://www.revolutiontradingpros.com/blog/${slug}#article`);
+		expect(posting!['@id']).toBe(`${SITE_ORIGIN}/blog/${slug}#article`);
 		const images = posting!.image;
 		expect(Array.isArray(images)).toBe(true);
 		expect(images).toHaveLength(3);
@@ -706,13 +710,15 @@ test.describe.serial('Admin image flow: upload, feature, insert, publish, public
 		expect((await fetchImage(request, bodySrc)).pixels).toBeGreaterThan(0);
 
 		const sitemap = await (await request.get('/sitemap.xml')).text();
+		const canonical = page.locator('head link[rel="canonical"]');
+		await expect(canonical).toHaveCount(1);
+		await expect(canonical).toHaveAttribute('href', `${SITE_ORIGIN}/blog/${slug}`);
 		if (isUnlaunchedRoute(`/blog/${slug}`)) {
 			// The launch gate excludes noindex content and its images from discovery.
 			await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
 				'content',
 				'noindex, follow'
 			);
-			await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 			expect(sitemap).not.toContain(`/blog/${slug}</loc>`);
 			expect(sitemap).not.toContain(`<image:loc>${coverUrl}</image:loc>`);
 		} else {

@@ -10,14 +10,15 @@ Institutional options, futures, and equities trading education platform, live tr
 
 ## Verified Stack (`package.json` & `pnpm-lock.yaml`)
 
-| Layer                         | Technology & Version                                                                                      | Notes                                                                               |
-| :---------------------------- | :-------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| **Runtime & Package Manager** | Node.js `26.x` (`.nvmrc`: `26.13.0`), `pnpm@12.16.1`                                                      | Vercel serverless runtime targets `nodejs24.x` (`vite.config.ts`)                   |
-| **Framework & Language**      | `svelte@5.57.3` (forced Runes), `@sveltejs/kit@3.2.0`, `typescript@6.0.3`                                 | `#lib/*` subpath imports (`package.json`), `$app/state`, typed `resolve()`          |
-| **Unified Toolchain**         | `vite-plus@1.6.0` (`Vite 8.3.7`, `Rolldown 1.2.18`, `Vitest 5.1.0`, `Oxlint`, `Oxfmt`) + `ESLint 10.15.0` | `ESLint` enforces all 37 Svelte rules + `vite-plus/prefer-vite-plus-imports`        |
-| **Styling & Typography**      | Native CSS `@layer` SSOT (`src/app.css`) + Svelte 5 scoped `<style>`                                      | Self-hosted WOFF2 (`Plus Jakarta Sans`, `Inter`, `Geist Mono`); zero CSS frameworks |
-| **Database & Auth**           | `drizzle-orm@0.45.4` (`postgres@4.1.1` / `@electric-sql/pglite@0.5.16`), `better-auth@1.7.25`             | Neon Postgres in Production/Preview; local PGlite fallback in development/test      |
-| **CMS, Charts & SEO**         | `@tiptap/*@3.34.0`, `d3@7.9.2`, `lightweight-charts@5.2.1`, `svelte-meta-tags@5.0.3`, `sharp@0.35.5`      | Unified `@graph` JSON-LD, WebP responsive variants & Article cover crops            |
+| Layer                         | Technology & Version                                                                                 | Notes                                                                                            |
+| :---------------------------- | :--------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| **Runtime & Package Manager** | Node.js `26.x` (`.nvmrc`: `26.13.0`), `pnpm@12.16.1`                                                 | Vercel serverless runtime targets `nodejs24.x` (`vite.config.ts`)                                |
+| **Framework**                 | `svelte@5.59.1` (forced Runes), `@sveltejs/kit@3.4.0`, `@sveltejs/adapter-vercel@7.0.5`              | `#lib/*` subpath imports (`package.json`), `$app/state`, typed `resolve()`                       |
+| **TypeScript**                | `typescript@6.0.3` compiler API and `@typescript/native` at `7.0.2`                                  | `pnpm check` for Svelte and TypeScript diagnostics. `pnpm check:native` for the native compiler. |
+| **Unified Toolchain**         | `vite-plus@1.7.0` (Vite `8.3.8`, Vitest `5.1.0`, Oxlint, Oxfmt) and ESLint `10.15.0`                 | ESLint enforces 37 explicit Svelte rules and `vite-plus/prefer-vite-plus-imports`                |
+| **Styling & Typography**      | Native CSS `@layer` SSOT (`src/app.css`) + Svelte 5 scoped `<style>`                                 | Self-hosted WOFF2 (`Plus Jakarta Sans`, `Inter`, `Geist Mono`); zero CSS frameworks              |
+| **Database & Auth**           | `drizzle-orm@0.45.4` (`postgres@4.1.1` / `@electric-sql/pglite@0.5.17`), `better-auth@1.7.27`        | Neon Postgres in Production/Preview and local PGlite in development/test                         |
+| **CMS, Charts & SEO**         | `@tiptap/*@3.35.0`, `d3@7.9.2`, `lightweight-charts@5.3.0`, `svelte-meta-tags@5.0.3`, `sharp@0.35.5` | Unified `@graph` JSON-LD, WebP responsive variants & Article cover crops                         |
 
 ---
 
@@ -36,7 +37,7 @@ For local `/admin` access against PGlite, copy `.env.example` to `.env`, set `AD
 
 ## Verification & Build Gates
 
-Always use the repository `pnpm` scripts rather than bare `vp` built-ins (`pnpm build` runs both `vp build` and the deployment-time maintenance output step `scripts/maintenance-build.mjs`):
+Use the repository `pnpm` scripts for verification. `pnpm build` checks hosted database configuration, runs the application build, generates deployment maintenance output, and verifies the packaged server runtime.
 
 ```sh
 pnpm check:css          # CSS custom-property SSOT, 3-font token & zero-font-href guard
@@ -48,6 +49,8 @@ pnpm check:pages        # Verifies all 99 prerendered HTML/JSON-LD/canonical con
 pnpm test:seo           # Playwright SEO Standard full-inventory gate
 pnpm exec playwright test # Configured Playwright E2E suite (use `pnpm test:e2e` if browsers need installing)
 ```
+
+Run `pnpm check:native` to verify TypeScript with the native 7.0.2 compiler alongside the standard type and Svelte diagnostics.
 
 ---
 
@@ -66,5 +69,5 @@ All engineering rules, runbooks, and trackers are consolidated into **12 Single 
 | [`docs/SEO_STANDARD.md`](docs/SEO_STANDARD.md)             | Technical SEO requirements (`TOOL`–`MON`), Google primary-source evidence, owner decisions, Search Console ops, and launch gates                           |
 | [`docs/BLOG_CONTRACT.md`](docs/BLOG_CONTRACT.md)           | Protected `/blog/**` `1424px` container-flush & `1900px` TOC layout, SSR discovery, CMS publish gate, cache freshness, `0004` search, and media storage/UI |
 | [`docs/ADMIN_AND_OPS.md`](docs/ADMIN_AND_OPS.md)           | Better Auth `/admin` architecture, `pnpm db:seed-admin`, deployment-time maintenance mode, reopening waitlist, and health/cron ops                         |
-| [`docs/VITE_PLUS_WORKFLOW.md`](docs/VITE_PLUS_WORKFLOW.md) | Local Vite+ `1.6.0` CLI semantics, test runner configuration, `PLAYWRIGHT_PORT`, TypeScript recovery, and upgrade protocol                                 |
-| [`docs/TEMPORARY.md`](docs/TEMPORARY.md)                   | Active temporary items & feature-gate registry (`T1`–`T16`) + multi-session `main`-branch coordination board                                               |
+| [`docs/VITE_PLUS_WORKFLOW.md`](docs/VITE_PLUS_WORKFLOW.md) | Vite+ CLI, test runner configuration, native TypeScript checks, editor recovery, and upgrades                                                              |
+| [`docs/TEMPORARY.md`](docs/TEMPORARY.md)                   | Active temporary items & feature-gate registry (`T1`–`T17`) + multi-session `main`-branch coordination board                                               |

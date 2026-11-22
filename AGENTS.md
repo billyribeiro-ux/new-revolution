@@ -10,7 +10,7 @@ This document is the **Single Source of Truth (SSOT) rulebook** for every AI age
   - **Blog Layout Exception, CMS Lifecycle, Freshness & Media:** [`docs/BLOG_CONTRACT.md`](docs/BLOG_CONTRACT.md)
   - **Admin Auth, Local Seed Login, Maintenance & Waitlist Ops:** [`docs/ADMIN_AND_OPS.md`](docs/ADMIN_AND_OPS.md)
   - **Vite+ Toolchain, Testing & Upgrade Contract:** [`docs/VITE_PLUS_WORKFLOW.md`](docs/VITE_PLUS_WORKFLOW.md)
-  - **Temporary Items (`T1`–`T16`) & Session Coordination:** [`docs/TEMPORARY.md`](docs/TEMPORARY.md)
+  - **Temporary Items (`T1`–`T17`) & Session Coordination:** [`docs/TEMPORARY.md`](docs/TEMPORARY.md)
   - **Master Roadmap & Release Ledger:** [`todo.md`](todo.md), [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
@@ -20,10 +20,10 @@ This document is the **Single Source of Truth (SSOT) rulebook** for every AI age
 1. **Sole Branch `main`:** Only `main` is used locally and on `origin`. Never create feature branches unless the owner explicitly instructs you to, never run bare `git stash` in a shared worktree, and check/update [`docs/TEMPORARY.md`](docs/TEMPORARY.md) (`Active Work` / `Recently Finished`) plus [`CHANGELOG.md`](CHANGELOG.md) (`[Unreleased]`).
 2. **`pnpm` Only:** `pnpm@12.16.1` is enforced by `scripts/check-package-manager.mjs`. Never run `npm`, `npx`, `yarn`, or `bun`. Use `pnpm exec <bin>` for local binaries and `pnpm dlx` only when an external one-off package is explicitly required.
 3. **Project Scripts Over Bare `vp` Built-Ins ([`docs/VITE_PLUS_WORKFLOW.md`](docs/VITE_PLUS_WORKFLOW.md)):**
-   - Run `pnpm build` (never bare `vp build`) so `scripts/maintenance-build.mjs` generates `.vercel/output` maintenance/brand CSS artifacts and verifies native `sharp` + offline email output.
-   - Run `pnpm check` (`svelte-kit sync && svelte-check`) for TypeScript + Svelte diagnostics (`vite.config.ts` sets `lint.options.typeCheck: false`).
-   - Run `pnpm lint` (`vp fmt --check . && vp lint . && eslint "**/*.svelte"`) because ESLint enforces the 37 Svelte rules (including `svelte/no-navigation-without-resolve`) that Oxlint does not cover.
-   - Do not upgrade `vite-plus`, `svelte`, `@sveltejs/kit`, or `typescript` (`6.0.3` pinned for SvelteKit 3.2 / `svelte-check` peer compatibility) unless explicitly requested.
+   - Run `pnpm build` so the full build checks hosted database configuration, generates maintenance and brand artifacts, and verifies the packaged server runtime.
+   - Run `pnpm check` (`svelte-kit sync && svelte-check`) for the TypeScript 6.0.3 compiler API and Svelte diagnostics. Run `pnpm check:native` for the TypeScript 7.0.2 native compiler check.
+   - Run `pnpm lint` (`vp fmt --check . && vp lint . && eslint .`) for formatting, native Oxlint rules, the ESLint Vite+ import policy, and the 37 explicit ESLint Svelte rules, including `svelte/no-navigation-without-resolve`.
+   - Upgrade `vite-plus`, `svelte`, `@sveltejs/kit`, or either TypeScript compiler only when explicitly requested. Verify the compiler API peer ranges and native CLI support before changing either TypeScript pin.
 
 ---
 
@@ -67,15 +67,15 @@ Full specification: [`docs/BLOG_CONTRACT.md`](docs/BLOG_CONTRACT.md).
 
 ---
 
-## 4. Svelte 5, SvelteKit 3.2 & Enterprise SEO / YMYL Architecture
+## 4. Svelte 5, SvelteKit 3.4 & Enterprise SEO / YMYL Architecture
 
 Full specifications: [`docs/NEW_PAGE_PLAYBOOK.md`](docs/NEW_PAGE_PLAYBOOK.md) and [`docs/SEO_STANDARD.md`](docs/SEO_STANDARD.md).
 
-1. **Svelte 5 & SvelteKit 3.2 Idioms (Configured in `vite.config.ts` — there is no `svelte.config.js`):**
+1. **Svelte 5 & SvelteKit 3.4 Idioms (`vite.config.ts`):**
    - Runes only (`$props()`, `$state()`, `$state.raw()`, `$derived()`, `$derived.by()`, `$effect()`, `{@attach}`); never legacy `export let`, `$:`, `on:*`, `<slot>`, or `$app/stores` (use `$app/state`).
    - Subpath imports use `#lib/*` from `package.json` (`$lib` is removed in SvelteKit 3).
    - Wrap every internal `<a href>` with typed `resolve('/route')` or `resolve('/resources/[slug]', { slug })` from `$app/paths`.
-   - Use Svelte MCP (`list-sections` → `get-documentation` before coding; `svelte-autofixer` with `desired_svelte_version: "5.57.3"` after coding until 0 issues/suggestions remain).
+   - Use Svelte MCP (`list-sections` → `get-documentation` before coding and `svelte-autofixer` with `desired_svelte_version: "5.59.1"` after coding until 0 issues and suggestions remain).
 2. **Public Route Contract (`+page.ts` + `+page.svelte`):**
    - Build-time-stable public routes export `export const prerender = true;` in `+page.ts` and return `definePageMetaTags(...)` + `jsonLdSchema: build*JsonLd(SITE_ORIGIN)`.
    - **Metadata House Conventions:** `title` ≤ **33 chars** before ` | Revolution Trading Pros` (`30–60` rendered chars); unique `description` **140–158 chars** matching `WebPage.description`; `canonical: getCanonicalUrl(url)` on `SITE_ORIGIN` (`https://www.revolutiontradingpros.com`).

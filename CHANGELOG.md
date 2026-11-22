@@ -9,6 +9,16 @@ Categories: Added, Changed, Deprecated, Removed, Fixed, Security, Docs.
 
 ## [Unreleased]
 
+### 2026-11-22 — SvelteKit 3.4 and native TypeScript 7
+
+- Upgraded SvelteKit to 3.4.0, Svelte to 5.59.1, adapter-vercel to 7.0.5, and Vite+ to 1.7.0 with Vite 8.3.8. Vitest and its Playwright provider use the 5.1.0 release bundled by Vite+.
+- Added `pnpm check:native` for TypeScript 7.0.2 diagnostics. SvelteKit sync, the default Svelte checker, and ESLint use the TypeScript 6.0.3 compiler API. TypeScript ESLint remains on 8.72.2 because 8.73.0 expects a TypeScript 7.1 prerelease on the native alias.
+- Updated Tiptap to 3.35.0, Better Auth and its CLI to 1.7.27, PGlite to 0.5.17, Resend to 6.39.0, and axe-core to 4.14.1. Registered mdsvex 1.0.1 as a Vite plugin before SvelteKit.
+- Included the visible tagline in both home links’ accessible names and used overflowing text in the axe control. Aligned authenticated browser checks with production self-canonicals and the unified blog structured-data graph.
+- Made the navbar account for the browser’s default font size from first paint. The simulated 200% text resize now starts after the navbar’s text-fit observer mounts. The 320px reflow check still runs before that wait.
+- Updated the active engineering guides with installed versions, native diagnostics, and the upgrade procedure.
+- Passed the release checks, including 758 unit tests, 99 prerendered page contracts, 3 SEO tests, and 87 end-to-end tests with 19 default skips. The isolated run passed 21 admin and blog checks, including all 17 credential-gated cases. The build still reports its existing Vercel dependency-tracing warning.
+
 ### 2026-11-16 — Final internal-link and gate-description polish
 
 - **Fixed:** Route the remaining live-trading-rooms position-sizing link to the live intraday margin calculator. Keep resource directory availability entries non-clickable and preserve the safe direct position-size-calculator route.

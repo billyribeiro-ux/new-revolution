@@ -250,6 +250,7 @@ export default defineConfig({
 			}
 		},
 		enhancedImages(),
+		...mdsvex({ extensions: ['.svx', '.md'] }),
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
@@ -258,7 +259,6 @@ export default defineConfig({
 				experimental: { async: true }
 			},
 			adapter: adapter({ runtime: 'nodejs24.x' }),
-			preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],
 			extensions: ['.svelte', '.svx', '.md'],
 			experimental: { remoteFunctions: true }
 		})

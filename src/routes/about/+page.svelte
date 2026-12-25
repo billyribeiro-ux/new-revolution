@@ -235,8 +235,8 @@
 						I hate what this industry does to everyday people because I have been on the losing end
 						myself in the past.
 					</strong>
-					I know the frustration of watching hard-earned money disappear while internet gurus profit off
-					subscription fees.
+					I know the frustration of watching hard-earned money disappear while internet gurus profit
+					off subscription fees.
 				</p>
 
 				<p class="body-paragraph">
@@ -249,8 +249,8 @@
 					<strong>2022 Market Top and Bottom</strong>, and execute a contrarian defined-risk
 					<strong>OXY put options trade</strong> during high-volume institutional distribution for a
 					reported <strong>600% overnight gain</strong> (educational historical example; past
-					performance is not indicative of future results). I built {BRAND.name} not to steal your money,
-					but to help you achieve your dreams.
+					performance is not indicative of future results). I built {BRAND.name} not to steal your
+					money, but to help you achieve your dreams.
 				</p>
 				<HistoricalDisclosure />
 
@@ -289,9 +289,7 @@
 							Explore Our Live Trading Rooms
 							<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 						</a>
-						<a href={resolve('/mentorship')} class="btn btn-outline">
-							Apply for 1-on-1 Mentorship
-						</a>
+						<a href={resolve('/mentorship')} class="btn btn-outline">Apply for 1-on-1 Mentorship</a>
 					</div>
 				{/if}
 			</div>
@@ -311,18 +309,19 @@
 						<dt>{FOUNDER.jobTitle}</dt>
 						<dd>
 							<strong>{FOUNDER.name}</strong> — {FOUNDER.jobTitle} at {BRAND.name} (<time
-								datetime="2026-10-31">Updated October 31, 2026</time
-							>).
+								datetime="2026-10-31"
+							>
+								Updated October 31, 2026
+							</time>).
 						</dd>
 					</div>
 					<div class="credentials-list__row">
 						<dt>Wall Street Mentorship Lineage</dt>
 						<dd>
-							Mentored directly by former <strong
-								>Goldman Sachs Partner Mark "Goldfinger" McGoldrick</strong
-							>
-							(Co-Founder &amp; Head of Goldman Sachs Global Special Situations Group [GSSG] &amp; Founder
-							of Mount Kellett Capital Management).
+							Mentored directly by former
+							<strong>Goldman Sachs Partner Mark "Goldfinger" McGoldrick</strong>
+							(Co-Founder &amp; Head of Goldman Sachs Global Special Situations Group [GSSG] &amp;
+							Founder of Mount Kellett Capital Management).
 						</dd>
 					</div>
 					<div class="credentials-list__row">
@@ -342,9 +341,8 @@
 					<div class="credentials-list__row">
 						<dt>Single-Stock Options Proof</dt>
 						<dd>
-							Shorted <strong
-								>Occidental Petroleum (OXY) on Put Options live for +600% overnight</strong
-							>
+							Shorted
+							<strong>Occidental Petroleum (OXY) on Put Options live for +600% overnight</strong>
 							while Warren Buffett bought millions long.
 						</dd>
 					</div>
@@ -358,8 +356,8 @@
 					<div class="credentials-list__row">
 						<dt>Core Ethical Mandate</dt>
 						<dd>
-							<strong>People Over Profits.</strong> Affordable access, zero fake holy grail indicators,
-							and application-only 1-on-1 mentorship.
+							<strong>People Over Profits.</strong> Affordable access, zero fake holy grail
+							indicators, and application-only 1-on-1 mentorship.
 						</dd>
 					</div>
 				</dl>
@@ -380,9 +378,7 @@
 	<section class="section is-light origin-section" aria-labelledby="origin-h2">
 		<div class="container">
 			<div class="section-heading">
-				<span class="eyebrow">
-					The Turning Point • From Retail Scars to Institutional Mastery
-				</span>
+				<span class="eyebrow">The Turning Point • From Retail Scars to Institutional Mastery</span>
 				<h2 id="origin-h2" class="section-h2">
 					Why Having Stood on the Losing Side Makes Us Different From Every "Guru" Online
 				</h2>
@@ -416,8 +412,9 @@
 						The breakthrough that changed my life forever didn't come from a retail chatroom; it
 						came from institutional special-situations investing. I was mentored directly by former
 						Goldman Sachs Partner <strong>Mark "Goldfinger" McGoldrick</strong>, who co-founded and
-						led the <strong>Goldman Sachs Global Special Situations Group (GSSG, 1997–2007)</strong>
-						before founding <strong>Mount Kellett Capital Management</strong>.
+						led the
+						<strong>Goldman Sachs Global Special Situations Group (GSSG, 1997–2007)</strong> before
+						founding <strong>Mount Kellett Capital Management</strong>.
 					</p>
 					<p class="body-paragraph">
 						Mark didn't teach lagging retail oscillators or meme-stock gambling. He taught me how
@@ -447,46 +444,55 @@
 						<h3 class="comparison-block__title">The Predatory "Fake Guru" Model</h3>
 						<ul class="comparison-list">
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Overpriced "Holy Grail" Indicators:</strong
-								> Selling lagging, repainted scripts for exorbitant fees that fail in live volatility.
+									/>
+									Overpriced "Holy Grail" Indicators:
+								</strong>
+								Selling lagging, repainted scripts for exorbitant fees that fail in live volatility.
 							</li>
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Zero Institutional Pedigree:</strong
-								> Self-proclaimed "experts" who have never been trained by an institutional prop trader
-								or called a major macro turn.
+									/>
+									Zero Institutional Pedigree:
+								</strong>
+								Self-proclaimed "experts" who have never been trained by an institutional prop
+								trader or called a major macro turn.
 							</li>
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Profiting Off Losses:</strong
-								> Making millions from subscription churn while members blow up their brokerage accounts.
+									/>
+									Profiting Off Losses:
+								</strong>
+								Making millions from subscription churn while members blow up their brokerage
+								accounts.
 							</li>
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Ignoring Small Accounts &amp; Working Pros:</strong
-								> Teaching reckless sizing that destroys $500 accounts and impossible schedules for 9-to-5
-								workers.
+									/>
+									Ignoring Small Accounts &amp; Working Pros:
+								</strong>
+								Teaching reckless sizing that destroys $500 accounts and impossible schedules for
+								9-to-5 workers.
 							</li>
 						</ul>
 					</div>
@@ -496,47 +502,55 @@
 						<h3 class="comparison-block__title">The {BRAND.name} Standard</h3>
 						<ul class="comparison-list">
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> Goldman Sachs Mentored Edge:</strong
-								> Direct lineage from Mark "Goldfinger" McGoldrick, built on real institutional order
+									/>
+									Goldman Sachs Mentored Edge:
+								</strong>
+								Direct lineage from Mark "Goldfinger" McGoldrick, built on real institutional order
 								flow and liquidity mechanics.
 							</li>
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> People Over Profits:</strong
-								> Kept intentionally affordable so your capital stays in your trading account where it
+									/>
+									People Over Profits:
+								</strong>
+								Kept intentionally affordable so your capital stays in your trading account where it
 								belongs.
 							</li>
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> Exact Entries, Exits &amp; Stops Ahead of Time:</strong
-								> Every live trade and video watchlist maps out clear trigger levels, targets, and hard
-								stops before price moves.
+									/>
+									Exact Entries, Exits &amp; Stops Ahead of Time:
+								</strong>
+								Every live trade and video watchlist maps out clear trigger levels, targets, and
+								hard stops before price moves.
 							</li>
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> Application-Only 1-on-1 Mentorship:</strong
-								> You cannot simply buy 1-on-1 coaching; we approve only committed, coachable traders.
+									/>
+									Application-Only 1-on-1 Mentorship:
+								</strong>
+								You cannot simply buy 1-on-1 coaching; we approve only committed, coachable traders.
 							</li>
 						</ul>
 					</div>
@@ -617,9 +631,9 @@
 					<p class="avatar-card__copy">
 						You don’t need to quit your job or stare at 1-minute charts for six hours a day to trade
 						like an institution. Through our <strong>Swing Trading Room</strong> and our
-						<strong>Sunday Alpha Protocol</strong> video watchlists, you receive complete trade plans
-						with exact targeted entries, profit exits, and hard stop-losses you can set and manage around
-						your workday.
+						<strong>Sunday Alpha Protocol</strong> video watchlists, you receive complete trade
+						plans with exact targeted entries, profit exits, and hard stop-losses you can set and
+						manage around your workday.
 					</p>
 					<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')} class="text-link">
 						Explore the Swing Trading Room
@@ -633,9 +647,9 @@
 					<p class="avatar-card__copy">
 						Most trading services alienate small accounts by calling out oversized contracts that
 						require high-margin accounts. Our dedicated <strong>Small Accounts Room</strong> teaches
-						traders starting with as little as <strong>$500</strong> how to select affordable, liquid
-						setups, navigate cash-account T+1 settlement rules, and enforce ironclad risk management so
-						you compound safely.
+						traders starting with as little as <strong>$500</strong> how to select affordable,
+						liquid setups, navigate cash-account T+1 settlement rules, and enforce ironclad risk
+						management so you compound safely.
 					</p>
 					<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')} class="text-link">
 						Explore the Small Accounts Room
@@ -684,9 +698,7 @@
 		<div class="container">
 			<div class="section-heading">
 				<span class="eyebrow">{BRAND.slogan}</span>
-				<h2 id="ecosystem-h2" class="section-h2">
-					Explore the Complete {BRAND.name} Ecosystem
-				</h2>
+				<h2 id="ecosystem-h2" class="section-h2">Explore the Complete {BRAND.name} Ecosystem</h2>
 				<p class="body-paragraph section-header__sub">
 					Every room, alert service, custom indicator, course, scanner, and free resource under one
 					roof, built to take you from uncertain retail trader to disciplined institutional
@@ -711,13 +723,12 @@
 									</h3>
 									{#if item.href === '/resources'}
 										<p class="ecosystem-item__summary">
-											Access our <a href={resolve('/resources/options-calculator')}
-												>Options Calculator</a
-											>,
+											Access our
+											<a href={resolve('/resources/options-calculator')}>Options Calculator</a>,
 											<a href={resolve('/resources/etf-stocks-list')}>ETF Stocks List</a>, and
-											<a href={resolve('/resources/stock-indexes-list')}
-												>Cash-Settled Indexes &amp; Section 1256 Guide</a
-											>.
+											<a href={resolve('/resources/stock-indexes-list')}>
+												Cash-Settled Indexes &amp; Section 1256 Guide
+											</a>.
 										</p>
 									{:else if item.href === '/blog'}
 										<p class="ecosystem-item__summary">
@@ -728,9 +739,9 @@
 									{:else}
 										<p class="ecosystem-item__summary">{item.summary}</p>
 									{/if}
-									<a href={resolve(item.href as '/')} class="text-link"
-										>View Details <ArrowRightIcon size={16} weight="bold" aria-hidden="true" /></a
-									>
+									<a href={resolve(item.href as '/')} class="text-link">
+										View Details <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
+									</a>
 								</article>
 							{/each}
 						</div>

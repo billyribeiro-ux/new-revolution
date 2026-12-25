@@ -215,6 +215,7 @@ test.describe.serial('Admin image flow: upload, feature, insert, publish, public
 		await page.getByRole('button', { name: 'Choose from Media Library' }).click();
 		const library = page.locator('.media-library-root').first();
 		await library.getByRole('tab', { name: 'Upload Files' }).click();
+		const buffer = await makePng();
 		const [upload] = await Promise.all([
 			page.waitForResponse(
 				(r) => r.url().includes('/api/media/upload') && r.request().method() === 'POST'
@@ -222,7 +223,7 @@ test.describe.serial('Admin image flow: upload, feature, insert, publish, public
 			library.locator('input[type="file"]').setInputFiles({
 				name: 'e2e-image-flow.png',
 				mimeType: 'image/png',
-				buffer: await makePng()
+				buffer
 			})
 		]);
 		expect(upload.status()).toBe(201);

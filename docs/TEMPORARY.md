@@ -44,9 +44,9 @@ The owner runs AI agent sessions directly against `main` (locally and on GitHub)
 
 ### Active Work
 
-| Branch | Session / Agent | Claimed Files / Scope   | Started | Status |
-| :----- | :-------------- | :---------------------- | :------ | :----- |
-| —      | —               | No active claimed edits | —       | —      |
+| Branch | Session / Agent | Claimed Files / Scope                                   | Started    | Status    |
+| :----- | :-------------- | :------------------------------------------------------ | :--------- | :-------- |
+| main   | Codex           | Dependency updates, Node LTS, tooling and compatibility | 2026-12-25 | Verifying |
 
 ### Recently Finished
 

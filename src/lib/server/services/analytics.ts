@@ -1,6 +1,6 @@
 import { db } from '#lib/server/db/index.js';
 import { emailEvents, leads, pageViews } from '#lib/server/db/schema.js';
-import { desc, sql, and, like, gte, lt, eq } from 'drizzle-orm';
+import { desc, sql, and, like, gte, lt } from 'drizzle-orm';
 import { TRACKABLE_PATH_LIKE_FRAGMENT } from '#lib/server/analytics/path-filter.js';
 import { fillDailySeries, pct, trendPct } from './metrics';
 import { upsertAdminNotification } from './notifications';
@@ -661,7 +661,6 @@ export async function getDeviceBreakdown(days: number = 30) {
 
 /** Country breakdown, by VISITOR. `limit` is fixed at 10 by the shared query. */
 export async function getCountryBreakdown(_limit: number = 10, days: number = 30) {
-	void _limit;
 	const { countryBreakdown } = await getAnalyticsDashboardData(days);
 	return countryBreakdown;
 }
@@ -869,6 +868,3 @@ export async function aggregateEmailEngagementForDate(date: Date) {
 		respectPreferences: true
 	});
 }
-
-// Suppress unused-import linter for `eq` when callers above don't use it.
-void eq;

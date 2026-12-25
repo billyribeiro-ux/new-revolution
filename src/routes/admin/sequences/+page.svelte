@@ -329,7 +329,8 @@
 						class="step__body"
 						bind:value={step.bodyHtml}
 						rows="6"
-						placeholder="Email body (HTML allowed)"></textarea>
+						placeholder="Email body (HTML allowed)"
+					></textarea>
 				</div>
 			{/each}
 			<button type="button" class="btn" onclick={addStep}>Add step</button>

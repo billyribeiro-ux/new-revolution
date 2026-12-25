@@ -271,8 +271,10 @@
 				href={resolve('/')}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="dash__btn dash__btn--ghost">View Site ↗</a
+				class="dash__btn dash__btn--ghost"
 			>
+				View Site ↗
+			</a>
 			<a href={resolve('/admin/posts')} class="dash__btn">New Post +</a>
 		</div>
 	</header>
@@ -361,7 +363,8 @@
 					<div class="kpi__value">{kpis.emailOpenRate}<span class="kpi__unit">%</span></div>
 					<div class="kpi__meta">
 						<span class="kpi__sub">
-							{fmt(kpis.emailOpened30d)} opens / {fmt(kpis.emailDelivered30d)} delivered (last {kpis.windowDays}d)
+							{fmt(kpis.emailOpened30d)} opens / {fmt(kpis.emailDelivered30d)} delivered (last
+							{kpis.windowDays}d)
 						</span>
 					</div>
 				</div>
@@ -373,9 +376,7 @@
 								style="width: {Math.min(kpis.emailOpenRate, 100)}%"
 							></div>
 						</div>
-						<div class="kpi__gauge-labels">
-							<span>0%</span><span>50%</span><span>100%</span>
-						</div>
+						<div class="kpi__gauge-labels"><span>0%</span><span>50%</span><span>100%</span></div>
 					</div>
 				</div>
 			</div>
@@ -390,7 +391,8 @@
 					<div class="kpi__value">{kpis.emailClickRate}<span class="kpi__unit">%</span></div>
 					<div class="kpi__meta">
 						<span class="kpi__sub">
-							{fmt(kpis.emailClicked30d)} clicks / {fmt(kpis.emailDelivered30d)} delivered (last {kpis.windowDays}d)
+							{fmt(kpis.emailClicked30d)} clicks / {fmt(kpis.emailDelivered30d)} delivered (last
+							{kpis.windowDays}d)
 						</span>
 					</div>
 				</div>
@@ -402,9 +404,7 @@
 								style="width: {Math.min(kpis.emailClickRate, 100)}%"
 							></div>
 						</div>
-						<div class="kpi__gauge-labels">
-							<span>0%</span><span>50%</span><span>100%</span>
-						</div>
+						<div class="kpi__gauge-labels"><span>0%</span><span>50%</span><span>100%</span></div>
 					</div>
 				</div>
 			</div>
@@ -474,19 +474,19 @@
 
 		<!-- ── Quick Links ───────────────────────────────────────────── -->
 		<div class="qlinks">
-			<a href={resolve('/admin/posts')} class="ql"
-				><span class="ql__ic"><ArticleIcon size={18} /></span> Manage Posts</a
-			>
-			<a href={resolve('/admin/leads')} class="ql"
-				><span class="ql__ic"><FunnelSimpleIcon size={18} /></span> Lead Pipeline</a
-			>
+			<a href={resolve('/admin/posts')} class="ql">
+				<span class="ql__ic"><ArticleIcon size={18} /></span> Manage Posts
+			</a>
+			<a href={resolve('/admin/leads')} class="ql">
+				<span class="ql__ic"><FunnelSimpleIcon size={18} /></span> Lead Pipeline
+			</a>
 			<a href={resolve('/admin/inbox')} class="ql">
 				<span class="ql__ic"><TrayIcon size={18} /></span> Inbox
 				{#if kpis.unreadContacts > 0}<span class="ql__dot"></span>{/if}
 			</a>
-			<a href={resolve('/admin/analytics')} class="ql"
-				><span class="ql__ic"><ChartLineUpIcon size={18} /></span> Analytics</a
-			>
+			<a href={resolve('/admin/analytics')} class="ql">
+				<span class="ql__ic"><ChartLineUpIcon size={18} /></span> Analytics
+			</a>
 		</div>
 
 		<!-- ── Activity Feed ─────────────────────────────────────────── -->

@@ -236,19 +236,19 @@
 						immediately know you finally found what you have been searching for: not a marketer
 						reading basic candlestick slides off a screen, and not a sales pitch for a fake "holy
 						grail" indicator, but
-						<strong
-							>a complete, step-by-step institutional curriculum built to make you a self-sufficient
-							trader</strong
-						>.
+						<strong>
+							a complete, step-by-step institutional curriculum built to make you a self-sufficient
+							trader
+						</strong>.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know how infuriating it is to waste money on trading courses that don't work in
-							live markets, because I stood on the losing end myself in the past.</strong
-						>
-						Most trading education companies charge $2,500 to $5,000 for basic retail patterns that Wall
-						Street algorithms actively hunt for liquidity. That is why I built {BRAND.name}
+						<strong>
+							I know how infuriating it is to waste money on trading courses that don't work in live
+							markets, because I stood on the losing end myself in the past.
+						</strong>
+						Most trading education companies charge $2,500 to $5,000 for basic retail patterns that
+						Wall Street algorithms actively hunt for liquidity. That is why I built {BRAND.name}
 						on one unbreakable rule:
 						<strong>we put people over profits.</strong>
 					</p>
@@ -256,11 +256,10 @@
 					<p class="body-copy">
 						Personally mentored by former Goldman Sachs Partner
 						<strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman Sachs
-						Global Special Situations Group), who described me as
-						<em>"the future of trading"</em>, I codified our entire methodology (<strong
-							>"The Move Prior to The Move™"</strong
-						>) into structured, accessible courses. You learn the exact pure price structure,
-						Options Greeks mathematics, and macro cycle rules behind our archived calls on the
+						Global Special Situations Group), who described me as <em>"the future of trading"</em>,
+						I codified our entire methodology (<strong>"The Move Prior to The Move™"</strong>) into
+						structured, accessible courses. You learn the exact pure price structure, Options Greeks
+						mathematics, and macro cycle rules behind our archived calls on the
 						<strong>2020 COVID Top and Bottom</strong>, the
 						<strong>2022 Market Top and Bottom</strong>, and our
 						<strong>+600% overnight OXY Put Options case study</strong>.
@@ -399,9 +398,9 @@
 				<div class="courses-coming-soon-box" role="region" aria-label="Courses Coming Soon">
 					<div class="courses-coming-soon-badge-row">
 						<span class="courses-coming-soon-badge">Curriculum in Active Production</span>
-						<span class="courses-coming-soon-badge-sub"
-							>High-Definition Video Modules • Spring 2027</span
-						>
+						<span class="courses-coming-soon-badge-sub">
+							High-Definition Video Modules • Spring 2027
+						</span>
 					</div>
 					<h3 class="courses-coming-soon__title">COURSES COMING SOON!</h3>
 					<p class="courses-coming-soon__sub">
@@ -439,9 +438,9 @@
 					<div class="courses-coming-soon__grid">
 						<div class="courses-coming-soon__item">
 							<span class="courses-coming-soon__item-num">01 // FOUNDATIONS</span>
-							<strong class="courses-coming-soon__item-title"
-								>Core Foundations &amp; Order Flow</strong
-							>
+							<strong class="courses-coming-soon__item-title">
+								Core Foundations &amp; Order Flow
+							</strong>
 							<p>
 								The Move Prior to The Move™ methodology and institutional accumulation footprints.
 							</p>
@@ -512,24 +511,26 @@
 							At <strong>{BRAND.name}</strong>, every course in our curriculum is built around a
 							single, battle-tested institutional architecture created by
 							<strong>Billy Ribeiro</strong> under the direct mentorship of former Goldman Sachs
-							Partner <strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman
-							Sachs Global Special Situations Group). Whether you are studying our $500+ Small Account
-							course, our Options Greeks masterclass, or our Macro Cycle course, every module speaks the
-							exact same language:
+							Partner <strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of
+							Goldman Sachs Global Special Situations Group). Whether you are studying our $500+
+							Small Account course, our Options Greeks masterclass, or our Macro Cycle course, every
+							module speaks the exact same language:
 						</p>
 						<ul class="lineage-list">
 							<li>
-								<strong>1. Price &amp; Liquidity Structure First:</strong> Identifying where retail stops
-								are pooled and where institutional balance sheets are absorbing supply or demand.
+								<strong>1. Price &amp; Liquidity Structure First:</strong> Identifying where retail
+								stops are pooled and where institutional balance sheets are absorbing supply or
+								demand.
 							</li>
 							<li>
-								<strong>2. Mathematical Options &amp; Greeks Structuring:</strong> Selecting the exact
-								Delta, Gamma, Theta, and Vega profile that gives you asymmetric 3R to 5R reward-to-risk.
+								<strong>2. Mathematical Options &amp; Greeks Structuring:</strong> Selecting the
+								exact Delta, Gamma, Theta, and Vega profile that gives you asymmetric 3R to 5R
+								reward-to-risk.
 							</li>
 							<li>
-								<strong>3. Pre-Planned Entries, Exits &amp; Hard Stops:</strong> Never entering a single
-								trade without an objective trigger price, tiered profit targets, and a hard invalidation
-								stop-loss.
+								<strong>3. Pre-Planned Entries, Exits &amp; Hard Stops:</strong> Never entering a
+								single trade without an objective trigger price, tiered profit targets, and a hard
+								invalidation stop-loss.
 							</li>
 						</ul>
 					</div>
@@ -546,8 +547,9 @@
 							<strong>"The Move Prior to The Move™"</strong>, bringing institutional order-flow
 							discipline to self-directed traders after calling the 2020 COVID top and bottom, the
 							2022 bull top and bear bottom, and executing a contrarian defined-risk
-							<strong>OXY put options trade for a reported +600% overnight gain</strong> during high-volume
-							institutional distribution (past performance is not indicative of future results).
+							<strong>OXY put options trade for a reported +600% overnight gain</strong> during
+							high-volume institutional distribution (past performance is not indicative of future
+							results).
 						</p>
 						<div class="lineage-card__links">
 							<a href={resolve('/about' as '/')} class="btn btn--outline btn--full">
@@ -657,16 +659,16 @@
 							{#if faq.id === 'beginner-500-account'}
 								<p class="faq-item__answer">
 									Start with
-									<strong
-										>Course 02 (The $500+ Small Account Compounding &amp; T+1 Cash Rotation
-										Blueprint)</strong
-									>
+									<strong>
+										Course 02 (The $500+ Small Account Compounding &amp; T+1 Cash Rotation
+										Blueprint)
+									</strong>
 									paired with <strong>Course 08 (Ironclad Risk Architecture)</strong>. They give you
 									the exact mathematical position-sizing rules, cash-account settlement rotation,
 									and pre-trade checklists we execute daily inside our
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-										>Small Accounts Room</a
-									>.
+									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+										Small Accounts Room
+									</a>.
 								</p>
 							{:else if faq.id === 'indicators-scanners-optional'}
 								<p class="faq-item__answer">
@@ -680,17 +682,17 @@
 								<p class="faq-item__answer">
 									Our <strong>Courses</strong> give you permanent, on-demand video modules and
 									written playbooks to study at your own pace. Our
-									<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}
-										>Live Trading Rooms</a
-									>
+									<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}>
+										Live Trading Rooms
+									</a>
 									and
-									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-										>Alert Services</a
-									>
+									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+										Alert Services
+									</a>
 									let you execute those playbooks alongside our desk in real time. Our
-									<a href={resolve('/mentorship' as '/')}>1-on-1 Mentorship</a> is an application-and-approval-only
-									private coaching partnership for Portfolio Managers, Pro Traders, and Struggling Traders
-									seeking direct personal transformation.
+									<a href={resolve('/mentorship' as '/')}>1-on-1 Mentorship</a> is an
+									application-and-approval-only private coaching partnership for Portfolio Managers,
+									Pro Traders, and Struggling Traders seeking direct personal transformation.
 								</p>
 							{:else}
 								<p class="faq-item__answer">

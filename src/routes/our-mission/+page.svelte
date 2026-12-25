@@ -256,30 +256,28 @@
 
 				<p class="lead-copy">
 					Most trading education services are built with a single, predatory goal: extract as much
-					money from you as possible by selling overpriced courses and fake "holy grail" indicators. <strong
-						>{BRAND.name} was built to burn that model to the ground.</strong
-					>
+					money from you as possible by selling overpriced courses and fake "holy grail" indicators.
+					<strong>{BRAND.name} was built to burn that model to the ground.</strong>
 				</p>
 
 				<p class="body-copy">
 					Because I have stood on the losing end of the market in the past, I know the sickening
 					feeling of trusting a "guru" only to realize their indicators repaint and their trade
-					calls are hindsight lies. When former Wall Street Goldman Sachs legend <strong
-						>Mark "Goldfinger" McGoldrick</strong
-					>
-					mentored me directly and called me <em>"the future of trading,"</em> I made a vow: I would bring
-					real Wall Street execution to everyday people at a price anyone can afford.
+					calls are hindsight lies. When former Wall Street Goldman Sachs legend
+					<strong>Mark "Goldfinger" McGoldrick</strong> mentored me directly and called me
+					<em>"the future of trading,"</em> I made a vow: I would bring real Wall Street execution
+					to everyday people at a price anyone can afford.
 				</p>
 
 				<p class="body-copy">
 					Whether we are calling the <strong>2020 COVID Top and Bottom</strong>, calling the
 					<strong>2022 Market Top and Bottom</strong>, or executing a contrarian defined-risk
 					<strong>OXY put options trade for a reported 600% overnight gain</strong>
-					into institutional distribution (educational historical example; past performance does not guarantee
-					future results), our mission never changes:
-					<strong
-						>Pure price structure, asymmetric risk, and live execution. We put people over profits.</strong
-					>
+					into institutional distribution (educational historical example; past performance does not
+					guarantee future results), our mission never changes:
+					<strong>
+						Pure price structure, asymmetric risk, and live execution. We put people over profits.
+					</strong>
 				</p>
 
 				<blockquote class="mission-quote">
@@ -420,9 +418,10 @@
 					</div>
 					<h3 class="crisis-card__title">The $2,500 "Holy Grail" Indicator Scam</h3>
 					<p class="crisis-card__body">
-						Marketers code lagging oscillators that rewrite their signals <em>after</em> the candle closes,
-						slap a "94% Accuracy" label on a sales page, and charge desperate traders thousands of dollars.
-						When you load that indicator in a live market, it whipsaws your account to zero.
+						Marketers code lagging oscillators that rewrite their signals <em>after</em> the candle
+						closes, slap a "94% Accuracy" label on a sales page, and charge desperate traders
+						thousands of dollars. When you load that indicator in a live market, it whipsaws your
+						account to zero.
 					</p>
 					<div class="crisis-card__resolution">
 						<strong>Our Solution:</strong> We teach
@@ -449,13 +448,14 @@
 					<div class="crisis-card__resolution">
 						<strong>Our Solution:</strong> In our live rooms and our affordable alert-only tiers (<a
 							href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-							>Sunday Alpha Protocol</a
 						>
+							Sunday Alpha Protocol
+						</a>
 						&amp;
 						<a href={resolve('/alert-services/spx-profit-pulse' as '/')}>SPX Profit Pulse</a>), we
 						deliver detailed video watchlists with
-						<strong>exact targeted entries, profit exits, and hard invalidation stops</strong> ahead of
-						time.
+						<strong>exact targeted entries, profit exits, and hard invalidation stops</strong> ahead
+						of time.
 					</div>
 				</article>
 
@@ -472,12 +472,14 @@
 					</p>
 					<div class="crisis-card__resolution">
 						<strong>Our Solution:</strong> We built the
-						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-							>Small Accounts Room</a
-						>
+						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+							Small Accounts Room
+						</a>
 						specifically for accounts starting as low as <strong>$500</strong>, and the
-						<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>Swing Trading Room</a
-						> for working professionals who need multi-day precision.
+						<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
+							Swing Trading Room
+						</a>
+						for working professionals who need multi-day precision.
 					</div>
 				</article>
 			</div>
@@ -524,10 +526,9 @@
 							<ul class="pillar-link-list">
 								{#each pillar.routes as route (route.href)}
 									<li>
-										<a href={resolve(route.href as '/')} class="text-link"
-											>{route.label}
-											<ArrowRightIcon size={16} weight="bold" aria-hidden="true" /></a
-										>
+										<a href={resolve(route.href as '/')} class="text-link">
+											{route.label} <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
+										</a>
 									</li>
 								{/each}
 							</ul>
@@ -549,8 +550,8 @@
 					Six Ironclad Promises We Make to Every Trader Who Walks Through Our Doors
 				</h2>
 				<p class="body-copy section-intro__desc">
-					The proposed {BRAND.name} concept is intended to support an institution governed by six unbreakable
-					commitments to your success.
+					The proposed {BRAND.name} concept is intended to support an institution governed by six
+					unbreakable commitments to your success.
 				</p>
 			</div>
 

@@ -156,9 +156,9 @@
 					<p class="comp-card-copy">
 						Adding to an invalidated 0DTE contract compounds theta decay exponentially. Verify that
 						every alert carries one exact underlying stop print and test sizing first in our
-						<a href={resolve('/resources/options-calculator')} class="comp-inline-link"
-							>Options Greeks Calculator</a
-						>.
+						<a href={resolve('/resources/options-calculator')} class="comp-inline-link">
+							Options Greeks Calculator
+						</a>.
 					</p>
 				</article>
 			</div>

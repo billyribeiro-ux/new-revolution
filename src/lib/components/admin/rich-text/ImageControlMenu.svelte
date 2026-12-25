@@ -213,10 +213,11 @@
 		<span class="menu-divider" aria-hidden="true"></span>
 		<div class="menu-group" role="group" aria-label="Width">
 			{#each IMAGE_WIDTH_PRESETS as preset (preset.label)}
-				{@const active =
+				{const active = $derived(
 					preset.px === null
 						? width === null || !IMAGE_WIDTH_PRESETS.some((p) => p.px === width)
-						: width === preset.px}
+						: width === preset.px
+				)}
 				<button
 					type="button"
 					class={['menu-btn', { active }]}
@@ -233,9 +234,11 @@
 			type="button"
 			class={['menu-btn', { active: editingDetails, flag: missingAlt }]}
 			aria-pressed={editingDetails}
-			title={missingAlt
-				? 'Add alt text (missing: hurts SEO and accessibility)'
-				: 'Edit alt text, title and caption'}
+			title={
+				missingAlt
+					? 'Add alt text (missing: hurts SEO and accessibility)'
+					: 'Edit alt text, title and caption'
+			}
 			onclick={() => (editingDetails ? cancelEditor() : openEditor())}
 		>
 			{missingAlt ? 'Add alt text' : 'Alt'}

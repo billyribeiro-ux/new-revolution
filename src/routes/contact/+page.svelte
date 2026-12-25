@@ -33,9 +33,9 @@
 			<span class="section-kicker">Member Support, Editorial &amp; Mentorship Desk</span>
 			<h1 id="contact-h1" class="hero-h1">Contact {BRAND.name}</h1>
 			<p class="lead-copy">
-				Reach the {BRAND.name} desk for questions regarding our Live Trading Rooms, SPX Profit Pulse and
-				Sunday Alpha Protocol watchlists, 1-on-1 mentorship applications, or primary-source editorial
-				feedback across the United States and Canada.
+				Reach the {BRAND.name} desk for questions regarding our Live Trading Rooms, SPX Profit Pulse
+				and Sunday Alpha Protocol watchlists, 1-on-1 mentorship applications, or primary-source
+				editorial feedback across the United States and Canada.
 			</p>
 			<p class="meta-byline">
 				Led by <a href={resolve('/about')}>{BRAND.founder.name}</a> • Desk Hours:
@@ -72,8 +72,8 @@
 				<p>
 					Private 1-on-1 coaching in <strong>{BRAND.methodology}</strong> is strictly by application
 					and selective review. Review full program criteria on our
-					<a href={resolve('/mentorship')}>1-on-1 Mentorship</a> page before submitting your trading background
-					and risk objectives.
+					<a href={resolve('/mentorship')}>1-on-1 Mentorship</a> page before submitting your trading
+					background and risk objectives.
 				</p>
 			</article>
 			<article class="info-card">
@@ -94,9 +94,9 @@
 	<aside class="disclaimer-strip" aria-label="Educational risk disclaimer">
 		<p>
 			<strong>Risk Disclosure:</strong>
-			{BRAND.name} provides impersonal financial education and market-structure research only — never
-			personalized investment, legal, or tax advice. Trading stocks, ETFs, and options involves substantial
-			risk of loss.
+			{BRAND.name} provides impersonal financial education and market-structure research only —
+			never personalized investment, legal, or tax advice. Trading stocks, ETFs, and options
+			involves substantial risk of loss.
 		</p>
 	</aside>
 </main>

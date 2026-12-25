@@ -48,7 +48,6 @@ function updateDocument(): void {
 
 /** @deprecated Dark-only mode — setTheme is a no-op. */
 export function setTheme(_theme: Theme): void {
-	void _theme;
 	// No-op: dark mode only.
 }
 

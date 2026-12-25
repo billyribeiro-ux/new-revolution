@@ -163,9 +163,9 @@
 	{:else if loadError}
 		<div class="email-analytics__error">
 			<p class="email-analytics__error-msg">⚠ {loadError}</p>
-			<button type="button" class="email-analytics__btn" onclick={() => loadEmailAnalytics()}
-				>Retry</button
-			>
+			<button type="button" class="email-analytics__btn" onclick={() => loadEmailAnalytics()}>
+				Retry
+			</button>
 		</div>
 	{:else if metrics}
 		<!-- KPI Cards -->
@@ -301,14 +301,16 @@
 						<p>
 							High bounce rate: <strong>{fmtPct(metrics.bounceRate)}</strong> ({fmt(
 								metrics.bounced
-							)} bounced)
+							)}
+							bounced)
 						</p>
 					{/if}
 					{#if metrics.complaintRate > 0.5}
 						<p>
 							Spam complaints: <strong>{fmtPct(metrics.complaintRate)}</strong> ({fmt(
 								metrics.complained
-							)} complaints)
+							)}
+							complaints)
 						</p>
 					{/if}
 				</div>

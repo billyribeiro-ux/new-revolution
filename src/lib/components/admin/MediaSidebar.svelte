@@ -116,7 +116,8 @@
 					name="editDescription"
 					class="ml-input"
 					rows="2"
-					bind:value={editDescription}></textarea>
+					bind:value={editDescription}
+				></textarea>
 			</label>
 
 			<label class="ml-field" for="ml-meta-folder">

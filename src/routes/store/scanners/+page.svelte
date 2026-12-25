@@ -327,19 +327,20 @@
 						institutional move is already 80% over. Our
 						<strong>Institutional Trading Scanners</strong> scan thousands of stocks, ETFs, and
 						options chains in real time, surfacing
-						<strong
-							>multi-timeframe volatility squeezes, institutional liquidity sweeps, and smart-money
-							accumulation before the breakout candle even prints</strong
-						>.
+						<strong>
+							multi-timeframe volatility squeezes, institutional liquidity sweeps, and smart-money
+							accumulation before the breakout candle even prints
+						</strong>.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know the frustration of missing A+ moves or buying late at the top, because I stood
-							on the losing end myself in the past.</strong
-						>
-						Retail traders lose because they waste hours hunting for setups manually while Wall Street
-						algorithms scan the entire market in milliseconds. When former Goldman Sachs Partner
+						<strong>
+							I know the frustration of missing A+ moves or buying late at the top, because I stood
+							on the losing end myself in the past.
+						</strong>
+						Retail traders lose because they waste hours hunting for setups manually while Wall
+						Street algorithms scan the entire market in milliseconds. When former Goldman Sachs
+						Partner
 						<strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman Sachs
 						Global Special Situations Group) mentored me directly and called me
 						<em>"the future of trading,"</em> I learned how institutional desks filter the tape.
@@ -551,11 +552,13 @@
 												font-size="9"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#ffffff">NVDA ▲</text
+												fill="#ffffff"
 											>
-											<text x="56" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc"
-												>ULTRA SQUEEZE</text
-											>
+												NVDA ▲
+											</text>
+											<text x="56" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc">
+												ULTRA SQUEEZE
+											</text>
 											<rect
 												x="112"
 												y="32"
@@ -571,11 +574,13 @@
 												font-size="9"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#ffffff">SPY ▲</text
+												fill="#ffffff"
 											>
-											<text x="160" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc"
-												>6-TF ALIGNED</text
-											>
+												SPY ▲
+											</text>
+											<text x="160" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc">
+												6-TF ALIGNED
+											</text>
 											<rect x="216" y="32" width="96" height="42" fill="#ffffff" />
 											<text
 												x="264"
@@ -583,16 +588,20 @@
 												font-size="9"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#000000">META ▲</text
+												fill="#000000"
 											>
+												META ▲
+											</text>
 											<text
 												x="264"
 												y="64"
 												font-size="7.5"
 												font-weight="800"
 												text-anchor="middle"
-												fill="#000000">FIRING NOW</text
+												fill="#000000"
 											>
+												FIRING NOW
+											</text>
 										</svg>
 									{:else if scanner.radarPattern === 'sweep'}
 										<svg viewBox="0 0 320 84" class="scanner-svg">
@@ -670,9 +679,9 @@
 
 								<div class="scanner-card__banner-bottom">
 									<span itemprop="applicationCategory">{scanner.categoryLabel}</span>
-									<span class="scanner-card__platforms" itemprop="operatingSystem"
-										>{scanner.platforms}</span
-									>
+									<span class="scanner-card__platforms" itemprop="operatingSystem">
+										{scanner.platforms}
+									</span>
 								</div>
 							</div>
 
@@ -732,9 +741,7 @@
 					<a href={resolve('/methodology')} class="btn btn--outline">
 						Explore Pure Price Structure →
 					</a>
-					<a href={resolve('/store/courses')} class="btn btn--outline">
-						Explore Trading Courses →
-					</a>
+					<a href={resolve('/store/courses')} class="btn btn--outline">Explore Trading Courses →</a>
 				</div>
 			</div>
 		</section>
@@ -782,8 +789,8 @@
 						</h3>
 						<p class="workflow-card__copy">
 							Load the flagged ticker onto your chart and apply
-							<a href={resolve('/methodology')}>The Move Prior to The Move™</a> to verify the exact entry
-							trigger, average bar duration, and binary invalidation stop-loss.
+							<a href={resolve('/methodology')}>The Move Prior to The Move™</a> to verify the exact
+							entry trigger, average bar duration, and binary invalidation stop-loss.
 						</p>
 					</article>
 
@@ -797,9 +804,9 @@
 						</h3>
 						<p class="workflow-card__copy">
 							Plug your entry and stop into our free
-							<a href={resolve('/resources/options-calculator')}>Options Calculator</a> to select the
-							optimal Delta, expiration window, or vertical spread, ensuring your risk is 100% capped
-							before submitting the order.
+							<a href={resolve('/resources/options-calculator')}>Options Calculator</a> to select
+							the optimal Delta, expiration window, or vertical spread, ensuring your risk is 100%
+							capped before submitting the order.
 						</p>
 					</article>
 				</div>
@@ -868,8 +875,8 @@
 						<p class="faq-item__answer">
 							Every scanner includes one-click import links and custom thinkScript code for
 							<strong>ThinkorSwim</strong> (working inside both Stock Hacker, Option Hacker, and
-							dynamic MarketWatch watchlist columns) as well as <strong>TradingView</strong> alert and
-							screener templates, plus a step-by-step installation walkthrough video.
+							dynamic MarketWatch watchlist columns) as well as <strong>TradingView</strong> alert
+							and screener templates, plus a step-by-step installation walkthrough video.
 						</p>
 					</details>
 
@@ -882,8 +889,8 @@
 							<strong>Never.</strong> All 8 scanners run on real-time market data using confirmed
 							bar-close institutional math. Even better, because our scanners look for
 							<em>pre-ignition volatility compression</em> and <em>liquidity absorption</em>, they
-							alert you <strong>before</strong> the breakout candle fires rather than chasing extended
-							moves.
+							alert you <strong>before</strong> the breakout candle fires rather than chasing
+							extended moves.
 						</p>
 					</details>
 
@@ -894,12 +901,12 @@
 						</summary>
 						<p class="faq-item__answer">
 							If you are building a small account starting around $500, use
-							<strong
-								>Scanner 04 ($500+ Small Account Affordable Options &amp; Spread Scanner)</strong
-							>, which filters strictly for liquid options contracts and vertical spreads that fit a
-							small risk budget. If you work a 9-to-5 career, use
-							<strong>Scanner 05 (Working Professional 20-Minute End-of-Day Swing Scanner)</strong> to
-							plan conditional multi-day orders in the evening.
+							<strong>
+								Scanner 04 ($500+ Small Account Affordable Options &amp; Spread Scanner)
+							</strong>, which filters strictly for liquid options contracts and vertical spreads
+							that fit a small risk budget. If you work a 9-to-5 career, use
+							<strong>Scanner 05 (Working Professional 20-Minute End-of-Day Swing Scanner)</strong>
+							to plan conditional multi-day orders in the evening.
 						</p>
 					</details>
 
@@ -917,9 +924,9 @@
 							<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a>,
 							and use them to curate the setups in
 							<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a> and
-							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-								>Sunday Alpha Protocol</a
-							>.
+							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+								Sunday Alpha Protocol
+							</a>.
 						</p>
 					</details>
 				</div>

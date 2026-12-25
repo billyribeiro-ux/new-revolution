@@ -33,8 +33,9 @@
 			<span class="section-kicker">Subscription &amp; Digital Access Governance</span>
 			<h1 id="refund-h1" class="hero-h1">Cancellation &amp; Refund Policy</h1>
 			<p class="lead-copy">
-				{BRAND.name} maintains transparent, plain-English billing and cancellation standards across all
-				digital trading rooms, alert services, educational courses, and selective 1-on-1 mentorship enrollments.
+				{BRAND.name} maintains transparent, plain-English billing and cancellation standards across
+				all digital trading rooms, alert services, educational courses, and selective 1-on-1
+				mentorship enrollments.
 			</p>
 			<p class="meta-byline">
 				Published by <a href={resolve('/about')}>{BRAND.founder.name}</a> • Effective
@@ -87,8 +88,8 @@
 		<p>
 			<strong>Billing &amp; Risk Notice:</strong> Review our
 			<a href={resolve('/terms-of-service')}>Terms of Service</a> and
-			<a href={resolve('/risk-disclosure')}>Risk Disclosure</a> prior to any enrollment. Trading involves
-			substantial risk of loss.
+			<a href={resolve('/risk-disclosure')}>Risk Disclosure</a> prior to any enrollment. Trading
+			involves substantial risk of loss.
 		</p>
 	</aside>
 </main>

@@ -187,35 +187,35 @@
 					<p class="lead-copy">
 						When you load our custom indicators onto your charts, you immediately see what 95% of
 						retail traders are blind to:
-						<strong
-							>where institutional balance sheets are accumulating, where retail breakout chasers
-							are trapped, and where volatility is about to explode</strong
-						>, with zero repainting and zero hindsight lies.
+						<strong>
+							where institutional balance sheets are accumulating, where retail breakout chasers are
+							trapped, and where volatility is about to explode
+						</strong>, with zero repainting and zero hindsight lies.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I hate the online indicator industry because I have stood on the losing end myself in
-							the past.</strong
-						>
-						I know how predatory marketers operate: they take a free lagging oscillator, add lookahead
-						code that erases losing arrows after the candle closes, slap a $2,500 price tag on it, and
-						call it a "holy grail." At {BRAND.name},
+						<strong>
+							I hate the online indicator industry because I have stood on the losing end myself in
+							the past.
+						</strong>
+						I know how predatory marketers operate: they take a free lagging oscillator, add
+						lookahead code that erases losing arrows after the candle closes, slap a $2,500 price
+						tag on it, and call it a "holy grail." At {BRAND.name},
 						<strong>we put people over profits</strong>.
 					</p>
 
 					<p class="body-copy">
 						Mentored directly by former Goldman Sachs Partner
 						<strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman Sachs
-						Global Special Situations Group), who called me
-						<em>"the future of trading"</em>, I engineered our proprietary indicator suite (led by
+						Global Special Situations Group), who called me <em>"the future of trading"</em>, I
+						engineered our proprietary indicator suite (led by
 						<strong>"The Move Prior to The Move™"</strong>) to expose real institutional footprints.
 						These are the exact tools on our screens when we called the
 						<strong>2020 COVID Top and Bottom</strong>, called the
 						<strong>2022 Market Top and Bottom</strong>, and shorted
-						<strong
-							>Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain</strong
-						>
+						<strong>
+							Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain
+						</strong>
 						while Warren Buffett bought millions long.
 					</p>
 
@@ -267,9 +267,9 @@
 							<dd>
 								Works seamlessly on 1-minute scalping charts, multi-day swing charts for working
 								professionals, and affordable options setups in our
-								<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-									>Small Accounts Room</a
-								>.
+								<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+									Small Accounts Room
+								</a>.
 							</dd>
 						</div>
 						<div class="engineering-list__item">
@@ -277,9 +277,9 @@
 							<dd>
 								Every indicator includes complete installation guides, strategy training, and live
 								daily demonstration inside our
-								<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}
-									>Live Trading Rooms</a
-								>.
+								<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}>
+									Live Trading Rooms
+								</a>.
 							</dd>
 						</div>
 					</dl>
@@ -436,9 +436,10 @@
 							Calling the February 2020 Breakdown &amp; March 2020 Capitulation Low
 						</h3>
 						<p class="proof-card__copy">
-							Using <strong>The Move Prior to The Move™ (MP_EarlyInNOut)</strong> and our multi-timeframe
-							volatility telemetry, we warned traders of institutional exhaustion before the February
-							2020 crash cascaded and identified the exact March 2020 capitulation bottom.
+							Using <strong>The Move Prior to The Move™ (MP_EarlyInNOut)</strong> and our
+							multi-timeframe volatility telemetry, we warned traders of institutional exhaustion
+							before the February 2020 crash cascaded and identified the exact March 2020
+							capitulation bottom.
 						</p>
 					</article>
 
@@ -451,8 +452,8 @@
 						<p class="proof-card__copy">
 							Once is luck; twice is institutional architecture. Our
 							<strong>Smart-Money Relative Volume</strong> and <strong>Trend Thrust</strong>
-							indicators flagged the January 2022 distribution top and pinpointed the October 2022 institutional
-							accumulation low in real time.
+							indicators flagged the January 2022 distribution top and pinpointed the October 2022
+							institutional accumulation low in real time.
 						</p>
 					</article>
 				</div>
@@ -482,8 +483,8 @@
 								<p class="faq-item__answer">
 									<strong>Never.</strong> Every study overlay in our Store uses confirmed bar-close
 									logic. Once a candle closes and a signal, squeeze dot, abandoned bar, or gamma
-									level prints on your chart, it stays there permanently. We built {BRAND.name} to destroy
-									the paid indicator script scam, not participate in it.
+									level prints on your chart, it stays there permanently. We built {BRAND.name} to
+									destroy the paid indicator script scam, not participate in it.
 								</p>
 							{:else if faq.id === 'platforms-markets'}
 								<p class="faq-item__answer">
@@ -500,27 +501,28 @@
 								<p class="faq-item__answer">
 									Yes. Because our indicators plot objective entry triggers and tight structural
 									stop-loss invalidation levels, they are ideal both for
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-										>Small Accounts Room ($500+)</a
-									>
+									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+										Small Accounts Room ($500+)
+									</a>
 									traders who need strict risk caps and for 9-to-5 working professionals in our
-									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
-										>Swing Trading Room</a
-									>
+									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
+										Swing Trading Room
+									</a>
 									and
-									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-										>Sunday Alpha Protocol</a
-									>
+									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+										Sunday Alpha Protocol
+									</a>
 									alert tier.
 								</p>
 							{:else}
 								<p class="faq-item__answer">
 									Our
 									<a href={resolve('/store/scanners' as '/')}>Institutional Scanners</a>
-									automatically scan the entire market in real time to find tickers triggering our indicator
-									conditions (such as Multi-Timeframe Squeezes or Liquidity Sweeps), while our
-									<a href={resolve('/store/courses' as '/')}>Trading Courses</a> teach you the complete
-									Goldman Sachs-mentored execution rules behind every setup.
+									automatically scan the entire market in real time to find tickers triggering our
+									indicator conditions (such as Multi-Timeframe Squeezes or Liquidity Sweeps), while
+									our
+									<a href={resolve('/store/courses' as '/')}>Trading Courses</a> teach you the
+									complete Goldman Sachs-mentored execution rules behind every setup.
 								</p>
 							{/if}
 						</details>

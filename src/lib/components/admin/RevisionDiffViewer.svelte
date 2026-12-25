@@ -129,7 +129,9 @@
 						Saved {new Date(revision.createdAt).toLocaleString()} · {revision.wordCount} words ({revision.wordCountDelta >=
 						0
 							? `+${revision.wordCountDelta}`
-							: revision.wordCountDelta}) · +{diffSummaryCounts.added} / -{diffSummaryCounts.removed}
+							: revision.wordCountDelta}) · +{diffSummaryCounts.added} / -{
+							diffSummaryCounts.removed
+						}
 						words vs current
 					</span>
 				</div>
@@ -180,7 +182,7 @@
 					<button type="button" class="btn-restore" onclick={() => onRestore(revision.id)}>
 						Restore This Revision
 					</button>
-					<button type="button" class="btn-close" onclick={onClose}> Close </button>
+					<button type="button" class="btn-close" onclick={onClose}>Close</button>
 				</div>
 			</header>
 

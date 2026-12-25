@@ -27,7 +27,7 @@
 			{/if}
 		</div>
 
-		<form method="POST" use:enhance class="login-form">
+		<form method="POST" {@attach enhance()} class="login-form">
 			<div class="field">
 				<label for="{uid}-email">Email</label>
 				<input

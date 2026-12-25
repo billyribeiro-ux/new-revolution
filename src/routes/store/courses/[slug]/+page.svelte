@@ -497,16 +497,16 @@
 
 						<ul class="hero-preview-list">
 							<li>
-								<strong>✓ 3 Dynamic Volatility Filters:</strong> Automatically adapts to quiet accumulation,
-								normal trend, and extreme volatility regimes.
+								<strong>✓ 3 Dynamic Volatility Filters:</strong> Automatically adapts to quiet
+								accumulation, normal trend, and extreme volatility regimes.
 							</li>
 							<li>
-								<strong>✓ 18-Timeframe Alignment Ribbon:</strong> See when intraday, daily, and weekly
-								compressions align on a single screen.
+								<strong>✓ 18-Timeframe Alignment Ribbon:</strong> See when intraday, daily, and
+								weekly compressions align on a single screen.
 							</li>
 							<li>
-								<strong>✓ On-Chart Historical Stats Engine:</strong> Displays average gain, bar duration,
-								and firing ratios at the top of any chart.
+								<strong>✓ On-Chart Historical Stats Engine:</strong> Displays average gain, bar
+								duration, and firing ratios at the top of any chart.
 							</li>
 							<li>
 								<strong>✓ Built for Every Trader:</strong> Engineered for working professionals,
@@ -558,27 +558,27 @@
 								<ul class="package-checklist">
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('core-indicator')}
-											>Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)</button
-										>
+										<button type="button" onclick={() => scrollToSection('core-indicator')}>
+											Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('multi-timeframe')}
-											>Multi-Timeframe Compression Matrix (Up to 18 Timeframes)</button
-										>
+										<button type="button" onclick={() => scrollToSection('multi-timeframe')}>
+											Multi-Timeframe Compression Matrix (Up to 18 Timeframes)
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('stats-engine')}
-											>On-Chart Historical Expectancy &amp; Squeeze Stats Engine</button
-										>
+										<button type="button" onclick={() => scrollToSection('stats-engine')}>
+											On-Chart Historical Expectancy &amp; Squeeze Stats Engine
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('bonus-early-in-out')}
-											><strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator</button
-										>
+										<button type="button" onclick={() => scrollToSection('bonus-early-in-out')}>
+											<strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
@@ -633,39 +633,39 @@
 								<ul class="package-checklist">
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('accelerator-class')}
-											><strong>INCLUDED:</strong> 6-Module Move Prior to The Move™ Accelerator Class</button
-										>
+										<button type="button" onclick={() => scrollToSection('accelerator-class')}>
+											<strong>INCLUDED:</strong> 6-Module Move Prior to The Move™ Accelerator Class
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('core-indicator')}
-											>Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)</button
-										>
+										<button type="button" onclick={() => scrollToSection('core-indicator')}>
+											Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('multi-timeframe')}
-											>Multi-Timeframe Compression Matrix (Up to 18 Timeframes)</button
-										>
+										<button type="button" onclick={() => scrollToSection('multi-timeframe')}>
+											Multi-Timeframe Compression Matrix (Up to 18 Timeframes)
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('stats-engine')}
-											>On-Chart Historical Expectancy &amp; Squeeze Stats Engine</button
-										>
+										<button type="button" onclick={() => scrollToSection('stats-engine')}>
+											On-Chart Historical Expectancy &amp; Squeeze Stats Engine
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<button type="button" onclick={() => scrollToSection('bonus-early-in-out')}
-											><strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator</button
-										>
+										<button type="button" onclick={() => scrollToSection('bonus-early-in-out')}>
+											<strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator
+										</button>
 									</li>
 									<li>
 										<span class="package-check" aria-hidden="true">✓</span>
-										<span
-											>Written Execution Playbook, Options Greeks Matrix &amp; Install Session</span
-										>
+										<span>
+											Written Execution Playbook, Options Greeks Matrix &amp; Install Session
+										</span>
 									</li>
 								</ul>
 							</div>
@@ -771,14 +771,16 @@
 															font-size="9"
 															font-weight="900"
 															text-anchor="middle"
-															fill="#000000">1. STRUCTURE</text
+															fill="#000000"
 														>
-														<text x="61" y="106" font-size="8" text-anchor="middle" fill="#333333"
-															>Order Flow &amp;</text
-														>
-														<text x="61" y="118" font-size="8" text-anchor="middle" fill="#333333"
-															>Absorption</text
-														>
+															1. STRUCTURE
+														</text>
+														<text x="61" y="106" font-size="8" text-anchor="middle" fill="#333333">
+															Order Flow &amp;
+														</text>
+														<text x="61" y="118" font-size="8" text-anchor="middle" fill="#333333">
+															Absorption
+														</text>
 
 														<rect
 															x="121"
@@ -795,14 +797,16 @@
 															font-size="9"
 															font-weight="900"
 															text-anchor="middle"
-															fill="#000000">2. GREEKS</text
+															fill="#000000"
 														>
-														<text x="170" y="106" font-size="8" text-anchor="middle" fill="#333333"
-															>Delta, Gamma,</text
-														>
-														<text x="170" y="118" font-size="8" text-anchor="middle" fill="#333333"
-															>Theta &amp; Vega</text
-														>
+															2. GREEKS
+														</text>
+														<text x="170" y="106" font-size="8" text-anchor="middle" fill="#333333">
+															Delta, Gamma,
+														</text>
+														<text x="170" y="118" font-size="8" text-anchor="middle" fill="#333333">
+															Theta &amp; Vega
+														</text>
 
 														<rect x="230" y="60" width="98" height="84" fill="#000000" />
 														<text
@@ -811,14 +815,16 @@
 															font-size="9"
 															font-weight="900"
 															text-anchor="middle"
-															fill="#ffffff">3. EXECUTION</text
+															fill="#ffffff"
 														>
-														<text x="279" y="106" font-size="8" text-anchor="middle" fill="#dddddd"
-															>Exact Entry,</text
-														>
-														<text x="279" y="118" font-size="8" text-anchor="middle" fill="#dddddd"
-															>Target &amp; Stop</text
-														>
+															3. EXECUTION
+														</text>
+														<text x="279" y="106" font-size="8" text-anchor="middle" fill="#dddddd">
+															Exact Entry,
+														</text>
+														<text x="279" y="118" font-size="8" text-anchor="middle" fill="#dddddd">
+															Target &amp; Stop
+														</text>
 													</svg>
 												{:else if comp.svgType === 'core-indicator'}
 													<svg viewBox="0 0 340 160" class="comp-svg">
@@ -917,8 +923,10 @@
 															font-size="16"
 															font-weight="900"
 															text-anchor="middle"
-															fill="#000000">79.4%</text
+															fill="#000000"
 														>
+															79.4%
+														</text>
 														<text
 															x="87"
 															y="114"
@@ -947,8 +955,10 @@
 															font-size="16"
 															font-weight="900"
 															text-anchor="middle"
-															fill="#000000">30–45 DTE</text
+															fill="#000000"
 														>
+															30–45 DTE
+														</text>
 														<text
 															x="253"
 															y="114"
@@ -1107,11 +1117,10 @@
 
 								<p class="body-copy">
 									Unlike internet marketers who have never sat near an institutional desk, and
-									unlike educators who exist only to sell $3,000 courses, <strong
-										>Billy Ribeiro</strong
-									>
-									built {BRAND.name} after standing on the losing end himself early in his career and
-									vowing to protect everyday retail traders from fake "holy grail" scams.
+									unlike educators who exist only to sell $3,000 courses,
+									<strong>Billy Ribeiro</strong> built {BRAND.name} after standing on the losing end
+									himself early in his career and vowing to protect everyday retail traders from
+									fake "holy grail" scams.
 								</p>
 
 								<p class="body-copy">
@@ -1125,13 +1134,14 @@
 
 								<p class="body-copy">
 									Armed with his signature system, <strong>"The Move Prior to The Move™,"</strong>
-									Billy brought institutional order-flow discipline to self-directed traders: accurately
-									calling both the
+									Billy brought institutional order-flow discipline to self-directed traders:
+									accurately calling both the
 									<strong>2020 COVID Crash Top and Generational Bottom</strong>, calling the
 									<strong>2022 Bull Market Top and Bear Bottom</strong>, and executing a contrarian
 									defined-risk <strong>OXY put options trade</strong> during high-volume
-									institutional distribution for a reported <strong>600% overnight gain</strong> (educational
-									historical example; past performance is not indicative of future results).
+									institutional distribution for a reported
+									<strong>600% overnight gain</strong> (educational historical example; past
+									performance is not indicative of future results).
 								</p>
 
 								<div class="cta-row">

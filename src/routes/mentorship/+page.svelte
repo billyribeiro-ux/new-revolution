@@ -199,15 +199,13 @@
 			<div class="hero-section__content">
 				<div class="eyebrow-banner">
 					<span class="eyebrow-banner__tag">Strictly By Application &amp; Approval Only</span>
-					<span class="eyebrow-banner__text">
-						Goldman Sachs Prop Lineage • People Over Profits
-					</span>
+					<span class="eyebrow-banner__text">Goldman Sachs Prop Lineage • People Over Profits</span>
 				</div>
 
 				<hgroup>
 					<p class="hero-h1__kicker seo-kicker">
-						Private <span class="text-nowrap">1-on-1</span> Stock &amp; Options Trading Mentorship for
-						Portfolio Managers, Pro Traders &amp; Struggling Traders
+						Private <span class="text-nowrap">1-on-1</span> Stock &amp; Options Trading Mentorship
+						for Portfolio Managers, Pro Traders &amp; Struggling Traders
 					</p>
 					<h1 id="mentorship-h1" class="hero-h1">
 						<span class="hero-h1__display">
@@ -218,16 +216,18 @@
 
 				<p class="lead-copy">
 					If our goal were making quick money off subscriptions, there would be a "Buy Now" checkout
-					button on this page. <strong
-						>There isn’t one, because at {BRAND.name}, we care about people, not collecting fees.</strong
-					>
+					button on this page.
+					<strong>
+						There isn’t one, because at {BRAND.name}, we care about people, not collecting fees.
+					</strong>
 				</p>
 
 				<p class="body-copy">
 					Whether you are a <strong>Portfolio Manager</strong> seeking macro inflection timing and
 					asymmetric options hedging, a <strong>Full-Time Professional Trader</strong> fighting to
 					break through a six- or seven-figure PnL plateau, or a <strong>Struggling Trader</strong>
-					exhausted from losing money to fake "holy grail" indicators, I know exactly where you stand.
+					exhausted from losing money to fake "holy grail" indicators, I know exactly where you
+					stand.
 					<strong>I have stood on the losing end myself in the past</strong>
 					before being mentored directly by former Goldman Sachs Partner
 					<strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman Sachs
@@ -240,9 +240,10 @@
 					<strong>2020 COVID Top and Bottom</strong>, calling the
 					<strong>2022 Market Top and Bottom</strong>, and executing a contrarian defined-risk
 					<strong>OXY put options trade</strong> during high-volume institutional distribution for a
-					reported <strong>600% overnight gain</strong> (educational historical example; past performance
-					is not indicative of future results). Now, we open a strictly limited number of private 1-on-1
-					seats each quarter to pass that exact institutional edge directly to you.
+					reported <strong>600% overnight gain</strong> (educational historical example; past
+					performance is not indicative of future results). Now, we open a strictly limited number
+					of private 1-on-1 seats each quarter to pass that exact institutional edge directly to
+					you.
 				</p>
 				<HistoricalDisclosure />
 
@@ -297,16 +298,16 @@
 						<dd>
 							<strong>Portfolio Managers</strong> (Macro &amp; Options Hedging),
 							<strong>Professional Traders</strong>
-							(Scaling &amp; Order Flow), and <strong>Struggling Traders</strong> (Complete Mechanical
-							Turnaround).
+							(Scaling &amp; Order Flow), and <strong>Struggling Traders</strong> (Complete
+							Mechanical Turnaround).
 						</dd>
 					</div>
 					<div class="admissions-specs__row">
 						<dt>02 // Institutional Lineage</dt>
 						<dd>
-							Asymmetric special-situations risk discipline shaped by former <strong
-								>Goldman Sachs Partner Mark "Goldfinger" McGoldrick</strong
-							> (Co-Founder &amp; Head of Goldman Sachs Global Special Situations Group).
+							Asymmetric special-situations risk discipline shaped by former
+							<strong>Goldman Sachs Partner Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp;
+							Head of Goldman Sachs Global Special Situations Group).
 						</dd>
 					</div>
 					<div class="admissions-specs__row">
@@ -370,10 +371,9 @@
 					the Corner
 				</h2>
 				<p class="body-copy section-header__desc">
-					A group webinar forces everyone into the same box. Because our mentorship is strictly <strong
-						>1-on-1</strong
-					>, your curriculum, risk architecture, and live drills are custom-engineered around one of
-					three dedicated tracks:
+					A group webinar forces everyone into the same box. Because our mentorship is strictly
+					<strong>1-on-1</strong>, your curriculum, risk architecture, and live drills are
+					custom-engineered around one of three dedicated tracks:
 				</p>
 			</div>
 
@@ -404,9 +404,9 @@
 								<ul class="deliverable-list">
 									{#each track.deliverables as item (item)}
 										<li>
-											<span class="deliverable-check" aria-hidden="true"
-												><CheckCircleIcon size={18} weight="fill" /></span
-											>
+											<span class="deliverable-check" aria-hidden="true">
+												<CheckCircleIcon size={18} weight="fill" />
+											</span>
 											<span>{item}</span>
 										</li>
 									{/each}
@@ -452,20 +452,20 @@
 					</p>
 
 					<p class="body-copy">
-						Then I was mentored by former Goldman Sachs Partner <strong
-							>Mark "Goldfinger" McGoldrick</strong
-						> (Co-Founder &amp; Head of Goldman Sachs Global Special Situations Group and Founder of Mount
-						Kellett Capital Management). He didn't teach me how to sell courses; he taught me how institutional
-						balance sheets hunt retail stops, how liquidity dries up at macro tops, and how to deploy
-						options with mathematical asymmetry.
+						Then I was mentored by former Goldman Sachs Partner
+						<strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman Sachs
+						Global Special Situations Group and Founder of Mount Kellett Capital Management). He
+						didn't teach me how to sell courses; he taught me how institutional balance sheets hunt
+						retail stops, how liquidity dries up at macro tops, and how to deploy options with
+						mathematical asymmetry.
 					</p>
 
 					<p class="body-copy">
 						When you sit across from us in <strong>1-on-1 Mentorship</strong>, you get a mentor who
 						possesses the <strong>institutional firepower</strong> to advise Portfolio Managers and
 						Professional Traders on macro cycle turns, combined with the
-						<strong>genuine human empathy</strong> to take a struggling trader by the hand and rebuild
-						their confidence and execution brick by brick.
+						<strong>genuine human empathy</strong> to take a struggling trader by the hand and
+						rebuild their confidence and execution brick by brick.
 					</p>
 				</div>
 
@@ -478,9 +478,8 @@
 						<p class="proof-box__copy">
 							Personally mentored by Mark "Goldfinger" McGoldrick (Co-Founder & Co-Head of Goldman
 							Sachs Global Special Situations Group and Co-Founder of Mount Kellett Capital
-							Management), who explicitly called our founder <strong
-								>"the future of trading."</strong
-							>
+							Management), who explicitly called our founder
+							<strong>"the future of trading."</strong>
 						</p>
 					</div>
 
@@ -491,9 +490,8 @@
 						<h3 class="proof-box__title">Shorted OXY Live vs. Warren Buffett’s Long</h3>
 						<p class="proof-box__copy">
 							While Warren Buffett bought millions in Occidental Petroleum (OXY) and retail chased
-							the headline, we spotted institutional distribution and banked <strong
-								>600% overnight on OXY Put Options live</strong
-							>.
+							the headline, we spotted institutional distribution and banked
+							<strong>600% overnight on OXY Put Options live</strong>.
 						</p>
 						<HistoricalDisclosure />
 					</div>
@@ -530,7 +528,8 @@
 			<div class="section-heading">
 				<span class="eyebrow">{BRAND.slogan}</span>
 				<h2 id="protocol-h2">
-					Inside the Four-Phase <span class="text-nowrap">1&#8209;on&#8209;1</span> Transformation Architecture
+					Inside the Four-Phase <span class="text-nowrap">1&#8209;on&#8209;1</span> Transformation
+					Architecture
 				</h2>
 				<p class="body-copy section-header__desc">
 					Once your application is approved, we do not hand you a login to pre-recorded fluff and
@@ -555,9 +554,9 @@
 							<ul class="outcome-list">
 								{#each item.outcomes as outcome (outcome)}
 									<li>
-										<span class="outcome-bullet" aria-hidden="true"
-											><CaretRightIcon size={14} weight="fill" /></span
-										>
+										<span class="outcome-bullet" aria-hidden="true">
+											<CaretRightIcon size={14} weight="fill" />
+										</span>
 										<span>{outcome}</span>
 									</li>
 								{/each}
@@ -592,48 +591,56 @@
 					</div>
 					<ul class="vetting-list">
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> "Holy Grail" Shortcut Seekers:</strong
-							> Anyone looking for a magic repainting arrow indicator so they never have to learn price
-							structure or risk management.
+								/>
+								"Holy Grail" Shortcut Seekers:
+							</strong>
+							Anyone looking for a magic repainting arrow indicator so they never have to learn
+							price structure or risk management.
 						</li>
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> Uncoachable Egos:</strong
-							> Traders who refuse to journal their trades, ignore hard stop-loss levels, or blame the
+								/>
+								Uncoachable Egos:
+							</strong>
+							Traders who refuse to journal their trades, ignore hard stop-loss levels, or blame the
 							market instead of taking ownership.
 						</li>
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> Lottery-Ticket Gamblers:</strong
-							> Applicants looking to bet 100% of their rent money on a single 0DTE option trade overnight
-							without risk controls.
+								/>
+								Lottery-Ticket Gamblers:
+							</strong>
+							Applicants looking to bet 100% of their rent money on a single 0DTE option trade
+							overnight without risk controls.
 						</li>
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> Zero Time Commitment:</strong
-							> Anyone unwilling to show up prepared for their scheduled 1-on-1 trade reviews and execution
-							drills.
+								/>
+								Zero Time Commitment:
+							</strong>
+							Anyone unwilling to show up prepared for their scheduled 1-on-1 trade reviews and
+							execution drills.
 						</li>
 					</ul>
 				</div>
@@ -646,47 +653,55 @@
 					</div>
 					<ul class="vetting-list">
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Portfolio Managers &amp; Desk Leads:</strong
-							> Seeking institutional macro inflection timing, liquidity-sweep telemetry, and asymmetric
-							options hedging overlays.
+								/>
+								Portfolio Managers &amp; Desk Leads:
+							</strong>
+							Seeking institutional macro inflection timing, liquidity-sweep telemetry, and
+							asymmetric options hedging overlays.
 						</li>
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Full-Time &amp; Developing Pro Traders:</strong
-							> Ready to audit their execution leaks, scale contract/share sizing mathematically, and
+								/>
+								Full-Time &amp; Developing Pro Traders:
+							</strong>
+							Ready to audit their execution leaks, scale contract/share sizing mathematically, and
 							master order flow.
 						</li>
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Coachable Struggling Traders:</strong
-							> Honest about past losses, ready to throw away fake guru habits, and committed to following
-							a mechanical entry/exit/stop checklist.
+								/>
+								Coachable Struggling Traders:
+							</strong>
+							Honest about past losses, ready to throw away fake guru habits, and committed to
+							following a mechanical entry/exit/stop checklist.
 						</li>
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Long-Term Builders ($500+ to $10M+):</strong
-							> Regardless of starting capital, traders who treat this as an elite profession and put
+								/>
+								Long-Term Builders ($500+ to $10M+):
+							</strong>
+							Regardless of starting capital, traders who treat this as an elite profession and put
 							in the work.
 						</li>
 					</ul>
@@ -712,8 +727,10 @@
 							type="button"
 							class="btn btn-primary"
 							data-concept-offer
-							onclick={openConceptOffer}>About this unavailable concept</button
+							onclick={openConceptOffer}
 						>
+							About this unavailable concept
+						</button>
 						<span class="eyebrow">Application Interface Prototype • Disabled</span>
 						<h2 id="application-h2">
 							Preview the Proposed <span class="text-nowrap">1-on-1</span> Mentorship Application
@@ -767,9 +784,9 @@
 									/>
 									<span class="track-radio-card__tag">Track 01</span>
 									<strong class="track-radio-card__title">Portfolio Manager / Allocator</strong>
-									<span class="track-radio-card__desc"
-										>Macro cycle timing, options hedging &amp; institutional execution</span
-									>
+									<span class="track-radio-card__desc">
+										Macro cycle timing, options hedging &amp; institutional execution
+									</span>
 								</label>
 
 								<label
@@ -789,9 +806,9 @@
 									/>
 									<span class="track-radio-card__tag">Track 02</span>
 									<strong class="track-radio-card__title">Professional / Active Trader</strong>
-									<span class="track-radio-card__desc"
-										>Breaking PnL plateaus, scaling size &amp; order-flow mastery</span
-									>
+									<span class="track-radio-card__desc">
+										Breaking PnL plateaus, scaling size &amp; order-flow mastery
+									</span>
 								</label>
 
 								<label
@@ -811,9 +828,9 @@
 									/>
 									<span class="track-radio-card__tag">Track 03</span>
 									<strong class="track-radio-card__title">Struggling Trader Turnaround</strong>
-									<span class="track-radio-card__desc"
-										>Stop the bleeding, unlearn fake guru habits &amp; rebuild mechanically</span
-									>
+									<span class="track-radio-card__desc">
+										Stop the bleeding, unlearn fake guru habits &amp; rebuild mechanically
+									</span>
 								</label>
 							</div>
 						</fieldset>
@@ -881,9 +898,9 @@
 
 						<!-- Step 3: Trading Profile & Diagnostic Audit -->
 						<fieldset class="form-fieldset">
-							<legend class="form-legend"
-								>03 // Capital Mandate, Markets Traded &amp; Diagnostic Audit</legend
-							>
+							<legend class="form-legend">
+								03 // Capital Mandate, Markets Traded &amp; Diagnostic Audit
+							</legend>
 							<div class="form-grid-2">
 								<div class="form-field">
 									<label for="applicant-capital">Current Trading Capital or AUM Tier *</label>
@@ -894,41 +911,41 @@
 										autocomplete="off"
 										required
 									>
-										<option value="$500 – $5,000 (Small Account Turnaround)"
-											>$500 – $5,000 (Small Account Turnaround)</option
-										>
-										<option value="$5,000 – $25,000 (Developing Trader)"
-											>$5,000 – $25,000 (Developing Trader)</option
-										>
-										<option value="$25,000 – $100,000 (Active / Full-Time)"
-											>$25,000 – $100,000 (Active / Full-Time)</option
-										>
-										<option value="$100,000 – $1,000,000 (Professional Desk)"
-											>$100,000 – $1,000,000 (Professional Desk)</option
-										>
-										<option value="$1,000,000+ (Portfolio Manager / Institutional / Family Office)"
-											>$1,000,000+ (Portfolio Manager / Institutional / Family Office)</option
-										>
+										<option value="$500 – $5,000 (Small Account Turnaround)">
+											$500 – $5,000 (Small Account Turnaround)
+										</option>
+										<option value="$5,000 – $25,000 (Developing Trader)">
+											$5,000 – $25,000 (Developing Trader)
+										</option>
+										<option value="$25,000 – $100,000 (Active / Full-Time)">
+											$25,000 – $100,000 (Active / Full-Time)
+										</option>
+										<option value="$100,000 – $1,000,000 (Professional Desk)">
+											$100,000 – $1,000,000 (Professional Desk)
+										</option>
+										<option value="$1,000,000+ (Portfolio Manager / Institutional / Family Office)">
+											$1,000,000+ (Portfolio Manager / Institutional / Family Office)
+										</option>
 									</select>
 								</div>
 
 								<div class="form-field">
-									<label for="applicant-schedule"
-										>Primary Trading Schedule &amp; Availability *</label
-									>
+									<label for="applicant-schedule">
+										Primary Trading Schedule &amp; Availability *
+									</label>
 									<select id="applicant-schedule" name="scheduleType" autocomplete="off" required>
-										<option value="Full-Time Market Hours (9:30 AM – 4:00 PM ET)"
-											>Full-Time Market Hours (9:30 AM – 4:00 PM ET)</option
-										>
-										<option value="Portfolio Manager / Institutional Mandate"
-											>Portfolio Manager / Institutional Mandate</option
-										>
-										<option value="Working Professional (9-to-5 / Swing & Pre-Planned Execution)"
-											>Working Professional (9-to-5 / Swing &amp; Pre-Planned Execution)</option
-										>
-										<option value="Opening Bell Only (First 60–90 Minutes)"
-											>Opening Bell Only (First 60–90 Minutes)</option
-										>
+										<option value="Full-Time Market Hours (9:30 AM – 4:00 PM ET)">
+											Full-Time Market Hours (9:30 AM – 4:00 PM ET)
+										</option>
+										<option value="Portfolio Manager / Institutional Mandate">
+											Portfolio Manager / Institutional Mandate
+										</option>
+										<option value="Working Professional (9-to-5 / Swing & Pre-Planned Execution)">
+											Working Professional (9-to-5 / Swing &amp; Pre-Planned Execution)
+										</option>
+										<option value="Opening Bell Only (First 60–90 Minutes)">
+											Opening Bell Only (First 60–90 Minutes)
+										</option>
 									</select>
 								</div>
 							</div>
@@ -963,9 +980,9 @@
 								/>
 								<span>
 									<strong>Mandatory Candidate Pledge:</strong> I understand that {BRAND.name}
-									1-on-1 Mentorship is strictly by application and approval only. If accepted, I commit
-									to being 100% coachable, abandoning fake "holy grail" indicator shortcuts, and following
-									strict institutional risk and stop-loss rules.
+									1-on-1 Mentorship is strictly by application and approval only. If accepted, I
+									commit to being 100% coachable, abandoning fake "holy grail" indicator shortcuts,
+									and following strict institutional risk and stop-loss rules.
 								</span>
 							</label>
 						</div>
@@ -1005,7 +1022,8 @@
 			<div class="section-heading">
 				<span class="eyebrow">Direct Answers • Zero Evasion</span>
 				<h2 id="mentorship-faq-h2">
-					Frequently Asked Questions About <span class="text-nowrap">1-on-1</span> Mentorship Admissions
+					Frequently Asked Questions About <span class="text-nowrap">1-on-1</span> Mentorship
+					Admissions
 				</h2>
 			</div>
 
@@ -1055,7 +1073,7 @@
 				>
 					Sunday Alpha Protocol Video Watchlist
 				</a>
-				<a href={resolve('/methodology')} class="btn btn-outline-dark"> Our Methodology </a>
+				<a href={resolve('/methodology')} class="btn btn-outline-dark">Our Methodology</a>
 			</div>
 		</div>
 	</section>

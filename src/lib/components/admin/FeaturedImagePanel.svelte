@@ -153,7 +153,8 @@
 			rows="4"
 			placeholder="Detailed visual description for creating this cover graphic..."
 			bind:value={coverImageDescription}
-			oninput={() => onChange?.()}></textarea>
+			oninput={() => onChange?.()}
+		></textarea>
 	</label>
 </div>
 

@@ -190,7 +190,7 @@
 			>
 				Reset from Title
 			</button>
-			<button type="button" class="btn-inline" onclick={onPickCoverImage}> Add Media </button>
+			<button type="button" class="btn-inline" onclick={onPickCoverImage}>Add Media</button>
 			{#if slugChecking}
 				<span class="slug-badge is-checking">Checking...</span>
 			{:else if slugAvailable === true}
@@ -226,7 +226,8 @@
 					class="textarea-input"
 					rows={3}
 					placeholder="Concise summary for blog index cards and feeds (auto-fills from body if blank)..."
-					bind:value={form.excerpt}></textarea>
+					bind:value={form.excerpt}
+				></textarea>
 			</label>
 		</div>
 	</section>
@@ -266,9 +267,7 @@
 		<div id="panel-seo" class="metabox-body" hidden={activeMainTab !== 'seo'}>
 			<div class={['gate-summary-box', seoToneClass]}>
 				<div class="gate-header">
-					<strong>
-						SEO Audit Score: {seoEvaluation.score}/100 ({seoEvaluation.label})
-					</strong>
+					<strong>SEO Audit Score: {seoEvaluation.score}/100 ({seoEvaluation.label})</strong>
 					<span>
 						{seoEvaluation.publishable
 							? 'Ready to Publish'
@@ -383,7 +382,8 @@
 
 			<label class="field-block" for="post-meta-description">
 				<span class="field-label">
-					Meta Description ({form.metaDescription.length}/{META_DESCRIPTION_MAX} chars, target 120-160)
+					Meta Description ({form.metaDescription.length}/{META_DESCRIPTION_MAX} chars, target
+					120-160)
 				</span>
 				<textarea
 					id="post-meta-description"
@@ -392,15 +392,14 @@
 					rows={2}
 					maxlength={META_DESCRIPTION_MAX}
 					placeholder="Auto-fills from Excerpt/Body if left blank..."
-					bind:value={form.metaDescription}></textarea>
+					bind:value={form.metaDescription}
+				></textarea>
 			</label>
 
 			<!-- Live Google SERP Preview -->
 			<div class="serp-preview">
 				<span class="serp-label">Google Search Preview</span>
-				<div class="serp-url">
-					{BRAND.host} › blog › {form.slug || 'article-slug'}
-				</div>
+				<div class="serp-url">{BRAND.host} › blog › {form.slug || 'article-slug'}</div>
 				<div class="serp-title">
 					{renderedMetaTitle.renderedTitle || `Article Headline | ${BRAND.name}`}
 				</div>
@@ -437,7 +436,7 @@
 							placeholder="Defaults to Cover Image"
 							bind:value={form.ogImage}
 						/>
-						<button type="button" class="btn-inline" onclick={onPickOgImage}> Pick </button>
+						<button type="button" class="btn-inline" onclick={onPickOgImage}>Pick</button>
 					</div>
 				</div>
 			</div>
@@ -453,7 +452,8 @@
 					rows={2}
 					maxlength={OG_DESCRIPTION_MAX}
 					placeholder="Defaults to Meta Description"
-					bind:value={form.ogDescription}></textarea>
+					bind:value={form.ogDescription}
+				></textarea>
 			</label>
 
 			<div class="two-col">
@@ -577,7 +577,7 @@
 							placeholder="Defaults to OG / Cover Image"
 							bind:value={form.twitterImage}
 						/>
-						<button type="button" class="btn-inline" onclick={onPickTwitterImage}> Pick </button>
+						<button type="button" class="btn-inline" onclick={onPickTwitterImage}>Pick</button>
 					</div>
 				</div>
 			</div>
@@ -665,7 +665,7 @@
 
 			<div class="repeater-header">
 				<strong class="field-label">FAQ Items (visible accordion)</strong>
-				<button type="button" class="btn-inline" onclick={addFaqRow}> + Add FAQ Item </button>
+				<button type="button" class="btn-inline" onclick={addFaqRow}>+ Add FAQ Item</button>
 			</div>
 
 			{#if form.faqItems.length === 0}
@@ -700,7 +700,8 @@
 								rows={2}
 								aria-label="FAQ answer {idx + 1}"
 								placeholder="Answer (aim for 40+ characters)..."
-								bind:value={faq.answer}></textarea>
+								bind:value={faq.answer}
+							></textarea>
 						</div>
 					{/each}
 				</div>
@@ -783,7 +784,8 @@
 					class="textarea-input code-textarea"
 					rows={4}
 					placeholder={`{"@context": "https://schema.org", ...}`}
-					bind:value={form.customJsonLd}></textarea>
+					bind:value={form.customJsonLd}
+				></textarea>
 			</label>
 
 			<div class="revision-section">

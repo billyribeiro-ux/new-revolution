@@ -159,7 +159,14 @@
 					<h2 id="workbench-h2" class="opt-panel-title">01 · Contract &amp; Risk Parameters</h2>
 
 					<div class="opt-strategy-pills" role="group" aria-label="Option Strategy">
-						{#each [['long_call', 'Long Call'], ['long_put', 'Long Put'], ['bull_call_spread', 'Bull Call Spread'], ['bear_put_spread', 'Bear Put Spread']] as [id, label] (id)}
+						{#each
+							[
+								['long_call', 'Long Call'],
+								['long_put', 'Long Put'],
+								['bull_call_spread', 'Bull Call Spread'],
+								['bear_put_spread', 'Bear Put Spread']
+							] as [id, label] (id)
+						}
 							<button
 								type="button"
 								class={['opt-pill', { 'is-active': strategy === id }]}
@@ -224,9 +231,9 @@
 						<div class="opt-kpi">
 							<span class="opt-kpi__label">Est. Unit Debit</span>
 							<strong class="opt-kpi__val">${result.unitDebit.toFixed(2)}</strong>
-							<span class="opt-kpi__sub"
-								>${result.totalCommittedCapital.toFixed(0)} total outlay</span
-							>
+							<span class="opt-kpi__sub">
+								${result.totalCommittedCapital.toFixed(0)} total outlay
+							</span>
 						</div>
 						<div class="opt-kpi">
 							<span class="opt-kpi__label">Expiration Breakeven</span>
@@ -319,9 +326,8 @@
 						</svg>
 						<figcaption>
 							Simulated analytical Black-Scholes payoff (excludes brokerage commissions, live
-							bid-ask slippage, and early assignment; see <a href={resolve('/risk-disclosure')}
-								>CFTC Rule 4.41 notice</a
-							>).
+							bid-ask slippage, and early assignment; see
+							<a href={resolve('/risk-disclosure')}>CFTC Rule 4.41 notice</a>).
 						</figcaption>
 					</figure>
 

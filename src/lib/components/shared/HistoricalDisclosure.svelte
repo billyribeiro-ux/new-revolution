@@ -5,10 +5,9 @@
 <p class="historical-disclosure">
 	Historical examples are selected educational case studies, not typical results. Hypothetical or
 	simulated results have limitations, including hindsight and differences from actual execution, as
-	described in CFTC Rule 4.41. Trading can result in loss. Review the <a
-		href={resolve('/track-record')}>evidence and limitations</a
-	>
-	and <a href={resolve('/risk-disclosure')}>risk disclosure</a>.
+	described in CFTC Rule 4.41. Trading can result in loss. Review the
+	<a href={resolve('/track-record')}>evidence and limitations</a> and
+	<a href={resolve('/risk-disclosure')}>risk disclosure</a>.
 </p>
 
 <style>

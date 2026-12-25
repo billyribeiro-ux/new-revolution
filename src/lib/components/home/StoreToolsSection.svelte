@@ -17,9 +17,7 @@
 	<div class="container">
 		<div class="section-heading reveal" {@attach revealOnScroll}>
 			<div class="eyebrow">RESEARCH / STRUCTURE</div>
-			<h2 id="tools-title">
-				Better tools. <span class="highlight">Deeper understanding.</span>
-			</h2>
+			<h2 id="tools-title">Better tools. <span class="highlight">Deeper understanding.</span></h2>
 			<p class="copy">
 				Technology should help you map market structure clearly without selling false promises.
 				Combine clean multi-timeframe structure with disciplined risk coursework.

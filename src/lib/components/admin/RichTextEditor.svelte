@@ -937,7 +937,7 @@
 
 		<!-- Media & Embeds -->
 		<div class="toolbar-group">
-			<button type="button" class="tool-btn" onclick={triggerMediaPicker}> Image </button>
+			<button type="button" class="tool-btn" onclick={triggerMediaPicker}>Image</button>
 
 			<div class="popover-anchor" onfocusout={handlePopoverFocusOut}>
 				<button
@@ -968,9 +968,9 @@
 							type="url"
 							class="popover-input"
 							aria-label="Embed URL"
-							placeholder={embedKind === 'tweet'
-								? 'https://x.com/user/status/123...'
-								: 'https://...'}
+							placeholder={
+								embedKind === 'tweet' ? 'https://x.com/user/status/123...' : 'https://...'
+							}
 							bind:value={embedInputUrl}
 							onkeydown={(e) => {
 								if (e.key === 'Enter') {
@@ -1650,9 +1650,11 @@
 			role="listbox"
 			tabindex="-1"
 			aria-label="Slash commands"
-			aria-activedescendant={filteredSlashItems[slashIndex]
-				? `slash-item-${filteredSlashItems[slashIndex].id}`
-				: undefined}
+			aria-activedescendant={
+				filteredSlashItems[slashIndex]
+					? `slash-item-${filteredSlashItems[slashIndex].id}`
+					: undefined
+			}
 		>
 			{#if filteredSlashItems.length === 0}
 				<div class="slash-empty">No matching commands. Press Enter to continue typing.</div>
@@ -1712,7 +1714,8 @@
 				aria-label="HTML source"
 				value={rawHtmlBuffer}
 				oninput={(e) => handleHtmlSourceInput((e.currentTarget as HTMLTextAreaElement).value)}
-				rows="24"></textarea>
+				rows="24"
+			></textarea>
 		{/if}
 	</div>
 

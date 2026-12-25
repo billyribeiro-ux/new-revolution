@@ -128,8 +128,8 @@
 				<p class="hub-byline">
 					Reviewed by the
 					<a href={resolve('/about')}>{BRAND.name} Editorial &amp; Trading Desk</a>
-					· Updated <time datetime="2026-11-15">November 15, 2026</time> · Educational market research;
-					trading equities and options involves substantial risk of loss.
+					· Updated <time datetime="2026-11-15">November 15, 2026</time> · Educational market
+					research; trading equities and options involves substantial risk of loss.
 				</p>
 			</div>
 
@@ -147,7 +147,7 @@
 
 				<div class="fit-selector__controls">
 					<div class="fit-group">
-						<span id="fit-schedule-label" class="fit-group__label"> 01 / Market Availability </span>
+						<span id="fit-schedule-label" class="fit-group__label">01 / Market Availability</span>
 						<div class="fit-group__pills" role="group" aria-labelledby="fit-schedule-label">
 							{#each SCHEDULE_CHOICES as choice (choice.id)}
 								<button
@@ -191,7 +191,9 @@
 
 				<div class="fit-result" aria-live="polite">
 					<div class="fit-result__head">
-						{#each UNIQUE_ROOM_RECOMMENDATIONS as item (`badge-${item.primaryBadge}|${item.rationale}`)}
+						{#each
+							UNIQUE_ROOM_RECOMMENDATIONS as item (`badge-${item.primaryBadge}|${item.rationale}`)
+						}
 							<span class="fit-result__badge fit-result__ghost" aria-hidden="true">
 								{item.primaryBadge}
 							</span>
@@ -200,7 +202,8 @@
 					</div>
 
 					<div class="room-tabs" role="tablist" aria-label="Compare live trading rooms">
-						{#each LIVE_TRADING_ROOMS_CARDS as room (room.id)}<button
+						{#each LIVE_TRADING_ROOMS_CARDS as room (room.id)}
+							<button
 								type="button"
 								role="tab"
 								id={`room-tab-${room.id}`}
@@ -208,8 +211,11 @@
 								aria-controls="room-fit-panel"
 								tabindex={activeRoom.id === room.id ? 0 : -1}
 								onclick={() => (selectedRoom = room.id)}
-								onkeydown={handleRoomKey}>{room.title}</button
-							>{/each}
+								onkeydown={handleRoomKey}
+							>
+								{room.title}
+							</button>
+						{/each}
 					</div>
 					<div
 						role="tabpanel"
@@ -221,9 +227,9 @@
 							<span class="fit-result__live">{activeRoom.title}</span>
 						</h3>
 						<p class="fit-result__copy">{activeRoom.summary}</p>
-						<a class="fit-result__alt" href={resolve(activeRoom.href)}
-							>Explore {activeRoom.title} →</a
-						>
+						<a class="fit-result__alt" href={resolve(activeRoom.href)}>
+							Explore {activeRoom.title} →
+						</a>
 					</div>
 
 					<!-- Pure CSS Grid 1/1 Intrinsic Prose Stack: identical <p> tags guarantee 0px height delta across all 9 states -->
@@ -280,7 +286,7 @@
 
 			<div class="rooms-light-grid">
 				{#each LIVE_TRADING_ROOMS_CARDS as room (room.id)}
-					{@const isMatched = room.id === recommendation.primaryRoomId}
+					{const isMatched = $derived(room.id === recommendation.primaryRoomId)}
 					<article class={['room-light-card', { 'is-matched': isMatched }]}>
 						<div class="room-light-card__top">
 							<div class="room-light-card__status-row">
@@ -383,9 +389,9 @@
 				<div class="desk-protocol-bar">
 					<p>
 						Evaluate position sizing and contract risk independently using our free educational
-						<a href={resolve('/resources/intraday-margin-calculator')}
-							>Intraday Margin &amp; Position Sizing Calculator</a
-						>
+						<a href={resolve('/resources/intraday-margin-calculator')}>
+							Intraday Margin &amp; Position Sizing Calculator
+						</a>
 						and
 						<a href={resolve('/resources/options-calculator')}>Options Risk Calculator</a>, or
 						review our <a href={resolve('/about')}>Editorial &amp; Desk Standards</a>.

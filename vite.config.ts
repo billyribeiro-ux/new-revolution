@@ -258,7 +258,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
 				experimental: { async: true }
 			},
-			adapter: adapter({ runtime: 'nodejs24.x' }),
+			adapter: adapter({ runtime: 'nodejs26.x' }),
 			extensions: ['.svelte', '.svx', '.md'],
 			experimental: { remoteFunctions: true }
 		})

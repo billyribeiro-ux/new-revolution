@@ -237,14 +237,14 @@
 				</p>
 
 				<p class="body-copy">
-					<strong
-						>I know what it feels like to be on the losing end of the market, because I stood there
-						myself in the past.</strong
-					>
-					I know the frustration of working hard at your job, buying an overpriced course from an internet
-					guru, and watching your swing trades get chopped to pieces because nobody taught you institutional
-					accumulation, options time-decay control, or hard stop-losses. That is why we built this room
-					with one uncompromising rule:
+					<strong>
+						I know what it feels like to be on the losing end of the market, because I stood there
+						myself in the past.
+					</strong>
+					I know the frustration of working hard at your job, buying an overpriced course from an
+					internet guru, and watching your swing trades get chopped to pieces because nobody taught
+					you institutional accumulation, options time-decay control, or hard stop-losses. That is
+					why we built this room with one uncompromising rule:
 					<strong>we put people over profits.</strong>
 				</p>
 
@@ -257,9 +257,9 @@
 					<strong>2020 COVID Top and Bottom</strong>, calling the
 					<strong>2022 Bull Market Top and Bear Bottom</strong>, and executing a contrarian
 					defined-risk <strong>OXY put options trade</strong> during high-volume institutional
-					distribution for a reported <strong>600% overnight gain</strong> (educational historical example;
-					past performance is not indicative of future results). Now, we hand you that exact multi-day
-					institutional playbook in 15 to 20 minutes a day.
+					distribution for a reported <strong>600% overnight gain</strong> (educational historical
+					example; past performance is not indicative of future results). Now, we hand you that
+					exact multi-day institutional playbook in 15 to 20 minutes a day.
 				</p>
 				<HistoricalDisclosure />
 
@@ -371,9 +371,9 @@
 
 					<div class="blueprint-item">
 						<div class="blueprint-item__top">
-							<span class="blueprint-item__code"
-								>04 // Hard Stop-Loss &amp; Tiered Profit Targets</span
-							>
+							<span class="blueprint-item__code">
+								04 // Hard Stop-Loss &amp; Tiered Profit Targets
+							</span>
 							<span class="blueprint-item__pill">3R–5R Asymmetry</span>
 						</div>
 						<p>
@@ -386,9 +386,9 @@
 				<div class="swing-blueprint__footer">
 					<p class="swing-blueprint__note">
 						Only want the video watchlist &amp; alerts without the full room? See
-						<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-							>Sunday Alpha Protocol →</a
-						>
+						<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+							Sunday Alpha Protocol →
+						</a>
 					</p>
 				</div>
 			</aside>
@@ -428,9 +428,9 @@
 							<ul class="check-list">
 								{#each step.deliverables as deliverable (deliverable)}
 									<li>
-										<span class="deliverable-check" aria-hidden="true"
-											><CheckCircleIcon size={18} weight="fill" /></span
-										>
+										<span class="deliverable-check" aria-hidden="true">
+											<CheckCircleIcon size={18} weight="fill" />
+										</span>
 										<span>{deliverable}</span>
 									</li>
 								{/each}
@@ -614,11 +614,11 @@
 						<h3 class="route-card__title">Sunday Alpha Protocol (Alert Service)</h3>
 						<p class="route-card__copy">
 							Prefer an ultra-affordable alert-only membership without full room sessions?
-							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-								>Sunday Alpha Protocol</a
-							>
-							sends you our detailed video watchlists and trade alerts complete with exact targeted entries,
-							profit exits, and stop-loss levels.
+							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+								Sunday Alpha Protocol
+							</a>
+							sends you our detailed video watchlists and trade alerts complete with exact targeted
+							entries, profit exits, and stop-loss levels.
 						</p>
 					</div>
 					<a
@@ -639,11 +639,11 @@
 						<h3 class="route-card__title">Small Accounts Room ($500+ Capital)</h3>
 						<p class="route-card__copy">
 							Growing an account starting as low as <strong>$500</strong>? Our dedicated
-							<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-								>Small Accounts Room</a
-							>
-							teaches strict small-account risk management, affordable options and stock selection, and
-							safe capital compounding.
+							<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+								Small Accounts Room
+							</a>
+							teaches strict small-account risk management, affordable options and stock selection,
+							and safe capital compounding.
 						</p>
 					</div>
 					<a

@@ -2,18 +2,15 @@ allowBuilds:
   sharp: true
   esbuild: true
 overrides:
+  # The Vercel tracer still pulls tar 7 through this release of node-pre-gyp.
+  '@mapbox/node-pre-gyp@2.0.3>tar': 8.2.1
   drizzle-kit>@esbuild-kit/esm-loader: '-'
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vitest: 5.1.0
-  vite-plus: 1.7.0
-  '@vitest/browser-playwright': 5.1.0
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vitest: 5.1.2
+  vite-plus: 1.12.0
+  '@vitest/browser-playwright': 5.1.2
+minimumReleaseAgeExclude:
+  - tar@8.2.1

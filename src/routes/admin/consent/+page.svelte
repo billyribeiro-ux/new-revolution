@@ -321,16 +321,20 @@
 											class="link-btn"
 											disabled={busy}
 											title="Delete this single record"
-											onclick={() => eraseRow(r.id)}>Delete</button
+											onclick={() => eraseRow(r.id)}
 										>
+											Delete
+										</button>
 										<span class="sep">|</span>
 										<button
 											type="button"
 											class="link-btn link-btn--danger"
 											disabled={busy}
 											title="Erase every record for this visitor (GDPR right to erasure)"
-											onclick={() => eraseVisitor(r.anonId)}>Erase visitor</button
+											onclick={() => eraseVisitor(r.anonId)}
 										>
+											Erase visitor
+										</button>
 									</td>
 								</tr>
 							{/each}
@@ -338,24 +342,26 @@
 					</table>
 				</div>
 				<div class="pager">
-					<p class="count">
-						{rangeFrom} to {rangeTo} of {total} record{total === 1 ? '' : 's'}
-					</p>
+					<p class="count">{rangeFrom} to {rangeTo} of {total} record{total === 1 ? '' : 's'}</p>
 					{#if totalPages > 1}
 						<div class="pager__ctrls">
 							<button
 								type="button"
 								class="btn btn--sm"
 								disabled={page === 0 || busy}
-								onclick={() => goToPage(page - 1)}>Previous</button
+								onclick={() => goToPage(page - 1)}
 							>
+								Previous
+							</button>
 							<span class="pager__pos">Page {page + 1} of {totalPages}</span>
 							<button
 								type="button"
 								class="btn btn--sm"
 								disabled={page >= totalPages - 1 || busy}
-								onclick={() => goToPage(page + 1)}>Next</button
+								onclick={() => goToPage(page + 1)}
 							>
+								Next
+							</button>
 						</div>
 					{/if}
 				</div>

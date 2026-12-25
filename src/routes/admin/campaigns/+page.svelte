@@ -396,7 +396,12 @@
 				<div class="table-wrap">
 					<table class="tbl">
 						<thead>
-							<tr><th>Variant</th><th>Impressions</th><th>Conversions</th><th>CTR</th></tr>
+							<tr>
+								<th>Variant</th>
+								<th>Impressions</th>
+								<th>Conversions</th>
+								<th>CTR</th>
+							</tr>
 						</thead>
 						<tbody>
 							{#each stats as s (s.variantKey)}

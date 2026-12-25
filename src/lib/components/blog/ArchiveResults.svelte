@@ -22,11 +22,9 @@
 		<section class="featured-section" aria-labelledby={`${uid}-featured`}>
 			<h2 id={`${uid}-featured`}>Featured article</h2>
 			<div class="featured-grid">
-				{#each listing.featuredPosts as post, i (post.id)}<PostCard
-						{post}
-						lead
-						eager={i === 0}
-					/>{/each}
+				{#each listing.featuredPosts as post, i (post.id)}
+					<PostCard {post} lead eager={i === 0} />
+				{/each}
 			</div>
 		</section>
 	{/if}
@@ -47,10 +45,9 @@
 			</div>
 			{#if listing.posts.length}
 				<div class="articles-grid">
-					{#each listing.posts as post, i (post.id)}<PostCard
-							{post}
-							eager={!listing.featuredPosts.length && i === 0}
-						/>{/each}
+					{#each listing.posts as post, i (post.id)}
+						<PostCard {post} eager={!listing.featuredPosts.length && i === 0} />
+					{/each}
 				</div>
 			{:else}
 				<div class="archive-empty">
@@ -61,22 +58,24 @@
 								? 'More articles will appear here once published.'
 								: 'Articles will appear here once published.'}
 					</p>
-					{#if listing.search}<a href={resolve(archiveHref(basePath))}
-							>Clear search and browse this archive</a
-						>{/if}
+					{#if listing.search}
+						<a href={resolve(archiveHref(basePath))}>Clear search and browse this archive</a>
+					{/if}
 				</div>
 			{/if}
 			{#if listing.pagination.totalPages > 1}
 				<nav class="pagination-nav" aria-label="Blog pagination">
-					{#if listing.pagination.page > 1}<a
-							href={resolve(archiveHref(basePath, listing.pagination.page - 1, listing.search))}
-							>Previous page</a
-						>{/if}
+					{#if listing.pagination.page > 1}
+						<a href={resolve(archiveHref(basePath, listing.pagination.page - 1, listing.search))}>
+							Previous page
+						</a>
+					{/if}
 					<span>Page {listing.pagination.page} of {listing.pagination.totalPages}</span>
-					{#if listing.pagination.page < listing.pagination.totalPages}<a
-							href={resolve(archiveHref(basePath, listing.pagination.page + 1, listing.search))}
-							>Next page</a
-						>{/if}
+					{#if listing.pagination.page < listing.pagination.totalPages}
+						<a href={resolve(archiveHref(basePath, listing.pagination.page + 1, listing.search))}>
+							Next page
+						</a>
+					{/if}
 				</nav>
 			{/if}
 		</section>

@@ -159,9 +159,9 @@
 									<a href={resolve(util.href as '/')}>{util.name}</a>
 								</strong>
 								<p class="flagship-utility-card__desc">{util.description}</p>
-								<a href={resolve(util.href as '/')} class="flagship-utility-card__link"
-									>{util.ctaLabel}</a
-								>
+								<a href={resolve(util.href as '/')} class="flagship-utility-card__link">
+									{util.ctaLabel}
+								</a>
 							</div>
 						{/each}
 					</div>
@@ -436,8 +436,10 @@
 										{#if isTodoRoute(item.href)}
 											<div class="resource-card__link" aria-disabled="true">
 												<span class="resource-card__label">{item.label}</span><span
-													class="resource-card__tag">Coming Soon</span
+													class="resource-card__tag"
 												>
+													Coming Soon
+												</span>
 											</div>
 										{:else}
 											<a href={resolve(item.href as '/')} class="resource-card__link">

@@ -74,9 +74,9 @@
 				<p class="lead-copy">
 					Retail chatrooms market hindsight peak-of-day screenshots while quietly deleting
 					stopped-out alerts. Our public trade ledger enforces a strict institutional standard: no
-					live trade row receives a <strong>Primary-Receipt Verified</strong> badge without a dated pre-trade
-					room or dispatch timestamp, exact contract parameters, and permanent retention of every stopped-out
-					invalidation.
+					live trade row receives a <strong>Primary-Receipt Verified</strong> badge without a dated
+					pre-trade room or dispatch timestamp, exact contract parameters, and permanent retention
+					of every stopped-out invalidation.
 				</p>
 
 				<div class="cta-row ledger-cta-row">
@@ -88,9 +88,7 @@
 						<span>Inspect Archived Case Studies</span>
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</button>
-					<a href={resolve('/methodology')} class="btn btn-outline">
-						Read {BRAND.methodology}
-					</a>
+					<a href={resolve('/methodology')} class="btn btn-outline">Read {BRAND.methodology}</a>
 				</div>
 
 				<p class="ledger-byline">
@@ -224,8 +222,8 @@
 				<div class="ledger-empty-track">
 					<p>
 						No archived pre-launch case studies in the <strong>{selectedTrack}</strong> filter yet.
-						Select <strong>All Documented Cases</strong> above to review our archived macro S&amp;P 500
-						and single-name options case studies.
+						Select <strong>All Documented Cases</strong> above to review our archived macro S&amp;P
+						500 and single-name options case studies.
 					</p>
 				</div>
 			{:else}
@@ -318,10 +316,10 @@
 				<h3 class="cftc-box__title">Mandatory CFTC Rule 4.41 &amp; Non-Typicality Notice</h3>
 				<p>
 					Historical structural case studies represent rare outlier market dislocations reported by
-					{BRAND.founder.name} and are <strong>not typical</strong> of everyday member results. Trading
-					equities, ETFs, and listed options — particularly 0DTE and short-dated contracts — carries substantial
-					risk of loss up to 100% of premium committed. Never trade with capital you cannot afford to
-					lose.
+					{BRAND.founder.name} and are <strong>not typical</strong> of everyday member results.
+					Trading equities, ETFs, and listed options — particularly 0DTE and short-dated contracts —
+					carries substantial risk of loss up to 100% of premium committed. Never trade with capital
+					you cannot afford to lose.
 				</p>
 			</aside>
 		</div>
@@ -363,9 +361,7 @@
 				<a href={resolve('/live-trading-rooms')} class="btn btn-outline-dark">
 					Compare Live Trading Rooms
 				</a>
-				<a href={resolve('/risk-disclosure')} class="btn btn-outline-dark">
-					Full Risk Disclosure
-				</a>
+				<a href={resolve('/risk-disclosure')} class="btn btn-outline-dark">Full Risk Disclosure</a>
 			</div>
 		</div>
 	</section>

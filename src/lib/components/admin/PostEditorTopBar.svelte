@@ -66,7 +66,7 @@
 <header class="editor-topbar">
 	<div class="topbar-main-row">
 		<div class="topbar-left">
-			<button type="button" class="btn-topbar" onclick={onBack}> Back to Posts </button>
+			<button type="button" class="btn-topbar" onclick={onBack}>Back to Posts</button>
 
 			<h1 class="topbar-title">
 				{postId ? 'Edit Post' : 'Add New Post'}
@@ -81,9 +81,7 @@
 				{status.toUpperCase()}
 			</span>
 
-			<span class="stats-pill">
-				{words} words · {chars} chars · {readingTime} min read
-			</span>
+			<span class="stats-pill">{words} words · {chars} chars · {readingTime} min read</span>
 
 			<span
 				class={[
@@ -94,9 +92,11 @@
 						'is-bad': seoScore < 50
 					}
 				]}
-				title={blockingCount > 0
-					? `${blockingCount} publish-blocking SEO issue(s)`
-					: 'All publish-gate checks passing'}
+				title={
+					blockingCount > 0
+						? `${blockingCount} publish-blocking SEO issue(s)`
+						: 'All publish-gate checks passing'
+				}
 			>
 				SEO {seoScore}/100{blockingCount > 0 ? ` (${blockingCount} blocking)` : ''}
 			</span>
@@ -161,8 +161,8 @@
 	{#if autosaveStatus === 'error'}
 		<div class="autosave-failure-slot" role="alert">
 			<span>
-				Autosave failed. Draft preserved in browser storage. Last saved: {lastSavedAt ||
-					'Not yet saved on server'}.
+				Autosave failed. Draft preserved in browser storage. Last saved:
+				{lastSavedAt || 'Not yet saved on server'}.
 			</span>
 			{#if onRetryAutosave}
 				<button type="button" class="btn-topbar" disabled={isSaving} onclick={onRetryAutosave}>

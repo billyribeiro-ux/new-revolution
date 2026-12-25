@@ -18,9 +18,7 @@
 		<div class="blog-header">
 			<div class="section-heading">
 				<div class="eyebrow dark">MARKET INTELLIGENCE / FREE EDUCATION</div>
-				<h2 id="blog-title">
-					The latest from <span class="manifesto-accent">our desk.</span>
-				</h2>
+				<h2 id="blog-title">The latest from <span class="manifesto-accent">our desk.</span></h2>
 				<p class="copy dark">
 					Stock and options breakdowns, small-account risk management, and practical trade planning
 					for working professionals.

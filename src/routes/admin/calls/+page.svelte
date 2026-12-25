@@ -177,7 +177,8 @@
 				</div>
 				<p class="count">
 					{total} call{total === 1 ? '' : 's'}{#if calls.length < total}
-						· showing first {calls.length}{/if}
+						· showing first {calls.length}
+					{/if}
 				</p>
 			{/if}
 		</div>

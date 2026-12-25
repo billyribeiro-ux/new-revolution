@@ -126,7 +126,10 @@
 				currently available. No purchase, reservation, or guarantee of future access is created.
 			</p>
 
-			{#if !submitEbookLead.fields.allIssues()?.length && (localFormStatus || submitEbookLead.result?.message)}
+			{#if
+				!submitEbookLead.fields.allIssues()?.length &&
+				(localFormStatus || submitEbookLead.result?.message)
+			}
 				<p class="form-status" id="formStatus" role="status" aria-live="polite">
 					{localFormStatus || submitEbookLead.result?.message}
 				</p>

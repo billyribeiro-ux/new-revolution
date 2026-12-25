@@ -67,8 +67,8 @@
 					2027), SEC-approved amendments to FINRA Rule 4210(d)(2) eliminate the 2001-era 4-trade
 					Pattern Day Trader (PDT) counter and $25,000 minimum equity lock. Margin accounts meeting
 					the $2,000 baseline are instead governed by real-time
-					<strong>Intraday Margin Level (IML)</strong> exposure and a De Minimis buffer of the lesser
-					of 5% of equity or $1,000.
+					<strong>Intraday Margin Level (IML)</strong> exposure and a De Minimis buffer of the
+					lesser of 5% of equity or $1,000.
 				</p>
 
 				<div class="cta-row guide-cta-row">
@@ -91,8 +91,8 @@
 
 				<p class="guide-byline">
 					Authored by <a href={resolve('/about')}>{BRAND.founder.name}</a> · Updated
-					<time datetime="2026-11-16">November 16, 2026</time> · Primary source: FINRA Regulatory Notice
-					26-10; educational summary, not broker or legal advice.
+					<time datetime="2026-11-16">November 16, 2026</time> · Primary source: FINRA Regulatory
+					Notice 26-10; educational summary, not broker or legal advice.
 				</p>
 			</div>
 		</div>
@@ -210,9 +210,7 @@
 					<span>Explore Small Accounts Room ($500+)</span>
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a href={resolve('/methodology')} class="btn btn-outline-dark">
-					Read {BRAND.methodology}
-				</a>
+				<a href={resolve('/methodology')} class="btn btn-outline-dark">Read {BRAND.methodology}</a>
 				<a href={resolve('/resources/options-calculator')} class="btn btn-outline-dark">
 					Options Profit &amp; Greeks Tool
 				</a>

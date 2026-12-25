@@ -26,8 +26,9 @@
 				placeholder="Search the journal"
 			/>
 			<button type="submit">Search</button>
-			{#if search}<a class="clear-search" href={resolve(archiveHref(basePath))}>Clear search</a
-				>{/if}
+			{#if search}
+				<a class="clear-search" href={resolve(archiveHref(basePath))}>Clear search</a>
+			{/if}
 		</div>
 	</form>
 	<nav class="archive-topics" aria-label={topicLabel}>
@@ -36,16 +37,19 @@
 			<li>
 				<a
 					href={resolve(archiveHref('/blog', 1, search))}
-					aria-current={basePath === '/blog' ? 'page' : undefined}>All articles</a
+					aria-current={basePath === '/blog' ? 'page' : undefined}
 				>
+					All articles
+				</a>
 			</li>
 			{#each topics as topic (topic.id)}
 				<li>
 					<a
 						href={resolve(archiveHref(topic.path, 1, search))}
 						aria-current={basePath === topic.path ? 'page' : undefined}
-						>{topic.name} <span>({topic.postCount})</span></a
 					>
+						{topic.name} <span>({topic.postCount})</span>
+					</a>
 				</li>
 			{/each}
 		</ul>

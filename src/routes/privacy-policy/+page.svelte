@@ -33,8 +33,8 @@
 			<span class="section-kicker">Data Protection &amp; Member Privacy</span>
 			<h1 id="privacy-h1" class="hero-h1">Privacy Policy &amp; Data Security</h1>
 			<p class="lead-copy">
-				{BRAND.name} protects visitor and subscriber privacy and never sells, rents, or brokers personal
-				contact data to third-party brokerages, lead lists, or ad networks.
+				{BRAND.name} protects visitor and subscriber privacy and never sells, rents, or brokers
+				personal contact data to third-party brokerages, lead lists, or ad networks.
 			</p>
 			<p class="meta-byline">
 				Reviewed by <a href={resolve('/about')}>{BRAND.founder.name}</a> • Effective
@@ -74,7 +74,8 @@
 					Authenticated sessions use HTTP-only, signed cookies over TLS (`HTTPS`), and rate-limiting
 					protections hash transient network identifiers without retaining raw visitor IP logs for
 					marketing profiling. When billing processors are active, payment card credentials are
-					tokenized directly by PCI-DSS Level 1 processors and never stored on {BRAND.name} databases.
+					tokenized directly by PCI-DSS Level 1 processors and never stored on
+					{BRAND.name} databases.
 				</p>
 			</article>
 			<article class="info-card">
@@ -93,8 +94,8 @@
 	<aside class="disclaimer-strip" aria-label="Educational risk disclaimer">
 		<p>
 			<strong>Privacy &amp; Regulatory Notice:</strong>
-			{BRAND.name} is an educational publishing platform, not a registered broker-dealer or investment
-			adviser. Trading involves substantial risk of loss.
+			{BRAND.name} is an educational publishing platform, not a registered broker-dealer or
+			investment adviser. Trading involves substantial risk of loss.
 		</p>
 	</aside>
 </main>

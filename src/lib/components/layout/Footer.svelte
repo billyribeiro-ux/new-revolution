@@ -92,12 +92,12 @@
 		<div class="risk-box">
 			<p class="risk-box-title">IMPORTANT RISK DISCLOSURE / UNITED STATES &amp; CANADA</p>
 			<p>
-				{BRAND.name} is a financial education and market research publisher and is not registered as a
-				broker-dealer, investment adviser, or futures commission merchant with the U.S. Securities and
-				Exchange Commission (SEC), Commodity Futures Trading Commission (CFTC), Financial Industry Regulatory
-				Authority (FINRA), or Canadian provincial securities regulators including the Ontario Securities
-				Commission (OSC), British Columbia Securities Commission (BCSC), and Alberta Securities Commission
-				(ASC).
+				{BRAND.name} is a financial education and market research publisher and is not registered as
+				a broker-dealer, investment adviser, or futures commission merchant with the U.S. Securities
+				and Exchange Commission (SEC), Commodity Futures Trading Commission (CFTC), Financial
+				Industry Regulatory Authority (FINRA), or Canadian provincial securities regulators
+				including the Ontario Securities Commission (OSC), British Columbia Securities Commission
+				(BCSC), and Alberta Securities Commission (ASC).
 			</p>
 			<p>
 				Trading stocks and options involves significant risk and is not suitable for everyone.
@@ -112,8 +112,7 @@
 
 		<div class="footer-bottom">
 			<p class="footer-copy">
-				© <span id="year">{currentYear}</span>
-				{BRAND.name}. All rights reserved.
+				© <span id="year">{currentYear}</span> {BRAND.name}. All rights reserved.
 				<span class="accent">{BRAND.slogan}.</span>
 			</p>
 

@@ -306,20 +306,20 @@
 						<p class="lead-copy">
 							<strong>{indicatorConfig.systemName}</strong> is the single greatest trade-timing
 							breakthrough we have ever released because it combines
-							<strong
-								>three institutional compression and order-flow signals into one confirmed bar-close
-								overlay</strong
-							>.
+							<strong>
+								three institutional compression and order-flow signals into one confirmed bar-close
+								overlay
+							</strong>.
 						</p>
 
 						<p class="body-copy">
-							<strong
-								>I know the pain of getting chopped up by volatile, "go-nowhere" price action and
-								fake repainted arrows, because I stood on the losing end myself in the past.</strong
-							>
-							Once I stopped chasing late retail breakouts and was mentored directly by former Goldman
-							Sachs Partner <strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of
-							Goldman Sachs Global Special Situations Group), who called me
+							<strong>
+								I know the pain of getting chopped up by volatile, "go-nowhere" price action and
+								fake repainted arrows, because I stood on the losing end myself in the past.
+							</strong>
+							Once I stopped chasing late retail breakouts and was mentored directly by former
+							Goldman Sachs Partner <strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp;
+							Head of Goldman Sachs Global Special Situations Group), who called me
 							<em>"the future of trading"</em>, everything changed.
 						</p>
 
@@ -335,9 +335,7 @@
 
 						<!-- "With This System, You Can:" Box -->
 						<div class="capabilities-box">
-							<h2 class="capabilities-box__title">
-								With {indicatorConfig.systemName}, You Can:
-							</h2>
+							<h2 class="capabilities-box__title">With {indicatorConfig.systemName}, You Can:</h2>
 							<ul class="capabilities-list">
 								{#each indicatorConfig.coreCapabilities as item (item)}
 									<li>
@@ -541,8 +539,10 @@
 											font-size="18"
 											font-weight="900"
 											text-anchor="middle"
-											fill="#000000">+4.9R</text
+											fill="#000000"
 										>
+											+4.9R
+										</text>
 										<text
 											x="98"
 											y="108"
@@ -571,8 +571,10 @@
 											font-size="18"
 											font-weight="900"
 											text-anchor="middle"
-											fill="#000000">8.2 BARS</text
+											fill="#000000"
 										>
+											8.2 BARS
+										</text>
 										<text
 											x="282"
 											y="108"
@@ -628,8 +630,9 @@
 			<section id="exclusive-bonuses" class="components-section" aria-labelledby="components-h2">
 				<div class="container">
 					<div class="section-header">
-						<span class="section-kicker">Complete Institutional Toolkit • Desktop &amp; Mobile</span
-						>
+						<span class="section-kicker">
+							Complete Institutional Toolkit • Desktop &amp; Mobile
+						</span>
 						<h2 id="components-h2" class="section-h2">
 							When You Sign Up, You Get These 6 Core Indicators, Tools &amp; Exclusive Bonuses
 						</h2>
@@ -735,31 +738,31 @@
 								<ul class="enrollment-checklist">
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>The Move Prior to The Move™ Core Indicator</strong> (Low, High &amp; Ultra
-											Compression Levels)</span
-										>
+										<span>
+											<strong>The Move Prior to The Move™ Core Indicator</strong> (Low, High &amp;
+											Ultra Compression Levels)
+										</span>
 									</li>
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>Calibrated Buy/Sell Signals &amp; Hard Stops</strong> (With automatic trend
-											filtering)</span
-										>
+										<span>
+											<strong>Calibrated Buy/Sell Signals &amp; Hard Stops</strong> (With automatic
+											trend filtering)
+										</span>
 									</li>
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>MP_EarlyInNOut™ Pro Leading Indicator</strong> (Early accumulation &amp;
-											climax exit alerts)</span
-										>
+										<span>
+											<strong>MP_EarlyInNOut™ Pro Leading Indicator</strong> (Early accumulation
+											&amp; climax exit alerts)
+										</span>
 									</li>
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>On-Chart Historical Stats Engine</strong> (Average gain, duration &amp;
-											long/short ratios)</span
-										>
+										<span>
+											<strong>On-Chart Historical Stats Engine</strong> (Average gain, duration
+											&amp; long/short ratios)
+										</span>
 									</li>
 								</ul>
 							</div>
@@ -771,31 +774,30 @@
 								<ul class="enrollment-checklist">
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>Recorded System Strategy Class</strong> (Complete Goldman Sachs-mentored
-											execution rules)</span
-										>
+										<span>
+											<strong>Recorded System Strategy Class</strong> (Complete Goldman
+											Sachs-mentored execution rules)
+										</span>
 									</li>
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>5 Recorded Live-Trading Days</strong> (Watch real-time execution across
-											stocks &amp; options)</span
-										>
+										<span>
+											<strong>5 Recorded Live-Trading Days</strong> (Watch real-time execution
+											across stocks &amp; options)
+										</span>
 									</li>
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>Special Bonus: Precision Entries Masterclass</strong> (Options Greeks &amp;
-											sniper triggers)</span
-										>
+										<span>
+											<strong>Special Bonus: Precision Entries Masterclass</strong> (Options Greeks
+											&amp; sniper triggers)
+										</span>
 									</li>
 									<li>
 										<span class="check-icon" aria-hidden="true">✓</span>
-										<span
-											><strong>Quick-Start Installation Video &amp; Mobile Setup Guide</strong
-											></span
-										>
+										<span>
+											<strong>Quick-Start Installation Video &amp; Mobile Setup Guide</strong>
+										</span>
 									</li>
 								</ul>
 							</div>
@@ -822,8 +824,9 @@
 							<p class="enrollment-box__support">
 								Have a question before enrolling? Call our desk at
 								<strong>{indicatorConfig.supportPhone}</strong> or email
-								<a href={`mailto:${indicatorConfig.supportEmail}`}>{indicatorConfig.supportEmail}</a
-								>
+								<a href={`mailto:${indicatorConfig.supportEmail}`}>
+									{indicatorConfig.supportEmail}
+								</a>
 							</p>
 						</div>
 					</div>
@@ -861,9 +864,9 @@
 									end early in his journey and saw how everyday retail traders are exploited by
 									overpriced courses and fake, repainted "holy grail" indicators. He vowed to build
 									a community that focuses on
-									<strong
-										>people and member success rather than making money off subscriptions</strong
-									>.
+									<strong>
+										people and member success rather than making money off subscriptions
+									</strong>.
 								</p>
 								<p class="body-copy">
 									Personally mentored by former Goldman Sachs Partner
@@ -872,12 +875,11 @@
 									<em>"the future of trading"</em>, Billy engineered
 									<strong>The Move Prior to The Move™</strong> to expose institutional accumulation
 									and distribution before retail traders even react. Using these exact tools, Billy
-									called the
-									<strong>2020 COVID Crash Top and Bottom</strong>, called the
+									called the <strong>2020 COVID Crash Top and Bottom</strong>, called the
 									<strong>2022 Bull Market Top and Bear Bottom</strong>, and shorted
-									<strong
-										>Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain</strong
-									>
+									<strong>
+										Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain
+									</strong>
 									while Warren Buffett bought millions long.
 								</p>
 							</div>

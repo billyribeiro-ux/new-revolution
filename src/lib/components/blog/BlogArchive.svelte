@@ -46,9 +46,13 @@
 			<ol class="breadcrumb-list">
 				<li><a href={resolve('/')}>Home</a></li>
 				<li aria-hidden="true">/</li>
-				{#if breadcrumb}<li><a href={resolve('/blog')}>Blog</a></li>
+				{#if breadcrumb}
+					<li><a href={resolve('/blog')}>Blog</a></li>
 					<li aria-hidden="true">/</li>
-					<li aria-current="page">{breadcrumb}</li>{:else}<li aria-current="page">Blog</li>{/if}
+					<li aria-current="page">{breadcrumb}</li>
+				{:else}
+					<li aria-current="page">Blog</li>
+				{/if}
 			</ol>
 		</div>
 	</nav>
@@ -57,29 +61,30 @@
 			<div class="archive-header">
 				<span class="section-kicker">{kicker}</span>
 				<h1 id="archive-h1" class="hero-h1">{title}</h1>
-				{#if description}<p class="archive-summary">
+				{#if description}
+					<p class="archive-summary">
 						{description}
-					</p>{:else if basePath === '/blog'}<p class="archive-summary">
-						Explore market structure, options and risk management with <a href={resolve('/about')}
-							>Billy Ribeiro</a
-						>
-						and the {BRAND.name} desk.
-					</p>{/if}
+					</p>
+				{:else if basePath === '/blog'}
+					<p class="archive-summary">
+						Explore market structure, options and risk management with
+						<a href={resolve('/about')}>Billy Ribeiro</a> and the {BRAND.name} desk.
+					</p>
+				{/if}
 			</div>
 		</div>
 	</section>
 	<section class="archive-library" aria-label="Blog navigation and articles">
 		<div class="container archive-library-inner">
-			<ArchiveControls
-				{basePath}
-				search={listing.search}
-				{topics}
-				{topicLabel}
-			/>{#if sanitizedPillarHtml && !listing.search}<div class="pillar-intro prose-base">
+			<ArchiveControls {basePath} search={listing.search} {topics} {topicLabel} />{#if
+				sanitizedPillarHtml && !listing.search
+			}
+				<div class="pillar-intro prose-base">
 					<!-- CMS markup passes the shared allowlist before this deliberate HTML rendering boundary. -->
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html sanitizedPillarHtml}
-				</div>{/if}<ArchiveResults {listing} {basePath} />
+				</div>
+			{/if}<ArchiveResults {listing} {basePath} />
 		</div>
 	</section>
 </main>

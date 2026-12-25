@@ -528,9 +528,9 @@
 					<hgroup>
 						<p class="eyebrow">Sunday Alpha Protocol • Weekly Stock, ETF &amp; Options Watchlist</p>
 						<h1 id="sap-hero-h1" class="hero-title sap-gsap-hero">
-							<span class="title-line"
-								>Sunday Alpha Protocol: Institutional Multi-Day Swing Blueprints</span
-							>
+							<span class="title-line">
+								Sunday Alpha Protocol: Institutional Multi-Day Swing Blueprints
+							</span>
 						</h1>
 					</hgroup>
 
@@ -539,20 +539,20 @@
 							The proposed weekly format would explore preparation before Monday’s opening bell. An
 							illustrative schedule is Sunday at
 							<strong>5:00 PM EST</strong> with a proposed briefing containing
-							<strong
-								>5 to 7 institutional-grade U.S. large-cap stock &amp; options swing blueprints</strong
-							>
-							engineered with exact 15-minute confirmation triggers, cent-level invalidation stops, and
-							a strict <strong>1:2.50+ minimum Risk-to-Reward</strong> hurdle.
+							<strong>
+								5 to 7 institutional-grade U.S. large-cap stock &amp; options swing blueprints
+							</strong>
+							engineered with exact 15-minute confirmation triggers, cent-level invalidation stops,
+							and a strict <strong>1:2.50+ minimum Risk-to-Reward</strong> hurdle.
 						{:else}
 							Prepare calmly before Monday’s opening bell. Every Sunday at
 							<strong>5:00 PM EST</strong>, receive our comprehensive video watchlist briefing
 							containing
-							<strong
-								>5 to 7 institutional-grade U.S. large-cap stock &amp; options swing blueprints</strong
-							>
-							engineered with exact 15-minute confirmation triggers, cent-level invalidation stops, and
-							a strict <strong>1:2.50+ minimum Risk-to-Reward</strong> hurdle.
+							<strong>
+								5 to 7 institutional-grade U.S. large-cap stock &amp; options swing blueprints
+							</strong>
+							engineered with exact 15-minute confirmation triggers, cent-level invalidation stops,
+							and a strict <strong>1:2.50+ minimum Risk-to-Reward</strong> hurdle.
 						{/if}
 					</p>
 
@@ -770,8 +770,8 @@
 				<p class="sap-section-subtitle">
 					Retail traders wake up Monday morning, chase extended pre-market gaps with 1-to-1 risk,
 					and become exit liquidity for institutional algorithms. The
-					<strong>Sunday Alpha Protocol</strong> replaces emotional guesswork with a 3-stage quantitative
-					execution sequence.
+					<strong>Sunday Alpha Protocol</strong> replaces emotional guesswork with a 3-stage
+					quantitative execution sequence.
 				</p>
 			</div>
 
@@ -815,8 +815,8 @@
 					These examples use fixed illustrative prices and simplified options estimates, not live
 					market data or actual performance. Switch between sample blueprints below and move your
 					cursor across the
-					<strong>D3.js Institutional Liquidity &amp; R-Multiple Terminal</strong> to inspect Volume-by-Price
-					shelves, exact 15m triggers, and options contract specifications.
+					<strong>D3.js Institutional Liquidity &amp; R-Multiple Terminal</strong> to inspect
+					Volume-by-Price shelves, exact 15m triggers, and options contract specifications.
 				</p>
 			</div>
 
@@ -830,9 +830,9 @@
 							<span></span>
 						</div>
 						<span class="terminal-badge">D3.JS QUANT ENGINE v4.2</span>
-						<span class="terminal-sub"
-							>Hover or drag across chart to inspect an illustrative R-multiple</span
-						>
+						<span class="terminal-sub">
+							Hover or drag across chart to inspect an illustrative R-multiple
+						</span>
 					</div>
 					<div class="ticker-tabs" role="tablist" aria-label="Sample Sunday Alpha Blueprints">
 						{#each Object.values(SUNDAY_ALPHA_TERMINAL_BLUEPRINTS) as bp (bp.key)}
@@ -1033,8 +1033,8 @@
 							Mentored directly by former Goldman Sachs Partner Mark “Goldfinger” McGoldrick
 							(Co-Founder &amp; Head of Goldman Sachs Global Special Situations Group and Founder of
 							Mount Kellett Capital Management), who called him
-							<strong>“the future of trading”</strong>, Billy Ribeiro built {BRAND.name}
-							on a single uncompromising mandate: <strong>People Over Profits</strong>.
+							<strong>“the future of trading”</strong>, Billy Ribeiro built {BRAND.name} on a single
+							uncompromising mandate: <strong>People Over Profits</strong>.
 						</p>
 						<p class="authority-bio">
 							Rather than selling hindsight alerts or gambling on zero-day lottery tickets, Billy
@@ -1089,8 +1089,10 @@
 						type="button"
 						data-concept-offer
 						onclick={openConceptOffer}
-						class="btn-primary-gold">Share feedback on the concept</button
+						class="btn-primary-gold"
 					>
+						Share feedback on the concept
+					</button>
 				{:else}
 					<div class="section-kicker"><span>WEEKLY VIDEO WATCHLIST DISPATCH</span></div>
 					<h2 id="pricing-h2" class="sap-section-title">
@@ -1139,14 +1141,14 @@
 			<p class="disclaimer-legal">
 				<strong>IMPORTANT RISK DISCLOSURE &amp; EDUCATIONAL DISCLAIMER:</strong>
 				{BRAND.name}
-				LLC and Billy Ribeiro are financial publishers and educational providers, not registered investment
-				advisors or broker-dealers. Sunday Alpha Protocol provides market research, technical chart analysis,
-				and hypothetical trade scenarios strictly for educational and informational purposes. Nothing
-				contained herein constitutes individualized financial, investment, legal, or tax advice. Trading
-				equities, ETFs, and options involves substantial risk of loss and is not suitable for every investor.
-				Past performance, including historical macro calls or simulated R-multiple projections, is not
-				indicative of future results. Always consult with a licensed financial professional before making
-				any investment decisions.
+				LLC and Billy Ribeiro are financial publishers and educational providers, not registered
+				investment advisors or broker-dealers. Sunday Alpha Protocol provides market research,
+				technical chart analysis, and hypothetical trade scenarios strictly for educational and
+				informational purposes. Nothing contained herein constitutes individualized financial,
+				investment, legal, or tax advice. Trading equities, ETFs, and options involves substantial
+				risk of loss and is not suitable for every investor. Past performance, including historical
+				macro calls or simulated R-multiple projections, is not indicative of future results. Always
+				consult with a licensed financial professional before making any investment decisions.
 			</p>
 		</div>
 	</section>

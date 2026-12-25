@@ -233,13 +233,23 @@
 	<!-- A table ignores .sr-only's 1px size; this wrapper is what actually contains it. -->
 	<div class="sr-only">
 		<table data-testid="heatmap-data">
-			<caption>Views per day, last {weeks} weeks</caption>
+			<caption>
+				Views per day, last
+				{weeks}
+				weeks
+			</caption>
 			<thead>
-				<tr><th scope="col">Date</th><th scope="col">Views</th></tr>
+				<tr>
+					<th scope="col">Date</th>
+					<th scope="col">Views</th>
+				</tr>
 			</thead>
 			<tbody>
 				{#each tableRows as row (row.date)}
-					<tr><th scope="row">{row.date}</th><td>{row.value.toLocaleString()}</td></tr>
+					<tr>
+						<th scope="row">{row.date}</th>
+						<td>{row.value.toLocaleString()}</td>
+					</tr>
 				{/each}
 			</tbody>
 		</table>

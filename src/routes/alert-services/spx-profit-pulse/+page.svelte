@@ -352,20 +352,20 @@
 						found what you have been searching for: not a chaotic Discord group spamming 30
 						impulsive 0DTE lottery tickets with zero stop-losses, and not fake repainted "holy
 						grail" arrows, but
-						<strong
-							>pre-planned institutional S&amp;P 500 index options execution with exact entries,
-							tiered profit exits, and hard invalidation stops</strong
-						>.
+						<strong>
+							pre-planned institutional S&amp;P 500 index options execution with exact entries,
+							tiered profit exits, and hard invalidation stops
+						</strong>.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know how fast an undisciplined trader can blow up trading index options, because I
-							stood on the losing end myself in the past.</strong
-						>
-						Most SPX alert services exist only to churn subscription fees while members get crushed by
-						Theta decay and dealer Gamma traps. That is why I built {BRAND.name} around one unbreakable
-						law: <strong>we put people over profits.</strong>
+						<strong>
+							I know how fast an undisciplined trader can blow up trading index options, because I
+							stood on the losing end myself in the past.
+						</strong>
+						Most SPX alert services exist only to churn subscription fees while members get crushed
+						by Theta decay and dealer Gamma traps. That is why I built {BRAND.name} around one
+						unbreakable law: <strong>we put people over profits.</strong>
 					</p>
 
 					<p class="body-copy">
@@ -377,8 +377,8 @@
 						single day. It is the exact
 						<a href={resolve('/methodology')}>100% indicator-free methodology</a>
 						behind our archived <strong>2020 COVID</strong>, <strong>2022 Bear Cycle</strong>, and
-						<strong>+600% overnight OXY Put Options</strong> case studies (non-typical historical examples;
-						past performance is not indicative of future results).
+						<strong>+600% overnight OXY Put Options</strong> case studies (non-typical historical
+						examples; past performance is not indicative of future results).
 					</p>
 
 					<!-- Upgraded "This Alert Service Is Engineered For:" Box -->
@@ -387,16 +387,16 @@
 						<div class="good-for-grid">
 							<div class="good-for-item">
 								<strong>✓ Full-Time SPX &amp; 0DTE Traders</strong>
-								<span
-									>Real-time dealer gamma walls, opening-bell momentum &amp; afternoon reversals</span
-								>
+								<span>
+									Real-time dealer gamma walls, opening-bell momentum &amp; afternoon reversals
+								</span>
 							</div>
 							<div class="good-for-item">
 								<strong>✓ Busy 9-to-5 Working Professionals</strong>
-								<span
-									>Pre-planned video watchlists &amp; instant mobile alerts without screen addiction
-									required</span
-								>
+								<span>
+									Pre-planned video watchlists &amp; instant mobile alerts without screen addiction
+									required
+								</span>
 							</div>
 							<div class="good-for-item">
 								<strong>✓ $500+ Small Account Builders</strong>
@@ -404,10 +404,10 @@
 							</div>
 							<div class="good-for-item">
 								<strong>✓ Tax-Smart US &amp; Canadian Traders</strong>
-								<span
-									>Harness cash settlement, zero early assignment risk &amp; Section 1256 60/40 tax
-									rules</span
-								>
+								<span>
+									Harness cash settlement, zero early assignment risk &amp; Section 1256 60/40 tax
+									rules
+								</span>
 							</div>
 						</div>
 					</div>

@@ -62,16 +62,18 @@
 			<div class="availability-status">
 				<h2>{status}</h2>
 				<p>{copy}</p>
-				<a class="btn btn-primary" href={resolve(kind === 'resource' ? '/resources' : '/contact')}
-					>{kind === 'resource' ? 'Explore published resources' : 'Contact the desk'} →</a
-				>
+				<a class="btn btn-primary" href={resolve(kind === 'resource' ? '/resources' : '/contact')}>
+					{kind === 'resource' ? 'Explore published resources' : 'Contact the desk'} →
+				</a>
 			</div>
 			<aside aria-label="Useful destinations">
 				<h2>Continue exploring</h2>
 				<ul>
-					{#each links as link (link.href)}<li>
+					{#each links as link (link.href)}
+						<li>
 							<a href={resolve(link.href as '/')}>{cleanPlannedLabel(link.label)} →</a>
-						</li>{/each}
+						</li>
+					{/each}
 					<li><a href={resolve('/resources')}>Public calculators and guides →</a></li>
 					<li><a href={resolve('/risk-disclosure')}>Understand the risks →</a></li>
 				</ul>

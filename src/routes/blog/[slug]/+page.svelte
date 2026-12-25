@@ -184,7 +184,7 @@
 					{/if}
 
 					<form method="POST" action="?/unlock" class="unlock-form">
-						<label for="unlock-password-input" class="unlock-label"> Access Password </label>
+						<label for="unlock-password-input" class="unlock-label">Access Password</label>
 						<div class="unlock-input-row">
 							<input
 								id="unlock-password-input"
@@ -195,7 +195,7 @@
 								class="unlock-input"
 								placeholder="Enter password..."
 							/>
-							<button type="submit" class="unlock-submit-btn"> Unlock Article </button>
+							<button type="submit" class="unlock-submit-btn">Unlock Article</button>
 						</div>
 					</form>
 				</div>
@@ -274,7 +274,8 @@
 					{/if}
 					{#if data.post.publishedAt}
 						<time class="byline-date" datetime={new Date(data.post.publishedAt).toISOString()}>
-							Published {new Date(data.post.publishedAt).toLocaleDateString('en-US', {
+							Published
+							{new Date(data.post.publishedAt).toLocaleDateString('en-US', {
 								month: 'long',
 								day: 'numeric',
 								year: 'numeric',
@@ -282,9 +283,16 @@
 							})}
 						</time>
 					{/if}
-					{#if data.post.contentUpdatedAt && (!data.post.publishedAt || new Date(data.post.contentUpdatedAt).getTime() - new Date(data.post.publishedAt).getTime() > 60_000)}
+					{#if
+						data.post.contentUpdatedAt &&
+						(!data.post.publishedAt ||
+							new Date(data.post.contentUpdatedAt).getTime() -
+								new Date(data.post.publishedAt).getTime() >
+								60_000)
+					}
 						<time class="byline-date" datetime={new Date(data.post.contentUpdatedAt).toISOString()}>
-							Updated {new Date(data.post.contentUpdatedAt).toLocaleDateString('en-US', {
+							Updated
+							{new Date(data.post.contentUpdatedAt).toLocaleDateString('en-US', {
 								month: 'long',
 								day: 'numeric',
 								year: 'numeric',
@@ -298,7 +306,7 @@
 					<ul class="article-tag-list article-tags" aria-label="Article tags">
 						{#each data.post.tags as tag, index (tag.id)}
 							<li>
-								{#if index > 0}<span class="sr-only">, </span>{/if}<a
+								{#if index > 0}<span class="sr-only">,</span>{/if}<a
 									href={resolve('/blog/tag/[slug]', { slug: tag.slug })}
 									class="article-tag-chip"
 								>
@@ -357,15 +365,21 @@
 											aria-current={visibleActiveHeadingId === item.id ? 'location' : undefined}
 											onclick={() => {
 												activeHeadingId = item.id;
-											}}>{item.text}</a
+											}}
 										>
+											{item.text}
+										</a>
 										{#if item.children.length > 0}
-											<ol>{@render renderTocItems(item.children)}</ol>
+											<ol>
+												{@render renderTocItems(item.children)}
+											</ol>
 										{/if}
 									</li>
 								{/each}
 							{/snippet}
-							<ol class="toc-list">{@render renderTocItems(tocTree)}</ol>
+							<ol class="toc-list">
+								{@render renderTocItems(tocTree)}
+							</ol>
 						</nav>
 					</details>
 				</aside>
@@ -434,9 +448,7 @@
 										<span class="author-role">{data.post.author.jobTitle}</span>
 									{/if}
 									{#if data.post.author.credentials}
-										<span class="author-creds">
-											({data.post.author.credentials})
-										</span>
+										<span class="author-creds">({data.post.author.credentials})</span>
 									{/if}
 								</div>
 								{#if data.post.author.bio || data.post.author.shortBio}
@@ -501,7 +513,7 @@
 								Copy Link
 							</button>
 							{#if canNativeShare}
-								<button type="button" class="share-btn" onclick={handleNativeShare}> Share </button>
+								<button type="button" class="share-btn" onclick={handleNativeShare}>Share</button>
 							{/if}
 						</div>
 						{#if copyLinkStatus}
@@ -565,7 +577,7 @@
 			{/if}
 
 			<div class="back-to-blog-row">
-				<a href={resolve('/blog')} class="back-to-blog-link"> Back to all articles </a>
+				<a href={resolve('/blog')} class="back-to-blog-link">Back to all articles</a>
 			</div>
 		</article>
 	{/if}

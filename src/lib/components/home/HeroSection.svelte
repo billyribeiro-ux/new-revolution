@@ -47,16 +47,16 @@
 			</hgroup>
 			<p class="hero-lead">
 				Tired of expensive indicator upsells, hindsight screenshots, and lagging oscillators that
-				react after the move is over? {BRAND.name} executes
-				<strong>{BRAND.methodology}</strong> — 100% indicator-free Monthly-to-1-Minute pure price structure
-				with binary invalidation stops defined before every trade.
+				react after the move is over? {BRAND.name} executes <strong>{BRAND.methodology}</strong> —
+				100% indicator-free Monthly-to-1-Minute pure price structure with binary invalidation stops
+				defined before every trade.
 			</p>
 			<p class="hero-authority">
-				Founder {BRAND.founder.name} reports being personally mentored by the late Mark “Goldfinger” McGoldrick
-				(Partner at Goldman Sachs, Co-Founder &amp; Co-Head of Goldman Sachs Global Special Situations
-				Group, and Co-Founder of Mount Kellett Capital Management). That is the founder’s own account,
-				not an institutional endorsement.
-				<a class="authority-link" href={resolve('/about')}> Read our background </a>
+				Founder {BRAND.founder.name} reports being personally mentored by the late Mark “Goldfinger”
+				McGoldrick (Partner at Goldman Sachs, Co-Founder &amp; Co-Head of Goldman Sachs Global
+				Special Situations Group, and Co-Founder of Mount Kellett Capital Management). That is the
+				founder’s own account, not an institutional endorsement.
+				<a class="authority-link" href={resolve('/about')}>Read our background</a>
 				·
 				<a class="authority-link" href={resolve('/methodology')}>
 					Study our indicator-free methodology.

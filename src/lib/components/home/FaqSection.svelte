@@ -14,9 +14,7 @@
 	<div class="container faq-grid">
 		<div class="reveal" {@attach revealOnScroll}>
 			<div class="eyebrow">QUESTIONS / STRAIGHT ANSWERS</div>
-			<h2 id="faq-title">
-				Good questions deserve <span class="highlight">clear answers.</span>
-			</h2>
+			<h2 id="faq-title">Good questions deserve <span class="highlight">clear answers.</span></h2>
 			<p class="faq-note">
 				Find the membership structure that fits your schedule and level, understand the approval
 				process, and review risk before making a decision.

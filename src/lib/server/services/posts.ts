@@ -713,8 +713,7 @@ export async function patchPost(
 		forceOverwrite: rawInput.forceOverwrite ?? false
 	};
 
-	const validatedPatch = postPatchSchema.parse(rawInput);
-	void validatedPatch;
+	postPatchSchema.parse(rawInput);
 
 	return updatePost(merged, actorUserId, waitUntil);
 }

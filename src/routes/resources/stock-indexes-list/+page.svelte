@@ -223,13 +223,14 @@
 							<strong>Pro Tip:</strong> Investors aiming for exposure to large-cap stocks (such as
 							Apple or Microsoft) might find it beneficial to invest in ETFs like
 							<span class="ticker">VOO</span>
-							or <span class="ticker">IVV</span> rather than picking individual stocks for their portfolio.
+							or <span class="ticker">IVV</span> rather than picking individual stocks for their
+							portfolio.
 						</p>
 						<p class="sp500-feature__text">
 							To closely monitor market trends, <span class="ticker">$SPY</span> and
-							<span class="ticker">$ES</span> (S&amp;P 500 futures) are commonly used instruments. Having
-							a chart of either SPY or SPY futures is crucial when trading stocks, as the majority of
-							stocks tend to move in tandem with the broader market.
+							<span class="ticker">$ES</span> (S&amp;P 500 futures) are commonly used instruments.
+							Having a chart of either SPY or SPY futures is crucial when trading stocks, as the
+							majority of stocks tend to move in tandem with the broader market.
 						</p>
 						<div class="sp500-feature__etfs">
 							<span class="sp500-feature__etfs-label">Popular S&amp;P 500 ETFs:</span>
@@ -239,22 +240,28 @@
 									href="https://www.tradingview.com/symbols/AMEX-SPY/"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="etf-chip">SPY</a
+									class="etf-chip"
 								>
+									SPY
+								</a>
 								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 								<a
 									href="https://www.tradingview.com/symbols/AMEX-VOO/"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="etf-chip">VOO</a
+									class="etf-chip"
 								>
+									VOO
+								</a>
 								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 								<a
 									href="https://www.tradingview.com/symbols/AMEX-IVV/"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="etf-chip">IVV</a
+									class="etf-chip"
 								>
+									IVV
+								</a>
 							</div>
 						</div>
 					</div>
@@ -387,35 +394,36 @@
 							<tr>
 								<th scope="row">Exercise Style</th>
 								<td>
-									<strong>European-Style:</strong> Cannot be exercised prior to expiration — zero early
-									assignment risk on short spread legs.
+									<strong>European-Style:</strong> Cannot be exercised prior to expiration — zero
+									early assignment risk on short spread legs.
 								</td>
 								<td>
-									<strong>American-Style:</strong> Short in-the-money legs can be assigned shares early,
-									especially around ex-dividend dates.
+									<strong>American-Style:</strong> Short in-the-money legs can be assigned shares
+									early, especially around ex-dividend dates.
 								</td>
 							</tr>
 							<tr>
 								<th scope="row">Expiration Settlement</th>
 								<td>
-									<strong>100% Cash-Settled:</strong> Credits or debits net cash directly to your brokerage
-									balance with zero stock delivery.
+									<strong>100% Cash-Settled:</strong> Credits or debits net cash directly to your
+									brokerage balance with zero stock delivery.
 								</td>
 								<td>
-									<strong>Physical Share Delivery:</strong> Delivers 100 ETF shares per contract, triggering
-									after-hours margin/pin risk between 4:00 PM and 5:30 PM ET.
+									<strong>Physical Share Delivery:</strong> Delivers 100 ETF shares per contract,
+									triggering after-hours margin/pin risk between 4:00 PM and 5:30 PM ET.
 								</td>
 							</tr>
 							<tr>
 								<th scope="row">U.S. Federal Tax Rule (IRC § 1256)</th>
 								<td class="sec1256-win tabular-nums">
 									<strong>60% Long-Term / 40% Short-Term</strong> regardless of holding period (even
-									on 0DTE intraday trades) — ~<strong>26.8%</strong> max blended federal rate vs. 37%
-									ordinary rate, marked-to-market on IRS Form 6781.
+									on 0DTE intraday trades) — ~<strong>26.8%</strong> max blended federal rate vs.
+									37% ordinary rate, marked-to-market on IRS Form 6781.
 								</td>
 								<td class="tabular-nums">
 									<strong>100% Short-Term Ordinary Income</strong> on positions held ≤ 1 year (up to
-									<strong>37%</strong> top federal bracket) and subject to 30-day wash-sale tracking.
+									<strong>37%</strong> top federal bracket) and subject to 30-day wash-sale
+									tracking.
 								</td>
 							</tr>
 							<tr>
@@ -468,9 +476,9 @@
 									focusable="false"
 								/>
 								<span>{faq.question}</span>
-								<span class="faq-item__chevron" aria-hidden="true"
-									><IconChevronDown size={20} aria-hidden="true" focusable="false" /></span
-								>
+								<span class="faq-item__chevron" aria-hidden="true">
+									<IconChevronDown size={20} aria-hidden="true" focusable="false" />
+								</span>
 							</summary>
 							<div class="faq-item__answer">
 								{#each faq.answer.split('\n') as line, lineIdx (`${lineIdx}-${line}`)}
@@ -489,8 +497,8 @@
 				<div class="cta-content">
 					<h2 class="cta-title">Ready to Trade Clean Index &amp; Sector Structure?</h2>
 					<p class="cta-text">
-						Join {BRAND.name} for live 100% indicator-free execution rooms, structured SPX &amp; swing
-						blueprints, and free risk calculators.
+						Join {BRAND.name} for live 100% indicator-free execution rooms, structured SPX &amp;
+						swing blueprints, and free risk calculators.
 					</p>
 					<div class="cta-buttons">
 						<a href={resolve('/alert-services/spx-profit-pulse')} class="cta-btn cta-btn--primary">

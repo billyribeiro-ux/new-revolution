@@ -265,9 +265,11 @@
 		onpointermove={handleSparkPointerMove}
 		onpointerleave={handleSparkPointerLeave}
 		role="figure"
-		aria-label={hoverEnabled
-			? `${label}: daily ${sparkValueLabel || 'value'} sparkline; hover for values`
-			: `${label} sparkline`}
+		aria-label={
+			hoverEnabled
+				? `${label}: daily ${sparkValueLabel || 'value'} sparkline; hover for values`
+				: `${label} sparkline`
+		}
 	>
 		{#if sparkData.length > 1}
 			<svg
@@ -279,9 +281,9 @@
 			></svg>
 		{/if}
 		{#if hoverEnabled && hoverIdx !== null && hoveredValue !== null}
-			{@const ratio = sparkData.length > 1 ? hoverIdx / (sparkData.length - 1) : 0}
-			{@const maxVal = Math.max(1, ...sparkData)}
-			{@const yRatio = 1 - hoveredValue / maxVal}
+			{const ratio = $derived(sparkData.length > 1 ? hoverIdx / (sparkData.length - 1) : 0)}
+			{const maxVal = $derived(Math.max(1, ...sparkData))}
+			{const yRatio = $derived(1 - hoveredValue / maxVal)}
 			<!-- Focus dot — sized in CSS so it stays crisp at any container width.
 			     Positioned in PERCENT (not viewBox px) because the SVG stretches
 			     responsively; using % keeps the dot pinned to the curve point. -->
@@ -309,10 +311,11 @@
 	<div class="kpi-card__footer">
 		{#if trendPct !== 0}
 			<span class={['kpi-card__trend', { up: trendPct > 0, down: trendPct < 0 }]}>
-				{#if trendPct > 0}<TrendUpIcon size={12} weight="bold" />{:else}<TrendDownIcon
-						size={12}
-						weight="bold"
-					/>{/if}
+				{#if trendPct > 0}
+					<TrendUpIcon size={12} weight="bold" />
+				{:else}
+					<TrendDownIcon size={12} weight="bold" />
+				{/if}
 				{Math.abs(trendPct)}%
 			</span>
 		{/if}

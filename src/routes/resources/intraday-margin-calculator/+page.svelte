@@ -43,9 +43,9 @@
 			<div class="hero-section__main">
 				<div class="eyebrow-pill">
 					<span class="eyebrow-pill__badge">FINRA Notice 26-10 · Free Tool</span>
-					<span class="eyebrow-pill__text"
-						>Replaces Legacy $25,000 PDT Rule · Rollout Through Oct 2027</span
-					>
+					<span class="eyebrow-pill__text">
+						Replaces Legacy $25,000 PDT Rule · Rollout Through Oct 2027
+					</span>
 				</div>
 
 				<hgroup>
@@ -64,8 +64,8 @@
 					Under FINRA Regulatory Notice 26-10 (effective June 4, 2026, with an 18-month broker
 					implementation window through October 20, 2027), margin accounts above the
 					<strong>$2,000</strong> baseline transition off the 2001-era 4-trade/$25,000 Pattern Day
-					Trader rule onto real-time <strong>Intraday Margin Level (IML)</strong> monitoring. Test your
-					exact margin cushion or T+1 settled-cash rotation below before placing a trade.
+					Trader rule onto real-time <strong>Intraday Margin Level (IML)</strong> monitoring. Test
+					your exact margin cushion or T+1 settled-cash rotation below before placing a trade.
 				</p>
 			</div>
 		</div>

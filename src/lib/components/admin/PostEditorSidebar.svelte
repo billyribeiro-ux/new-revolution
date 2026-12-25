@@ -387,9 +387,9 @@
 							type="password"
 							class="side-input"
 							autocomplete="new-password"
-							placeholder={form.hasExistingPassword
-								? 'Keep existing password...'
-								: 'Enter password...'}
+							placeholder={
+								form.hasExistingPassword ? 'Keep existing password...' : 'Enter password...'
+							}
 							bind:value={form.passwordPlaintext}
 						/>
 					</label>
@@ -516,9 +516,7 @@
 				>
 					<option value="">Select Author...</option>
 					{#each authors as a (a.id)}
-						<option value={a.id}>
-							{a.name}{a.jobTitle ? ` (${a.jobTitle})` : ''}
-						</option>
+						<option value={a.id}>{a.name}{a.jobTitle ? ` (${a.jobTitle})` : ''}</option>
 					{/each}
 				</select>
 			</label>
@@ -571,8 +569,8 @@
 		<div id="sidebar-panel-categories" class="sidebar-body" hidden={!panelState.categories}>
 			<div class="tax-checklist">
 				{#each categories as cat (cat.id)}
-					{@const isChecked = form.categoryIds.includes(cat.id)}
-					{@const isPrimary = form.categoryId === cat.id}
+					{const isChecked = $derived(form.categoryIds.includes(cat.id))}
+					{const isPrimary = $derived(form.categoryId === cat.id)}
 					<div class="cat-item-row">
 						<label class="chk-row" for={`sidebar-cat-${cat.id}`}>
 							<input
@@ -843,8 +841,9 @@
 									name={`relatedPost_${rel.id}`}
 									type="checkbox"
 									checked={form.relatedPostIds.includes(rel.id)}
-									disabled={!form.relatedPostIds.includes(rel.id) &&
-										form.relatedPostIds.length >= 3}
+									disabled={
+										!form.relatedPostIds.includes(rel.id) && form.relatedPostIds.length >= 3
+									}
 									onchange={() => toggleRelatedPost(rel.id)}
 								/>
 								<span>{rel.title}</span>

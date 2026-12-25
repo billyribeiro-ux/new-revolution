@@ -40,9 +40,8 @@
 				Trading equities, Exchange-Traded Funds (ETFs), and listed equity or index options
 				(including 0DTE SPX and XSP contracts) involves substantial risk of loss and is not suitable
 				for every investor. Read every regulatory disclosure below carefully before using any
-				educational room, watchlist, article, or interactive calculator published by <strong
-					>{BRAND.name}</strong
-				>.
+				educational room, watchlist, article, or interactive calculator published by
+				<strong>{BRAND.name}</strong>.
 			</p>
 			<p class="risk-byline">
 				Published by <a href={resolve('/about')}>{BRAND.founder.name}</a> · Effective
@@ -63,13 +62,13 @@
 			<article class="info-card">
 				<h3>1. Educational Publisher Exclusion (U.S. &amp; Canada)</h3>
 				<p>
-					{BRAND.name} operates strictly as an impersonal financial trading education and research publisher
-					pursuant to the publisher’s exclusion of the U.S. Investment Advisers Act of 1940 (15 U.S.C.
-					§ 80b-2(a)(11)(D)) and comparable Canadian provincial securities exemptions (including OSC/CSA
-					general market commentary standards). Neither {BRAND.name}
-					nor {BRAND.founder.name} is registered as an investment adviser, broker-dealer, commodity trading
-					advisor, or tax professional. Nothing published constitutes personalized investment, legal,
-					or tax advice.
+					{BRAND.name} operates strictly as an impersonal financial trading education and research
+					publisher pursuant to the publisher’s exclusion of the U.S. Investment Advisers Act of
+					1940 (15 U.S.C. § 80b-2(a)(11)(D)) and comparable Canadian provincial securities
+					exemptions (including OSC/CSA general market commentary standards). Neither
+					{BRAND.name} nor {BRAND.founder.name} is registered as an investment adviser,
+					broker-dealer, commodity trading advisor, or tax professional. Nothing published
+					constitutes personalized investment, legal, or tax advice.
 				</p>
 			</article>
 
@@ -92,12 +91,13 @@
 				<p>
 					<strong>HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS HAVE CERTAIN LIMITATIONS.</strong>
 					Unlike an actual performance record, simulated results (including outputs from our
-					<a href={resolve('/resources/options-calculator')}
-						>Options Profit &amp; Greeks Calculator</a
-					>
+					<a href={resolve('/resources/options-calculator')}>
+						Options Profit &amp; Greeks Calculator
+					</a>
 					and
-					<a href={resolve('/resources/intraday-margin-calculator')}>FINRA 2026 Margin Calculator</a
-					>) do not represent actual trading. Also, since the trades have not been executed, the
+					<a href={resolve('/resources/intraday-margin-calculator')}>
+						FINRA 2026 Margin Calculator
+					</a>) do not represent actual trading. Also, since the trades have not been executed, the
 					results may have under-or-over compensated for the impact, if any, of certain market
 					factors, such as lack of liquidity, bid-ask spread widening, exchange fees, and slippage.
 					No representation is being made that any account will or is likely to achieve profit or

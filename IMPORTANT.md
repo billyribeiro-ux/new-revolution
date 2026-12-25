@@ -1222,9 +1222,10 @@ It implements the exact regulatory math from **FINRA Regulatory Notice 26-10 (am
 						{accountMode === 'cash' ? 'Remaining Settled Cash' : 'Intraday Margin Level (IML)'}
 					</dt>
 					<dd
-						class:negative={(accountMode === 'cash'
-							? settledCash - totalNotionalExposure
-							: intradayMarginLevel) < 0}
+						class:negative={
+							(accountMode === 'cash' ? settledCash - totalNotionalExposure : intradayMarginLevel) <
+							0
+						}
 					>
 						${(accountMode === 'cash'
 							? settledCash - totalNotionalExposure
@@ -2576,11 +2577,9 @@ Here is the corrected **`IntradayMarginCalculator.svelte`**—**100% stripped of
 
 			<div class="field-row">
 				<label class="field">
-					<span
-						>{structure === 'margin_equity'
-							? 'Share Entry ($)'
-							: 'Contract / Spread Price ($)'}</span
-					>
+					<span>
+						{structure === 'margin_equity' ? 'Share Entry ($)' : 'Contract / Spread Price ($)'}
+					</span>
 					<input type="number" min="0.05" step="0.05" bind:value={contractOrSharePrice} />
 				</label>
 
@@ -2630,9 +2629,9 @@ Here is the corrected **`IntradayMarginCalculator.svelte`**—**100% stripped of
 						{accountMode === 'cash' ? 'Remaining Settled Cash' : 'Intraday Margin Level (IML)'}
 					</dt>
 					<dd
-						class:negative={(accountMode === 'cash'
-							? settledCash - totalExposure
-							: intradayMarginLevel) < 0}
+						class:negative={
+							(accountMode === 'cash' ? settledCash - totalExposure : intradayMarginLevel) < 0
+						}
 					>
 						${(accountMode === 'cash'
 							? settledCash - totalExposure

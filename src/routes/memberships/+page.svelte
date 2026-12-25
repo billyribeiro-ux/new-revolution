@@ -53,13 +53,15 @@
 	<section class="container membership-section" aria-labelledby="membership-options">
 		<h2 id="membership-options">Compare your learning options</h2>
 		<div class="membership-grid">
-			{#each formats as format (format.href)}<article>
+			{#each formats as format (format.href)}
+				<article>
 					<p class="eyebrow">{format.format}</p>
 					<h3>{format.title}</h3>
 					<p class="cadence">{format.cadence}</p>
 					<p>{format.description}</p>
 					<a href={resolve(format.href as '/')}>Explore {format.title} →</a>
-				</article>{/each}
+				</article>
+			{/each}
 		</div>
 	</section>
 	<section class="container membership-section" aria-labelledby="membership-next">
@@ -75,8 +77,10 @@
 		</p>
 		<div class="membership-actions">
 			<a class="btn btn-primary" href={resolve('/contact')}>Discuss your options →</a><a
-				href={resolve('/risk-disclosure')}>Read the risk disclosure →</a
+				href={resolve('/risk-disclosure')}
 			>
+				Read the risk disclosure →
+			</a>
 		</div>
 	</section>
 </main>

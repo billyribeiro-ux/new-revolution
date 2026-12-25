@@ -100,8 +100,8 @@
 
 			<p class="cases-foot">
 				Evidence standard: performance examples are not typical results and do not imply that
-				similar returns can be repeated. These records are published by {BRAND.name} and have not been
-				independently audited.
+				similar returns can be repeated. These records are published by {BRAND.name} and have not
+				been independently audited.
 			</p>
 		</div>
 	</section>

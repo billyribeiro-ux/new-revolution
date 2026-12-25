@@ -9,7 +9,7 @@ import { svelteLintRules } from './svelte-lint-rules.mjs';
 
 describe('package manager enforcement without runtime ambiguity', () => {
 	it('accepts pnpm and rejects other or missing installer agents', () => {
-		expect(() => requirePnpm('pnpm/12.16.1 node/v26.13.0 darwin arm64')).not.toThrow();
+		expect(() => requirePnpm('pnpm/12.30.1 node/v26.15.1 darwin arm64')).not.toThrow();
 		for (const agent of ['npm/11.0.0', 'yarn/4.0.0', 'bun/1.4.0', undefined]) {
 			expect(() => requirePnpm(agent)).toThrow('requires pnpm');
 		}
@@ -20,6 +20,7 @@ describe('ESLint coverage after moving JavaScript plugins out of Oxlint', () => 
 	it('keeps all 37 explicit Svelte rules and their original severities', async () => {
 		const eslint = new ESLint();
 		const config = await eslint.calculateConfigForFile('src/lib/components/layout/Navbar.svelte');
+		if (!config?.rules) throw new Error('Expected ESLint rules for Navbar.svelte');
 		expect(Object.keys(svelteLintRules)).toHaveLength(37);
 		for (const [name, severity] of Object.entries(svelteLintRules)) {
 			expect(config.rules[name][0], name).toBe(severity === 'error' ? 2 : 1);

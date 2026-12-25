@@ -476,16 +476,16 @@
 						</p>
 
 						<p class="body-copy">
-							<strong
-								>I know how exhausting it is to spend hours clicking through charts only to buy at
-								the top of an exhausted move, because I stood on the losing end myself in the past.</strong
-							>
-							Most retail stock screeners use lagging oscillators that only alert you after Wall Street
-							algorithms have already made their money. When former Goldman Sachs Partner
+							<strong>
+								I know how exhausting it is to spend hours clicking through charts only to buy at
+								the top of an exhausted move, because I stood on the losing end myself in the past.
+							</strong>
+							Most retail stock screeners use lagging oscillators that only alert you after Wall
+							Street algorithms have already made their money. When former Goldman Sachs Partner
 							<strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman Sachs
 							Global Special Situations Group) mentored me directly and called me
-							<em>"the future of trading,"</em> I learned how institutional desks scan the tape for pre-breakout
-							absorption and liquidity sweeps.
+							<em>"the future of trading,"</em> I learned how institutional desks scan the tape for
+							pre-breakout absorption and liquidity sweeps.
 						</p>
 
 						<p class="body-copy">
@@ -494,10 +494,10 @@
 							<strong>2020 COVID Top and Bottom</strong>, call the
 							<strong>2022 Bull Market Top and Bear Bottom</strong>, and spot the heavy
 							institutional distribution on <strong>Occidental Petroleum (OXY)</strong> where we
-							banked
-							<strong>+600% overnight on Put Options live</strong> while Warren Buffett bought
-							millions long. Because <strong>we put people over profits</strong>, it is built to
-							serve $500+ starter accounts, 9-to-5 working professionals, and full-time pros alike.
+							banked <strong>+600% overnight on Put Options live</strong> while Warren Buffett
+							bought millions long. Because <strong>we put people over profits</strong>, it is built
+							to serve $500+ starter accounts, 9-to-5 working professionals, and full-time pros
+							alike.
 						</p>
 
 						<!-- Cadence Selector Box (Replaces Old Hardcoded Dollar Price Box) -->
@@ -589,8 +589,8 @@
 							</div>
 
 							<p class="terminal-card__intro">
-								Click any of the three scan presets below to inspect how the {scannerConfig.name} would
-								filter an illustrative market dataset:
+								Click any of the three scan presets below to inspect how the
+								{scannerConfig.name} would filter an illustrative market dataset:
 							</p>
 
 							<div class="terminal-tabs" role="tablist" aria-label="Switch Scanner Preset Mode">
@@ -851,8 +851,8 @@
 						</h2>
 						<p class="body-copy section-header__sub">
 							Whether you scalp the opening bell full-time, trade swings around a 9-to-5 job, or are
-							building a $500+ small account, the {scannerConfig.name} includes a dedicated preset for
-							you:
+							building a $500+ small account, the {scannerConfig.name} includes a dedicated preset
+							for you:
 						</p>
 					</div>
 
@@ -928,8 +928,8 @@
 							Ready to Start Scanning With Institutional Precision?
 						</h2>
 						<p class="body-copy section-header__sub">
-							We keep the {scannerConfig.name} genuinely accessible so your capital stays inside your
-							brokerage account where it belongs. Choose Monthly or Annual access below:
+							We keep the {scannerConfig.name} genuinely accessible so your capital stays inside
+							your brokerage account where it belongs. Choose Monthly or Annual access below:
 						</p>
 					</div>
 
@@ -952,39 +952,37 @@
 								<ul class="package-list">
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong>Real-Time {scannerConfig.name} Suite</strong> (ThinkorSwim, TradingView
-											&amp; Mobile)</span
-										>
+										<span>
+											<strong>Real-Time {scannerConfig.name} Suite</strong> (ThinkorSwim,
+											TradingView &amp; Mobile)
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong>All 50+ Institutional Filters</strong> (18-TF Squeeze, Liquidity Sweeps
-											&amp; RVOL)</span
-										>
+										<span>
+											<strong>All 50+ Institutional Filters</strong> (18-TF Squeeze, Liquidity
+											Sweeps &amp; RVOL)
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong>Dedicated $500+ Small Account &amp; 9-to-5 Swing Scan Presets</strong
-											></span
-										>
+										<span>
+											<strong>Dedicated $500+ Small Account &amp; 9-to-5 Swing Scan Presets</strong>
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong>Instant SMS, Email &amp; Mobile App Trigger Notifications</strong
-											></span
-										>
+										<span>
+											<strong>Instant SMS, Email &amp; Mobile App Trigger Notifications</strong>
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong
-												>Quick-Start 5-Minute Installation Video &amp; Workspace Templates</strong
-											></span
-										>
+										<span>
+											<strong>
+												Quick-Start 5-Minute Installation Video &amp; Workspace Templates
+											</strong>
+										</span>
 									</li>
 								</ul>
 							</div>
@@ -1028,40 +1026,37 @@
 								<ul class="package-list">
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong>Everything Included in Monthly {scannerConfig.name} Access</strong
-											></span
-										>
+										<span>
+											<strong>Everything Included in Monthly {scannerConfig.name} Access</strong>
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong>BONUS: 5 Recorded Live-Market Scanning &amp; Execution Days</strong
-											></span
-										>
+										<span>
+											<strong>BONUS: 5 Recorded Live-Market Scanning &amp; Execution Days</strong>
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong
-												>BONUS: On-Chart Historical Expectancy &amp; Move Duration Module</strong
-											></span
-										>
+										<span>
+											<strong>
+												BONUS: On-Chart Historical Expectancy &amp; Move Duration Module
+											</strong>
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong
-												>BONUS: Options Greeks &amp; Scanner Strike-Selection Playbook PDF</strong
-											></span
-										>
+										<span>
+											<strong>
+												BONUS: Options Greeks &amp; Scanner Strike-Selection Playbook PDF
+											</strong>
+										</span>
 									</li>
 									<li>
 										<span class="check-mark" aria-hidden="true">✓</span>
-										<span
-											><strong>Priority 1-on-1 Desk Support for Custom Scan Configuration</strong
-											></span
-										>
+										<span>
+											<strong>Priority 1-on-1 Desk Support for Custom Scan Configuration</strong>
+										</span>
 									</li>
 								</ul>
 							</div>
@@ -1118,8 +1113,8 @@
 								</h2>
 								<p class="body-copy">
 									Having stood on the losing end early in his trading career,
-									<strong>Billy Ribeiro</strong> built {BRAND.name} so retail traders would never again
-									be exploited by overpriced courses or fake, repainted "holy grail" software.
+									<strong>Billy Ribeiro</strong> built {BRAND.name} so retail traders would never
+									again be exploited by overpriced courses or fake, repainted "holy grail" software.
 								</p>
 								<p class="body-copy">
 									Mentored directly by former Goldman Sachs Partner

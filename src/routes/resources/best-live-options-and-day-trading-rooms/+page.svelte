@@ -152,8 +152,8 @@
 					<p class="comp-card-copy">
 						Ask whether you can replicate every setup on a clean chart if you cancel software
 						add-ons.
-						<a href={resolve('/methodology')} class="comp-inline-link">{BRAND.methodology}</a> uses zero
-						indicators from Monthly down to 1-Minute charts.
+						<a href={resolve('/methodology')} class="comp-inline-link">{BRAND.methodology}</a> uses
+						zero indicators from Monthly down to 1-Minute charts.
 					</p>
 				</article>
 				<article class="call-card">

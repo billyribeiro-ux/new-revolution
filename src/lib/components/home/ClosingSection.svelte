@@ -27,7 +27,8 @@
 					class="btn btn-dark"
 					href={resolve(content.primaryCta.href as '/')}
 					onclick={(e) =>
-						onPreviewNavigate?.(content.primaryCta.href, content.primaryCta.previewTarget, e)}
+						onPreviewNavigate?.(content.primaryCta.href, content.primaryCta.previewTarget, e)
+					}
 				>
 					<span>{content.primaryCta.label}</span>
 					<span class="arrow" aria-hidden="true">
@@ -38,7 +39,8 @@
 					class="btn btn-outline-dark"
 					href={resolve(content.secondaryCta.href as '/')}
 					onclick={(e) =>
-						onPreviewNavigate?.(content.secondaryCta.href, content.secondaryCta.previewTarget, e)}
+						onPreviewNavigate?.(content.secondaryCta.href, content.secondaryCta.previewTarget, e)
+					}
 				>
 					<span>{content.secondaryCta.label}</span>
 					<span class="arrow" aria-hidden="true">

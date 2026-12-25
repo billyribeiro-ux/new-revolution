@@ -71,9 +71,9 @@
 			</h2>
 		{/if}
 		<p class="iml-calc__lead">
-			Verify your real-time <strong>Intraday Margin Level (IML)</strong> across 0DTE options, defined-risk
-			vertical spreads, or liquid shares — and calculate disciplined contract size from your structural
-			invalidation stop.
+			Verify your real-time <strong>Intraday Margin Level (IML)</strong> across 0DTE options,
+			defined-risk vertical spreads, or liquid shares — and calculate disciplined contract size from
+			your structural invalidation stop.
 		</p>
 	</header>
 

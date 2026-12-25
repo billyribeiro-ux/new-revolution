@@ -407,9 +407,11 @@
 				label="Pages / Session"
 				value={Math.round(pagesPerSession)}
 				color="#34d399"
-				subtitle={pagesPerSession > 0
-					? `${pagesPerSession.toFixed(1)} avg · engagement depth`
-					: 'engagement depth'}
+				subtitle={
+					pagesPerSession > 0
+						? `${pagesPerSession.toFixed(1)} avg · engagement depth`
+						: 'engagement depth'
+				}
 				sparkData={[]}
 			>
 				{#snippet icon()}<StackIcon size={18} weight="duotone" />{/snippet}
@@ -498,13 +500,15 @@
 					<tbody>
 						{#each popularPosts as post (post.path)}
 							<tr>
-								<td
-									><!-- eslint-disable-next-line svelte/no-navigation-without-resolve --><a
+								<td>
+									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve --><a
 										href={post.path}
 										target="_blank"
-										rel="noopener noreferrer">{post.path.replace('/blog/', '')}</a
-									></td
-								>
+										rel="noopener noreferrer"
+									>
+										{post.path.replace('/blog/', '')}
+									</a>
+								</td>
 								<td>{fmt(post.views)}</td>
 								<td>{fmt(post.visitors)}</td>
 							</tr>

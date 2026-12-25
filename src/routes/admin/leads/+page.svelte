@@ -749,19 +749,23 @@
 			<div class="link-notice">
 				<p>{linkNotice.text}</p>
 				{#if linkNotice.kind === 'trashed'}
-					{@const leadId = linkNotice.leadId}
-					<button type="button" class="btn btn--ghost" onclick={() => showLinkedLeadInTrash(leadId)}
-						>Show it in Trash</button
+					{const leadId = $derived(linkNotice.leadId)}
+					<button
+						type="button"
+						class="btn btn--ghost"
+						onclick={() => showLinkedLeadInTrash(leadId)}
 					>
+						Show it in Trash
+					</button>
 				{:else if linkNotice.kind === 'filtered'}
-					{@const notice = linkNotice}
-					<button type="button" class="btn btn--ghost" onclick={() => showFilteredLead(notice)}
-						>Show this lead</button
-					>
+					{const notice = $derived(linkNotice)}
+					<button type="button" class="btn btn--ghost" onclick={() => showFilteredLead(notice)}>
+						Show this lead
+					</button>
 				{/if}
-				<button type="button" class="btn btn--ghost" onclick={() => (linkNotice = null)}
-					>Dismiss</button
-				>
+				<button type="button" class="btn btn--ghost" onclick={() => (linkNotice = null)}>
+					Dismiss
+				</button>
 			</div>
 		{/if}
 	</div>
@@ -1003,9 +1007,9 @@
 	{:else if loadError}
 		<div class="leads-page__error">
 			<p class="leads-page__error-msg">⚠ {loadError}</p>
-			<button type="button" class="btn btn--primary" onclick={() => loadAll('initial')}
-				>Retry</button
-			>
+			<button type="button" class="btn btn--primary" onclick={() => loadAll('initial')}>
+				Retry
+			</button>
 		</div>
 	{:else if leads.length === 0}
 		<div class="leads-page__empty">
@@ -1058,7 +1062,8 @@
 									aria-label="Select {lead.email}"
 									checked={selectedIds.has(lead.id)}
 									onchange={(e) =>
-										toggleSelect(lead.id, (e.currentTarget as HTMLInputElement).checked)}
+										toggleSelect(lead.id, (e.currentTarget as HTMLInputElement).checked)
+									}
 								/>
 							</td>
 							<td class="leads-table__lead">
@@ -1076,9 +1081,11 @@
 									<span
 										class="engagement-badge"
 										style="--engagement-color: {engagementColor(lead.emailEngagement)}"
-										title={lead.latestEmailEventAt
-											? `${lead.latestEmailEvent ?? 'event'} · ${formatDate(lead.latestEmailEventAt)}`
-											: 'No Resend event recorded'}
+										title={
+											lead.latestEmailEventAt
+												? `${lead.latestEmailEvent ?? 'event'} · ${formatDate(lead.latestEmailEventAt)}`
+												: 'No Resend event recorded'
+										}
 									>
 										{engagementLabel(lead.emailEngagement)}
 									</span>

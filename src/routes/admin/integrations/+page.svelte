@@ -449,9 +449,11 @@
 									name="integration-{integration.provider}-secret-{field.key}"
 									type="password"
 									value={forms[integration.provider].secrets[field.key] ?? ''}
-									placeholder={integration.hasSecret
-										? 'Leave blank to keep existing secret'
-										: (field.placeholder ?? 'Paste secret')}
+									placeholder={
+										integration.hasSecret
+											? 'Leave blank to keep existing secret'
+											: (field.placeholder ?? 'Paste secret')
+									}
 									autocomplete="new-password"
 									oninput={(e) => {
 										forms[integration.provider].secrets[field.key] = (

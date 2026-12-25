@@ -521,18 +521,14 @@
 	{#if bannerError}
 		<div class="admin-banner is-error" role="alert">
 			<span>{bannerError}</span>
-			<button type="button" class="btn-dismiss" onclick={() => (bannerError = '')}>
-				Dismiss
-			</button>
+			<button type="button" class="btn-dismiss" onclick={() => (bannerError = '')}>Dismiss</button>
 		</div>
 	{/if}
 
 	{#if bannerStatus}
 		<div class="admin-banner is-status" role="status">
 			<span>{bannerStatus}</span>
-			<button type="button" class="btn-dismiss" onclick={() => (bannerStatus = '')}>
-				Dismiss
-			</button>
+			<button type="button" class="btn-dismiss" onclick={() => (bannerStatus = '')}>Dismiss</button>
 		</div>
 	{/if}
 
@@ -647,8 +643,9 @@
 										name="selectAllPosts"
 										type="checkbox"
 										aria-label="Select all visible posts"
-										checked={selectedPostIds.length === filteredPosts.length &&
-											filteredPosts.length > 0}
+										checked={
+											selectedPostIds.length === filteredPosts.length && filteredPosts.length > 0
+										}
 										onchange={(e) => {
 											if ((e.currentTarget as HTMLInputElement).checked) {
 												selectedPostIds = filteredPosts.map((p) => p.id);
@@ -1088,7 +1085,8 @@
 							rows="2"
 							class="admin-textarea"
 							bind:value={authorShortBio}
-							oninput={() => (authorDirty = true)}></textarea>
+							oninput={() => (authorDirty = true)}
+						></textarea>
 					</label>
 					<label class="field-label full-span" for="author-full-bio-input">
 						<span>Full Bio</span>
@@ -1098,7 +1096,8 @@
 							rows="4"
 							class="admin-textarea"
 							bind:value={authorBio}
-							oninput={() => (authorDirty = true)}></textarea>
+							oninput={() => (authorDirty = true)}
+						></textarea>
 					</label>
 					<label class="field-check full-span" for="author-is-active-input">
 						<input
@@ -1116,7 +1115,7 @@
 						{editingAuthorId ? 'Update Author' : 'Create Author'}
 					</button>
 					{#if editingAuthorId}
-						<button type="button" class="btn-secondary" onclick={resetAuthorForm}> Cancel </button>
+						<button type="button" class="btn-secondary" onclick={resetAuthorForm}>Cancel</button>
 					{/if}
 				</div>
 			</div>
@@ -1133,9 +1132,7 @@
 							</div>
 						</div>
 						<div class="row-actions">
-							<button type="button" class="btn-row" onclick={() => editAuthor(author)}>
-								Edit
-							</button>
+							<button type="button" class="btn-row" onclick={() => editAuthor(author)}>Edit</button>
 							<button
 								type="button"
 								class="btn-row is-danger"
@@ -1216,7 +1213,8 @@
 							rows="2"
 							class="admin-textarea"
 							bind:value={categoryDescription}
-							oninput={() => (categoryDirty = true)}></textarea>
+							oninput={() => (categoryDirty = true)}
+						></textarea>
 					</label>
 					<label class="field-label full-span" for="category-meta-title-input">
 						<span>Meta Title (max {META_TITLE_MAX} chars)</span>
@@ -1239,7 +1237,8 @@
 							maxlength={META_DESCRIPTION_MAX}
 							class="admin-textarea"
 							bind:value={categoryMetaDescription}
-							oninput={() => (categoryDirty = true)}></textarea>
+							oninput={() => (categoryDirty = true)}
+						></textarea>
 					</label>
 					<label class="field-label full-span" for="category-pillar-content-input">
 						<span>Pillar Hub Content (HTML/Prose)</span>
@@ -1249,7 +1248,8 @@
 							rows="4"
 							class="admin-textarea"
 							bind:value={categoryPillarContent}
-							oninput={() => (categoryDirty = true)}></textarea>
+							oninput={() => (categoryDirty = true)}
+						></textarea>
 					</label>
 					<label class="field-check full-span" for="category-is-active-input">
 						<input
@@ -1267,9 +1267,7 @@
 						{editingCategoryId ? 'Update Category' : 'Create Category'}
 					</button>
 					{#if editingCategoryId}
-						<button type="button" class="btn-secondary" onclick={resetCategoryForm}>
-							Cancel
-						</button>
+						<button type="button" class="btn-secondary" onclick={resetCategoryForm}>Cancel</button>
 					{/if}
 				</div>
 			</div>
@@ -1286,9 +1284,7 @@
 							</div>
 						</div>
 						<div class="row-actions">
-							<button type="button" class="btn-row" onclick={() => editCategory(cat)}>
-								Edit
-							</button>
+							<button type="button" class="btn-row" onclick={() => editCategory(cat)}>Edit</button>
 							<button
 								type="button"
 								class="btn-row is-danger"
@@ -1339,7 +1335,8 @@
 							rows="3"
 							class="admin-textarea"
 							bind:value={tagDescription}
-							oninput={() => (tagDirty = true)}></textarea>
+							oninput={() => (tagDirty = true)}
+						></textarea>
 					</label>
 				</div>
 				<div class="form-actions">
@@ -1347,7 +1344,7 @@
 						{editingTagId ? 'Update Tag' : 'Create Tag'}
 					</button>
 					{#if editingTagId}
-						<button type="button" class="btn-secondary" onclick={resetTagForm}> Cancel </button>
+						<button type="button" class="btn-secondary" onclick={resetTagForm}>Cancel</button>
 					{/if}
 				</div>
 			</div>
@@ -1361,7 +1358,7 @@
 							<div class="post-slug-sub">/blog/tag/{t.slug}</div>
 						</div>
 						<div class="row-actions">
-							<button type="button" class="btn-row" onclick={() => editTag(t)}> Edit </button>
+							<button type="button" class="btn-row" onclick={() => editTag(t)}>Edit</button>
 							<button
 								type="button"
 								class="btn-row is-danger"

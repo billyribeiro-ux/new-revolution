@@ -305,7 +305,8 @@
 			<h1>Inbox</h1>
 			<p class="inbox-page__subtitle">
 				{unreadCount} unread of {totalCount} messages{#if contacts.length < totalCount}
-					· showing latest {contacts.length}{/if}
+					· showing latest {contacts.length}
+				{/if}
 			</p>
 		</div>
 		<div class="inbox-page__actions">
@@ -330,9 +331,9 @@
 		{#if linkNotice}
 			<div class="link-notice">
 				<p>{linkNotice}</p>
-				<button type="button" class="btn btn--ghost" onclick={() => (linkNotice = null)}
-					>Dismiss</button
-				>
+				<button type="button" class="btn btn--ghost" onclick={() => (linkNotice = null)}>
+					Dismiss
+				</button>
 			</div>
 		{/if}
 	</div>
@@ -345,8 +346,9 @@
 	{:else if loadError}
 		<div class="inbox-page__error">
 			<p class="inbox-page__error-msg">⚠ {loadError}</p>
-			<button type="button" class="btn-action" onclick={() => loadContacts('initial')}>Retry</button
-			>
+			<button type="button" class="btn-action" onclick={() => loadContacts('initial')}>
+				Retry
+			</button>
 		</div>
 	{:else}
 		<div class={['inbox-split', { 'is-refreshing': refreshing }]} aria-busy={refreshing}>
@@ -389,9 +391,11 @@
 							<p class="message-detail__meta">
 								<a href="mailto:{selectedContact.email}">{selectedContact.email}</a>
 								{#if selectedContact.phone}
-									· {selectedContact.phone}{/if}
+									· {selectedContact.phone}
+								{/if}
 								{#if selectedContact.company}
-									· {selectedContact.company}{/if}
+									· {selectedContact.company}
+								{/if}
 							</p>
 							<p class="message-detail__date">{formatDate(selectedContact.createdAt)}</p>
 						</div>
@@ -400,13 +404,17 @@
 							<button
 								type="button"
 								class="btn btn--ghost"
-								onclick={() => handleArchive(selectedContact!.id)}>Archive</button
+								onclick={() => handleArchive(selectedContact!.id)}
 							>
+								Archive
+							</button>
 							<button
 								type="button"
 								class="btn btn--danger"
-								onclick={() => handleDelete(selectedContact!.id)}>Delete</button
+								onclick={() => handleDelete(selectedContact!.id)}
 							>
+								Delete
+							</button>
 						</div>
 					</div>
 					<div class="message-detail__body">

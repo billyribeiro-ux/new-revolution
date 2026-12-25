@@ -585,9 +585,9 @@
 						{:else}
 							<div class="notification-empty">
 								<BellIcon size={28} />
-								<strong
-									>{folder === 'archived' ? 'Archive is empty' : 'No notifications yet'}</strong
-								>
+								<strong>
+									{folder === 'archived' ? 'Archive is empty' : 'No notifications yet'}
+								</strong>
 								<span>
 									{folder === 'archived'
 										? 'Notifications you archive will appear here.'

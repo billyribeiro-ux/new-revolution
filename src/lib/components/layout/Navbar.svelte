@@ -307,7 +307,7 @@
 							onfocusin={() => (openDropdownId = item.id)}
 						>
 							{#each item.children as sub (sub.href)}
-								{@const SubIcon = sub.icon ? NAV_ICONS[sub.icon] : null}
+								{const SubIcon = $derived(sub.icon ? NAV_ICONS[sub.icon] : null)}
 								<li>
 									<a
 										class="dropdown-link"
@@ -386,7 +386,7 @@
 	>
 		<ul class="mobile-nav-list">
 			{#each MAIN_NAVIGATION as item (item.id)}
-				{@const ItemIcon = item.icon ? NAV_ICONS[item.icon] : null}
+				{const ItemIcon = $derived(item.icon ? NAV_ICONS[item.icon] : null)}
 				<li class={['mobile-nav-item', { active: isGroupActive(item) }]}>
 					{#if item.children && item.children.length > 0}
 						<button
@@ -410,7 +410,7 @@
 						{#if openMobileSubmenuId === item.id}
 							<ul class="mobile-submenu" transition:slide={{ duration: slideDuration }}>
 								{#each item.children as sub (sub.href)}
-									{@const SubIcon = sub.icon ? NAV_ICONS[sub.icon] : null}
+									{const SubIcon = $derived(sub.icon ? NAV_ICONS[sub.icon] : null)}
 									<li>
 										<a
 											href={resolve(sub.href as '/')}

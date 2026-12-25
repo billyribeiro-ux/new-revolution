@@ -31,8 +31,8 @@
 	{#if CONCEPT_PREVIEW}
 		<aside class="disclaimer-strip" aria-label="Proposed product and demonstration notice">
 			<p>
-				<strong>Proposed concept, not an available service.</strong> Educational watchlist designs only;
-				no paid subscriptions or personalized advisory services are offered.
+				<strong>Proposed concept, not an available service.</strong> Educational watchlist designs
+				only; no paid subscriptions or personalized advisory services are offered.
 			</p>
 		</aside>
 	{/if}
@@ -99,8 +99,8 @@
 
 				<p class="hub-byline">
 					Reviewed by <a href={resolve('/about')}>{BRAND.founder.name}</a> · Updated
-					<time datetime="2026-11-16">November 16, 2026</time> · Educational trade scenarios only; short-dated
-					and multi-day options carry substantial risk of loss.
+					<time datetime="2026-11-16">November 16, 2026</time> · Educational trade scenarios only;
+					short-dated and multi-day options carry substantial risk of loss.
 				</p>
 			</div>
 		</div>

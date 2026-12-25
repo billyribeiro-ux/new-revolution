@@ -128,7 +128,7 @@ async function createFunction(name, status, contentType, body) {
 	await mkdir(dir, { recursive: true });
 	await writeFile(
 		`${dir}/.vc-config.json`,
-		JSON.stringify({ runtime: 'nodejs24.x', handler: 'index.cjs' })
+		JSON.stringify({ runtime: 'nodejs26.x', handler: 'index.cjs' })
 	);
 	const headers = { ...noStore, 'content-type': contentType };
 	if (status === 503) headers['x-robots-tag'] = 'noindex, nofollow';

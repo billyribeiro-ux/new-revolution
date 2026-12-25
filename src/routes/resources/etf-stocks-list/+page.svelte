@@ -76,9 +76,7 @@
 				<div class="hero-section__main">
 					<div class="eyebrow-pill">
 						<span class="eyebrow-pill__badge">Free Trader Resource</span>
-						<span class="eyebrow-pill__text">
-							{BRAND.slogan} • People Over Profits
-						</span>
+						<span class="eyebrow-pill__text">{BRAND.slogan} • People Over Profits</span>
 					</div>
 
 					<hgroup>
@@ -102,11 +100,10 @@
 					</p>
 
 					<p class="body-copy">
-						Mentored directly by former Goldman Sachs Partner <strong
-							>Mark "Goldfinger" McGoldrick</strong
-						>
-						(Co-Founder &amp; Head of Goldman Sachs Global Special Situations Group and Founder of Mount
-						Kellett Capital Management), who called our founder
+						Mentored directly by former Goldman Sachs Partner
+						<strong>Mark "Goldfinger" McGoldrick</strong>
+						(Co-Founder &amp; Head of Goldman Sachs Global Special Situations Group and Founder of
+						Mount Kellett Capital Management), who called our founder
 						<em>"the future of trading"</em>, we track ETF structure every single morning before the
 						opening bell. Because institutional balance sheets deploy billions of dollars through
 						index and sector ETFs (<strong>SPY, QQQ, IWM, XLE, XLK, XLF</strong>), reading
@@ -160,9 +157,9 @@
 								or earnings blowup risk, making them ideal for our
 								<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 								and
-								<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-									>Sunday Alpha Protocol</a
-								>.
+								<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+									Sunday Alpha Protocol
+								</a>.
 							</dd>
 						</div>
 						<div class="quick-ref-list__row">
@@ -170,16 +167,18 @@
 							<dd>
 								Lower-priced, high-liquidity ETFs like <strong>IWM, XLF, EEM, and XLE</strong> offer
 								affordable options contracts and tight vertical spreads for our
-								<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a
-								>.
+								<a href={resolve('/live-trading-rooms/small-accounts-room')}>
+									Small Accounts Room
+								</a>.
 							</dd>
 						</div>
 						<div class="quick-ref-list__row">
 							<dt>04 // Sibling Market Reference Lists</dt>
 							<dd>
-								Pair this ETF directory with our <a href={resolve('/resources/stock-indexes-list')}
-									>Cash-Settled Indexes &amp; Section 1256 Guide (SPX, XSP, NDX, RUT, VIX)</a
-								>
+								Pair this ETF directory with our
+								<a href={resolve('/resources/stock-indexes-list')}>
+									Cash-Settled Indexes &amp; Section 1256 Guide (SPX, XSP, NDX, RUT, VIX)
+								</a>
 								and our
 								<a href={resolve('/resources/options-calculator')}>Options Greeks Calculator</a>.
 							</dd>
@@ -198,11 +197,11 @@
 					<span class="section-kicker">Foundation &amp; Mechanics • Complete Breakdown</span>
 					<h2 id="what-is-etf-h2" class="section-h2">What Is an Exchange-Traded Fund (ETF)?</h2>
 					<p class="body-copy section-header__sub">
-						<strong>Exchange-Traded Funds (ETFs)</strong> are SEC- and IIROC-regulated investment vehicles
-						that trade on stock exchanges throughout the market day, just like individual stocks. Each
-						ETF holds an underlying basket of assets, such as an equity index, an economic sector, Treasury
-						bonds, or physical commodities, allowing traders and investors to capture broad market trends
-						or hedge risk through a single liquid ticker.
+						<strong>Exchange-Traded Funds (ETFs)</strong> are SEC- and IIROC-regulated investment
+						vehicles that trade on stock exchanges throughout the market day, just like individual
+						stocks. Each ETF holds an underlying basket of assets, such as an equity index, an
+						economic sector, Treasury bonds, or physical commodities, allowing traders and investors
+						to capture broad market trends or hedge risk through a single liquid ticker.
 					</p>
 				</div>
 
@@ -365,9 +364,9 @@
 		<section id="etfs-by-sector" class="sector-section" aria-labelledby="sector-etfs-h2">
 			<div class="container">
 				<div class="section-header">
-					<span class="section-kicker"
-						>Complete 11-Sector Institutional Map • Zero Missing Sectors</span
-					>
+					<span class="section-kicker">
+						Complete 11-Sector Institutional Map • Zero Missing Sectors
+					</span>
 					<h2 id="sector-etfs-h2" class="section-h2">
 						ETFs By Sector: All 11 Official S&amp;P 500 GICS Sectors &amp; Sub-Industries
 					</h2>
@@ -546,8 +545,8 @@
 							Ready to Trade These ETFs With Institutional Precision?
 						</h2>
 						<p class="body-copy pro-cta-box__sub">
-							Join {BRAND.name} for live trading rooms, pre-planned video watchlists with exact entries
-							and stops, and $500+ small account mentorship:
+							Join {BRAND.name} for live trading rooms, pre-planned video watchlists with exact
+							entries and stops, and $500+ small account mentorship:
 						</p>
 					</div>
 

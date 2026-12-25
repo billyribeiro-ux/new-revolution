@@ -35,8 +35,8 @@
 			<h1 id="editorial-h1" class="hero-h1">Editorial Policy &amp; Verification Standards</h1>
 			<p class="lead-copy">
 				Every market-structure playbook, regulatory breakdown, comparison guide, and interactive
-				calculator published by {BRAND.name} is governed by strict primary-source verification, CFTC Rule
-				4.41 transparency, and practitioner review.
+				calculator published by {BRAND.name} is governed by strict primary-source verification, CFTC
+				Rule 4.41 transparency, and practitioner review.
 			</p>
 			<p class="meta-byline">
 				Reviewed by <a href={resolve('/about')}>{BRAND.founder.name}</a> • Updated
@@ -68,8 +68,8 @@
 				<p>
 					Illustrative schematics and calculator scenarios are labeled explicitly as educational
 					models rather than live fills. Historical dislocation case studies on our
-					<a href={resolve('/track-record')}>Public Trade Ledger</a> always carry adjacent non-typicality
-					disclosures and retain stopped-out invalidations alongside winning setups.
+					<a href={resolve('/track-record')}>Public Trade Ledger</a> always carry adjacent
+					non-typicality disclosures and retain stopped-out invalidations alongside winning setups.
 				</p>
 			</article>
 			<article class="info-card">
@@ -78,9 +78,8 @@
 					Category comparison guides evaluate competitors strictly on verifiable public criteria
 					(chart methodology, underlying liquidity, execution format, and small-account suitability)
 					without paid placement or undisclosed affiliate bias. To report a factual update or
-					request an editorial correction, contact our desk via <a href={resolve('/contact')}
-						>Contact Support</a
-					>.
+					request an editorial correction, contact our desk via
+					<a href={resolve('/contact')}>Contact Support</a>.
 				</p>
 			</article>
 		</div>
@@ -88,9 +87,9 @@
 
 	<aside class="disclaimer-strip" aria-label="Educational risk disclaimer">
 		<p>
-			<strong>Editorial Disclosure:</strong> Content published by {BRAND.name} is for educational purposes
-			only and does not constitute personalized investment advice. Trading involves substantial risk of
-			loss.
+			<strong>Editorial Disclosure:</strong> Content published by {BRAND.name} is for educational
+			purposes only and does not constitute personalized investment advice. Trading involves
+			substantial risk of loss.
 		</p>
 	</aside>
 </main>

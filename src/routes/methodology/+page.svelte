@@ -88,8 +88,8 @@
 
 				<p class="method-byline">
 					Authored by <a href={resolve('/about')}>{BRAND.founder.name}</a> · Updated
-					<time datetime="2026-11-16">November 16, 2026</time> · Educational market structure framework;
-					options and equities carry substantial risk of loss.
+					<time datetime="2026-11-16">November 16, 2026</time> · Educational market structure
+					framework; options and equities carry substantial risk of loss.
 				</p>
 			</div>
 		</div>
@@ -131,8 +131,9 @@
 				<h2 id="alignment-h2">How Four Timeframe Layers Compress Risk to Pennies</h2>
 				<p class="body-copy section-header__sub">
 					Higher timeframes dictate <strong>where</strong> institutional liquidity sits; the
-					1-minute and 5-minute charts dictate <strong>when</strong> buyers or sellers prove control inside
-					that zone. Select each layer below to inspect its exact role and binary invalidation rule.
+					1-minute and 5-minute charts dictate <strong>when</strong> buyers or sellers prove control
+					inside that zone. Select each layer below to inspect its exact role and binary
+					invalidation rule.
 				</p>
 			</div>
 
@@ -419,9 +420,7 @@
 					<span>Compare Live Trading Rooms</span>
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a href={resolve('/alert-services')} class="btn btn-outline-dark">
-					Explore Alert Services
-				</a>
+				<a href={resolve('/alert-services')} class="btn btn-outline-dark">Explore Alert Services</a>
 				<a href={resolve('/resources/intraday-margin-calculator')} class="btn btn-outline-dark">
 					FINRA 2026 Margin Calculator
 				</a>

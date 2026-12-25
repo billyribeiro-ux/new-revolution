@@ -391,7 +391,6 @@ export const load: PageServerLoad = async ({
 					Array.isArray(jsonLdSchema['@graph'])
 				) {
 					const { '@context': _ignoredContext, ...restNode } = customObj;
-					void _ignoredContext;
 					jsonLdSchema = {
 						...jsonLdSchema,
 						'@graph': [

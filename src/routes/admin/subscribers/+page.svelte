@@ -223,7 +223,8 @@
 			{:else}
 				{total} subscriber{total === 1 ? '' : 's'}
 			{/if}{#if subscribers.length < total}
-				· showing first {subscribers.length}{/if}
+				· showing first {subscribers.length}
+			{/if}
 		</p>
 	{/if}
 </div>

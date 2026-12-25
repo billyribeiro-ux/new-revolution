@@ -233,21 +233,22 @@
 					finally found what you have been searching for: not a reckless internet marketer telling
 					you to gamble your last $500 on lottery-ticket options, and not an overpriced course that
 					drains your savings, but
-					<strong
-						>a disciplined, mathematical roadmap engineered specifically for accounts starting as
-						low as $500</strong
-					>.
+					<strong>
+						a disciplined, mathematical roadmap engineered specifically for accounts starting as low
+						as $500
+					</strong>.
 				</p>
 
 				<p class="body-copy">
-					<strong
-						>I know how devastating it feels to blow up a small trading account, because I stood on
-						the losing end myself in the past.</strong
-					>
-					Most trading rooms destroy small accounts because they call out $1,000+ options contracts meant
-					for six-figure portfolios, where one normal dip wipes out 50% of a beginner's capital. Even
-					worse, fake gurus charge $3,000 for repainted "holy grail" indicators, stealing the very capital
-					you needed to trade with. That is why I built {BRAND.name} on one unbreakable rule:
+					<strong>
+						I know how devastating it feels to blow up a small trading account, because I stood on
+						the losing end myself in the past.
+					</strong>
+					Most trading rooms destroy small accounts because they call out $1,000+ options contracts
+					meant for six-figure portfolios, where one normal dip wipes out 50% of a beginner's
+					capital. Even worse, fake gurus charge $3,000 for repainted "holy grail" indicators,
+					stealing the very capital you needed to trade with. That is why I built {BRAND.name} on
+					one unbreakable rule:
 					<strong>we put people over profits.</strong>
 				</p>
 
@@ -262,9 +263,9 @@
 					<strong>OXY put options trade</strong> during high-volume institutional distribution for a
 					reported <strong>600% overnight gain</strong> (educational historical example; past
 					performance is not indicative of future results). Pair this room with our free
-					<a href={resolve('/resources/intraday-margin-calculator')}
-						>FINRA 2026 Rule 4210 Margin Calculator</a
-					>
+					<a href={resolve('/resources/intraday-margin-calculator')}>
+						FINRA 2026 Rule 4210 Margin Calculator
+					</a>
 					to size every $500+ setup step by step.
 				</p>
 
@@ -375,9 +376,9 @@
 
 					<div class="survival-rule">
 						<div class="survival-rule__head">
-							<span class="survival-rule__code"
-								>Law 04 // Pre-Planned Entries, Exits &amp; Stops</span
-							>
+							<span class="survival-rule__code">
+								Law 04 // Pre-Planned Entries, Exits &amp; Stops
+							</span>
 							<span class="survival-rule__pill">Zero Guesswork</span>
 						</div>
 						<p>
@@ -430,9 +431,9 @@
 							<ul class="check-list">
 								{#each phase.rules as rule (rule)}
 									<li>
-										<span class="deliverable-check" aria-hidden="true"
-											><CheckCircleIcon size={18} weight="fill" /></span
-										>
+										<span class="deliverable-check" aria-hidden="true">
+											<CheckCircleIcon size={18} weight="fill" />
+										</span>
 										<span>{rule}</span>
 									</li>
 								{/each}
@@ -450,8 +451,9 @@
 	<section class="section is-light playbooks-section" aria-labelledby="playbooks-h2">
 		<div class="container">
 			<div class="section-heading">
-				<span class="eyebrow">Goldman Sachs Mentored Execution • Right-Sized for Small Capital</span
-				>
+				<span class="eyebrow">
+					Goldman Sachs Mentored Execution • Right-Sized for Small Capital
+				</span>
 				<h2 id="playbooks-h2">
 					Four Institutional Setups Engineered Specifically for $500+ Accounts
 				</h2>
@@ -619,13 +621,13 @@
 						<h3 class="route-card__title">Swing Room &amp; Sunday Alpha Protocol</h3>
 						<p class="route-card__copy">
 							Interested in a different schedule? Explore our proposed
-							<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
-								>Swing Trading Room</a
-							>
+							<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
+								Swing Trading Room
+							</a>
 							or our ultra-affordable
-							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-								>Sunday Alpha Protocol</a
-							>
+							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+								Sunday Alpha Protocol
+							</a>
 							video watchlist alert tier for pre-planned multi-day entries, targets, and stops.
 						</p>
 					</div>

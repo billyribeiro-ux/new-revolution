@@ -1010,7 +1010,8 @@
 							forceOverwrite: true,
 							confirmedUnpublish: true,
 							confirmedSlugRename: true
-						})}
+						})
+					}
 				>
 					Overwrite
 				</button>
@@ -1134,9 +1135,11 @@
 		{#if !isFocusMode}
 			<PostEditorSidebar
 				bind:form
-				coverDimensions={coverMeta && coverMeta.url === form.coverImage
-					? { width: coverMeta.width, height: coverMeta.height }
-					: null}
+				coverDimensions={
+					coverMeta && coverMeta.url === form.coverImage
+						? { width: coverMeta.width, height: coverMeta.height }
+						: null
+				}
 				{categories}
 				{tags}
 				authors={authorsList}

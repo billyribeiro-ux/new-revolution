@@ -39,7 +39,7 @@
 
 		<div class="audience-grid">
 			{#each personas as persona (persona.title)}
-				{@const PersonaGlyph = personaIcons[persona.icon]}
+				{const PersonaGlyph = $derived(personaIcons[persona.icon])}
 				<article class="audience-card reveal" {@attach revealOnScroll}>
 					<div class="persona-head" aria-hidden="true">
 						<span class="persona-icon"><PersonaGlyph size={28} weight="duotone" /></span>

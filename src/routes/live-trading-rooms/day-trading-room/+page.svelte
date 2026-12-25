@@ -232,20 +232,21 @@
 					When you log into our <strong>Live Day Trading Room</strong>, you immediately know you
 					finally found what you have been searching for: not a chaotic text chat shouting out
 					hindsight tickers, and not a fake guru peddling repainted "holy grail" indicators, but
-					<strong
-						>real-time institutional execution with live voice, live screen sharing, and 100%
-						transparency</strong
-					>.
+					<strong>
+						real-time institutional execution with live voice, live screen sharing, and 100%
+						transparency
+					</strong>.
 				</p>
 
 				<p class="body-copy">
-					<strong
-						>I know how painful it is to sit on the losing end of day trading, because I stood there
-						myself in the past.</strong
-					>
-					I watched how typical chatrooms operate: moderators front-running illiquid penny stocks so members
-					become their exit liquidity, or posting winning screenshots after the close without ever mentioning
-					a stop-loss. That is why I built {BRAND.name} around one unbreakable rule:
+					<strong>
+						I know how painful it is to sit on the losing end of day trading, because I stood there
+						myself in the past.
+					</strong>
+					I watched how typical chatrooms operate: moderators front-running illiquid penny stocks so
+					members become their exit liquidity, or posting winning screenshots after the close
+					without ever mentioning a stop-loss. That is why I built {BRAND.name} around one
+					unbreakable rule:
 					<strong>we put people over profits.</strong>
 				</p>
 
@@ -254,12 +255,12 @@
 					<strong>Mark "Goldfinger" McGoldrick</strong> (Co-Founder &amp; Head of Goldman Sachs
 					Global Special Situations Group and Founder of Mount Kellett Capital Management), who
 					called me <em>"the future of trading"</em>, I brought special-situations asymmetric risk
-					discipline and 100% indicator-free price structure (<a href={resolve('/methodology')}
-						>The Move Prior to The Move™</a
-					>) to self-directed traders — documented in our archived
-					<a href={resolve('/track-record')}>2020, 2022, and OXY case studies</a> (non-typical historical
-					examples; past performance is not indicative of future results). Every morning, we bring that
-					exact pure price-action playbook live to your screen.
+					discipline and 100% indicator-free price structure (<a href={resolve('/methodology')}>
+						The Move Prior to The Move™
+					</a>) to self-directed traders — documented in our archived
+					<a href={resolve('/track-record')}>2020, 2022, and OXY case studies</a> (non-typical
+					historical examples; past performance is not indicative of future results). Every morning,
+					we bring that exact pure price-action playbook live to your screen.
 				</p>
 
 				<blockquote class="editorial-quote">
@@ -383,9 +384,9 @@
 				<div class="execution-ticket__footer">
 					<p class="execution-ticket__note">
 						Starting with a $500 account? See our dedicated
-						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-							>Small Accounts Room →</a
-						>
+						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+							Small Accounts Room →
+						</a>
 					</p>
 				</div>
 			</aside>
@@ -424,9 +425,9 @@
 							<ul class="check-list">
 								{#each block.deliverables as item (item)}
 									<li>
-										<span class="deliverable-check" aria-hidden="true"
-											><CheckCircleIcon size={18} weight="fill" /></span
-										>
+										<span class="deliverable-check" aria-hidden="true">
+											<CheckCircleIcon size={18} weight="fill" />
+										</span>
 										<span>{item}</span>
 									</li>
 								{/each}
@@ -612,14 +613,15 @@
 								<h3 class="route-card__title">Swing Trading Room &amp; Sunday Alpha Protocol</h3>
 								<p class="route-card__copy">
 									Interested in a different schedule? Explore our proposed
-									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
-										>Swing Trading Room</a
-									>
+									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
+										Swing Trading Room
+									</a>
 									or our affordable
-									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-										>Sunday Alpha Protocol</a
-									>
-									video watchlist tier for multi-day setups with pre-planned entries, targets, and stops.
+									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+										Sunday Alpha Protocol
+									</a>
+									video watchlist tier for multi-day setups with pre-planned entries, targets, and
+									stops.
 								</p>
 							</div>
 							<a
@@ -641,9 +643,9 @@
 								<p class="route-card__copy">
 									Trading with a smaller balance requires strict contract affordability,
 									cash-account T+1 rotation, and ironclad drawdown rules. Our
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-										>Small Accounts Room</a
-									>
+									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+										Small Accounts Room
+									</a>
 									is engineered specifically for accounts starting as low as $500.
 								</p>
 							</div>
@@ -684,8 +686,9 @@
 								room, explore
 								<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a>
 								for high-precision S&amp;P 500 index options execution or
-								<a href={resolve('/alert-services/sunday-alpha-protocol')}>Sunday Alpha Protocol</a
-								>, our accessible video watchlist alert membership delivering exact targeted
+								<a href={resolve('/alert-services/sunday-alpha-protocol')}>
+									Sunday Alpha Protocol
+								</a>, our accessible video watchlist alert membership delivering exact targeted
 								entries, profit exits, and stop-loss levels.
 							</p>
 						{:else}

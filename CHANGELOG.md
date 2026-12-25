@@ -9,6 +9,14 @@ Categories: Added, Changed, Deprecated, Removed, Fixed, Security, Docs.
 
 ## [Unreleased]
 
+### 2026-12-25 — Node 26 LTS and dependency refresh
+
+- Updated local Node to 26.15.1, both Vercel function runtimes to 26.x and pnpm to 12.30.1. Refreshed direct dependencies, the Vite+ catalog and the transitive lockfile.
+- Upgraded Svelte to 5.63.0, SvelteKit to 3.7.0, Vite+ to 1.12.0 and native TypeScript to 7.1.2. Kept the TypeScript 6.0.3 compiler API required by TypeScript ESLint. Migrated deprecated template declarations, login enhancement and lazy editor loading.
+- Updated PGlite to 0.6.4 (PostgreSQL 19). See [local database upgrade guidance](docs/ADMIN_AND_OPS.md) before starting an existing PostgreSQL 18 data directory.
+- Updated Playwright fixtures to use the preview’s hashed maintenance bundle and verify scroll chaining across consecutive wheel events. Allowed up to 15 seconds for the first type-aware ESLint fixture to load the project.
+- **TEMPORARY** — Scoped tar 8.2.1 to the Vercel tracer’s `@mapbox/node-pre-gyp@2.0.3` dependency to clear the tar 7 audit findings.
+
 ### 2026-11-22 — SvelteKit 3.4 and native TypeScript 7
 
 - Upgraded SvelteKit to 3.4.0, Svelte to 5.59.1, adapter-vercel to 7.0.5, and Vite+ to 1.7.0 with Vite 8.3.8. Vitest and its Playwright provider use the 5.1.0 release bundled by Vite+.

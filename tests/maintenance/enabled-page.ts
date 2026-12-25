@@ -20,10 +20,22 @@ export async function buildEnabledMaintenancePage(): Promise<string> {
 			env: { ...process.env, WAITLIST_SIGNUPS_ENABLED: 'true' },
 			stdio: 'pipe'
 		});
-		return await readFile(
+		const html = await readFile(
 			join(directory, '.svelte-kit/output/client/maintenance/index.html'),
 			'utf8'
 		);
+		// A build in another directory can produce a different chunk hash. The
+		// waitlist switch affects only HTML, so use the preview's client bundle.
+		const manifestPath = '_app/immutable/maintenance/.vite/manifest.json';
+		const entry = 'src/lib/maintenance/client.ts';
+		const clientFile = async (root: string) => {
+			const manifest = JSON.parse(await readFile(join(root, manifestPath), 'utf8'));
+			const file = manifest[entry]?.file;
+			if (typeof file !== 'string') throw new Error('Missing maintenance client in manifest');
+			return file;
+		};
+		const clientDir = '.svelte-kit/output/client';
+		return html.replace(await clientFile(join(directory, clientDir)), await clientFile(clientDir));
 	} finally {
 		await rm(directory, { recursive: true, force: true });
 	}

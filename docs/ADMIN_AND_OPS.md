@@ -23,6 +23,8 @@
 
 Registered as **`T2`** in [`docs/TEMPORARY.md`](TEMPORARY.md). Never deploy `ADMIN_SEED_*` variables to Production.
 
+PGlite 0.6.4 uses PostgreSQL 19. If an existing `.svelte-kit/pglite-blog/PG_VERSION` reads `18`, stop the dev server and preserve the original directory. Export a copy with PGlite 0.5.17 and `@electric-sql/pglite-tools@0.4.17` using `pgDump` with `--inserts`. Restore into a fresh PostgreSQL 19 directory, reopen it and compare records, indexes and sequences before switching directories. Hosted Postgres is independent of this local upgrade.
+
 ### 2.1 Setup & Commands
 
 1. Copy `.env.example` to `.env` (gitignored) and set your own local values:

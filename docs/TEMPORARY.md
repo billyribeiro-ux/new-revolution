@@ -4,7 +4,7 @@ Everything **temporary** in `new-revolution-web` — development seed accounts, 
 
 ---
 
-## 1. Temporary Items & Feature-Gate Registry (`T1`–`T17`)
+## 1. Temporary Items & Feature-Gate Registry (`T1`–`T18`)
 
 **Rule:** Never ship an undocumented bypass, placeholder asset, or temporary gate. Tag corresponding [`CHANGELOG.md`](../CHANGELOG.md) entries with `TEMPORARY` and update this table whenever an item is added, modified, or retired.
 
@@ -29,6 +29,8 @@ Everything **temporary** in `new-revolution-web` — development seed accounts, 
 
 | **T17** | Preserve development SSR component styles through hydration | `src/hooks.server.ts` (`transformRenderedHtml`) | Development startup removes the server-rendered style and rebuilds CSS FontFaces. The repaint was observed on Kit 3.2 and Kit 3.4 still removes the same style marker. | Development-only HTML transform renames the removal marker to `data-rtp-ssr-css`. Generated component rules stay present and later Vite styles and HMR updates take cascade precedence. Font declarations remain solely in `src/app.css`. Production uses the standard Kit delivery path. | Remove when an owner-approved Kit/browser update preserves font identity and first-paint pixels across the same cold-refresh controls | `active` |
 
+| **T18** | Vercel tracing dependency and same-day releases | `pnpm-workspace.yaml` | The tracer still pulls tar 7 via `@mapbox/node-pre-gyp@2.0.3`. pnpm added exact release-age exceptions for tar 8.2.1 and three Fontsource 6.0.0 releases. | Only the tracer chain overrides tar. No global release-age change. | Drop the exact exceptions when the releases age past pnpm’s threshold. Remove the override once the tracer resolves a patched tar version and audit and build pass. | `active` |
+
 ---
 
 ## 2. Multi-Session Coordination on Sole `main`
@@ -44,11 +46,13 @@ The owner runs AI agent sessions directly against `main` (locally and on GitHub)
 
 ### Active Work
 
-| Branch | Session / Agent | Claimed Files / Scope                                   | Started    | Status    |
-| :----- | :-------------- | :------------------------------------------------------ | :--------- | :-------- |
-| main   | Codex           | Dependency updates, Node LTS, tooling and compatibility | 2026-12-25 | Verifying |
+| Branch | Session / Agent | Claimed Files / Scope   | Started | Status |
+| :----- | :-------------- | :---------------------- | :------ | :----- |
+| —      | —               | No active claimed edits | —       | —      |
 
 ### Recently Finished
+
+- **2026-12-25 — Node 26.15.1 LTS and dependency refresh (`main`, Codex).** Updated 58 direct dependencies, added the Svelte content mapper and refreshed transitive dependencies. Registry comparison matched 75 of 76 direct entries. Native TypeScript is 7.1.2 and TypeScript ESLint still requires the 6.0.3 API. The frozen strict-peer install, peer check and audit passed. All eight release commands exited 0 on their successful runs. CSS checked 130 tokens, both compiler checks reported 0 errors and 0 warnings, lint passed, and Vitest passed 758 tests in 106 files. The build verified packaged image and email support, 99 page checks passed and SEO passed 3 tests. Playwright on port 4692 passed 87 with 19 default skips. An isolated authenticated run passed 21 admin and blog tests. The Vercel optional dependency tracing warning and Vite inspector deprecation remain. The Svelte MCP autofixer was blocked by the network approval review.
 
 - **2026-11-22 — SvelteKit 3.4 and native TypeScript 7 (`main`, Codex).** Updated dependencies, the SvelteKit integration, and the active engineering docs. The frozen strict-peer install and all eight release commands exited 0. CSS covered 130 token references. Both `pnpm check` and `pnpm check:native` reported 0 errors and 0 warnings. Lint passed, Vitest passed 758 tests in 106 files, and the build verified native image and offline email output. The page checker passed all 99 contracts, SEO passed 3 tests, and Playwright reported 87 passes and 19 default skips. The isolated admin and blog run passed 21 cases. The existing Vercel dependency-tracing warning remains.
 

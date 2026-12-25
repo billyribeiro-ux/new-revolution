@@ -27,7 +27,8 @@ describe('ESLint coverage after moving JavaScript plugins out of Oxlint', () => 
 		}
 	});
 
-	it('continues to detect missing Svelte each-block keys', async () => {
+	// This first Svelte lint loads the full TypeScript project through ESLint's project service.
+	it('continues to detect missing Svelte each-block keys', { timeout: 15_000 }, async () => {
 		const eslint = new ESLint();
 		const [result] = await eslint.lintText(
 			'<script>let items = $state([1]);</script>{#each items as item}<p>{item}</p>{/each}',

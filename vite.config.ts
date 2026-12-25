@@ -264,7 +264,7 @@ export default defineConfig({
 		})
 	]),
 	test: {
-		// Bound concurrent PGlite and type-aware ESLint startup without extending test timeouts.
+		// Bound concurrent PGlite and type-aware ESLint startup.
 		maxWorkers: 4,
 		expect: { requireAssertions: true },
 		projects: [

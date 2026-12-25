@@ -208,13 +208,21 @@ test('chains wheel scrolling to the page at the TOC edge', async ({ page }) => {
 	await extendLocalToc(page);
 	await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
 	const nav = page.locator('.toc-details nav');
-	await nav.evaluate((element) => {
-		element.scrollTop = element.scrollHeight;
-	});
 	await nav.hover();
+	const remaining = await nav.evaluate((element) => {
+		element.scrollTop = element.scrollHeight;
+		return element.scrollHeight - element.clientHeight - element.scrollTop;
+	});
+	expect(Math.abs(remaining)).toBeLessThan(1);
 	const before = await page.evaluate(() => scrollY);
-	await page.mouse.wheel(0, 300);
-	await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before);
+	// Chromium can consume the first wheel tick at the inner scroll boundary.
+	// Keep the pointer over the TOC and verify continued scrolling reaches the page.
+	await expect
+		.poll(async () => {
+			await page.mouse.wheel(0, 300);
+			return page.evaluate(() => scrollY);
+		})
+		.toBeGreaterThan(before);
 });
 
 test('supports native collapse, keyboard control, heading navigation without # URL pollution, and active tracking', async ({

@@ -1,12 +1,14 @@
 <!-- src/routes/resources/etf-stocks-list/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import { JsonLd } from 'svelte-meta-tags';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
-	import type { PageData } from './$types';
+	import type { PageProps } from './$types';
 
-	let { data }: { data: PageData } = $props();
+	let { data }: PageProps = $props();
 
 	type EtfFilterCategory =
 		'all' | 'index-core' | 'small-account-options' | 'global-macro' | 'income-defensive';
@@ -63,7 +65,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	/* ===========================================================================
@@ -667,13 +669,13 @@
 					</p>
 
 					<p class="body-copy">
-						Mentored directly by former Wall Street Goldman Sachs proprietary trading legend <strong
-							>Mark "Goldfinger" McGoldrick</strong
-						>—who called our founder <em>"the future of trading"</em>—we track ETF order flow every
-						single morning before the opening bell. Because institutional balance sheets deploy
-						billions of dollars through index and sector ETFs (<strong
-							>SPY, QQQ, IWM, XLE, XLK, XLF</strong
-						>), reading ETF accumulation and distribution is how we called the
+						Mentored directly by former Wall Street Goldman Sachs proprietary trading legend <strong>
+							Mark "Goldfinger" McGoldrick
+						</strong>—who called our founder <em>"the future of trading"</em>—we track ETF order
+						flow every single morning before the opening bell. Because institutional balance sheets
+						deploy billions of dollars through index and sector ETFs (<strong>
+							SPY, QQQ, IWM, XLE, XLK, XLF
+						</strong>), reading ETF accumulation and distribution is how we called the
 						<strong>2020 COVID Top and Bottom</strong>, called the
 						<strong>2022 Bull Market Top and Bear Bottom</strong>, and spotted the energy sector
 						distribution that fueled our live
@@ -685,7 +687,7 @@
 							Explore Popular ETFs Directory ↓
 						</a>
 						<a href="#etfs-by-sector" class="btn btn--outline"> Jump to All 11 Sector ETFs ↓ </a>
-						<a href={resolve('/resources/options-calculator' as '/')} class="btn btn--outline">
+						<a href={resolveSiteLink('/resources/options-calculator')} class="btn btn--outline">
 							Free Options Risk Calculator →
 						</a>
 					</div>
@@ -717,7 +719,7 @@
 								or earnings blowup risk—making them ideal for our
 								<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 								and
-								<a href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings</a>.
+								<a href={resolveSiteLink('/alert-services/explosive-swings')}>Explosive Swings</a>.
 							</dd>
 						</div>
 						<div class="quick-ref-list__row">
@@ -725,16 +727,17 @@
 							<dd>
 								Lower-priced, high-liquidity ETFs like <strong>IWM, XLF, EEM, and XLE</strong> offer
 								affordable options contracts and tight vertical spreads for our
-								<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a
-								>.
+								<a href={resolve('/live-trading-rooms/small-accounts-room')}>
+									Small Accounts Room
+								</a>.
 							</dd>
 						</div>
 						<div class="quick-ref-list__row">
 							<dt>04 // Sibling Market Reference Lists</dt>
 							<dd>
-								Pair this ETF directory with our <a href={resolve('/resources/stock-indexes-list')}
-									>Stock Indexes List (SPX, NDX, DJI, RUT, VIX)</a
-								>
+								Pair this ETF directory with our <a href={resolve('/resources/stock-indexes-list')}>
+									Stock Indexes List (SPX, NDX, DJI, RUT, VIX)
+								</a>
 								and our <a href={resolve('/store/scanners')}>Live Market Scanners</a>.
 							</dd>
 						</div>
@@ -838,8 +841,7 @@
 						type="button"
 						role="tab"
 						aria-selected={activeFilter === 'all'}
-						class="filter-tab"
-						class:filter-tab--active={activeFilter === 'all'}
+						class={['filter-tab', { 'filter-tab--active': activeFilter === 'all' }]}
 						onclick={() => (activeFilter = 'all')}
 					>
 						All Popular ETFs (12)
@@ -848,8 +850,10 @@
 						type="button"
 						role="tab"
 						aria-selected={activeFilter === 'small-account-options'}
-						class="filter-tab"
-						class:filter-tab--active={activeFilter === 'small-account-options'}
+						class={[
+							'filter-tab',
+							{ 'filter-tab--active': activeFilter === 'small-account-options' }
+						]}
 						onclick={() => (activeFilter = 'small-account-options')}
 					>
 						$500+ Small Account &amp; Options Friendly
@@ -858,8 +862,7 @@
 						type="button"
 						role="tab"
 						aria-selected={activeFilter === 'index-core'}
-						class="filter-tab"
-						class:filter-tab--active={activeFilter === 'index-core'}
+						class={['filter-tab', { 'filter-tab--active': activeFilter === 'index-core' }]}
 						onclick={() => (activeFilter = 'index-core')}
 					>
 						Core U.S. Index ETFs
@@ -868,8 +871,7 @@
 						type="button"
 						role="tab"
 						aria-selected={activeFilter === 'global-macro'}
-						class="filter-tab"
-						class:filter-tab--active={activeFilter === 'global-macro'}
+						class={['filter-tab', { 'filter-tab--active': activeFilter === 'global-macro' }]}
 						onclick={() => (activeFilter = 'global-macro')}
 					>
 						Global Macro &amp; Gold
@@ -878,8 +880,7 @@
 						type="button"
 						role="tab"
 						aria-selected={activeFilter === 'income-defensive'}
-						class="filter-tab"
-						class:filter-tab--active={activeFilter === 'income-defensive'}
+						class={['filter-tab', { 'filter-tab--active': activeFilter === 'income-defensive' }]}
 						onclick={() => (activeFilter = 'income-defensive')}
 					>
 						Bonds &amp; Dividend Growth
@@ -950,9 +951,9 @@
 		<section id="etfs-by-sector" class="sector-section" aria-labelledby="sector-etfs-h2">
 			<div class="container">
 				<div class="section-header">
-					<span class="section-kicker"
-						>Complete 11-Sector Institutional Map • Zero Missing Sectors</span
-					>
+					<span class="section-kicker">
+						Complete 11-Sector Institutional Map • Zero Missing Sectors
+					</span>
 					<h2 id="sector-etfs-h2" class="section-h2">
 						ETFs By Sector: All 11 Official S&amp;P 500 GICS Sectors &amp; Sub-Industries
 					</h2>
@@ -1029,8 +1030,10 @@
 								<tr>
 									<th scope="row" class="comparison-table__feature">{row.feature}</th>
 									<td
-										class="comparison-table__etf"
-										class:comparison-table__winner={row.etfBetter === true}
+										class={[
+											'comparison-table__etf',
+											{ 'comparison-table__winner': row.etfBetter === true }
+										]}
 									>
 										{#if row.etfBetter === true}
 											<span class="winner-check" aria-hidden="true">✓</span>
@@ -1103,7 +1106,7 @@
 						<a href={resolve('/resources/stock-indexes-list')} class="btn btn--outline">
 							View Stock Indexes List (SPX, NDX, VIX) →
 						</a>
-						<a href={resolve('/resources/options-calculator' as '/')} class="btn btn--solid">
+						<a href={resolveSiteLink('/resources/options-calculator')} class="btn btn--solid">
 							Launch Free Options Risk Calculator →
 						</a>
 					</div>
@@ -1136,7 +1139,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaLabel}
 								</a>
 							</article>

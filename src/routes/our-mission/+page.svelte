@@ -1,5 +1,7 @@
 <!-- src/routes/our-mission/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
@@ -21,7 +23,7 @@
 		proofPoint: string;
 		routes: {
 			label: string;
-			href: string;
+			href: SiteHref;
 		}[];
 	}
 
@@ -39,9 +41,9 @@
 		painPoint: string;
 		solution: string;
 		primaryLinkLabel: string;
-		primaryLinkHref: string;
+		primaryLinkHref: SiteHref;
 		secondaryLinkLabel: string;
-		secondaryLinkHref: string;
+		secondaryLinkHref: SiteHref;
 	}
 
 	const missionPillars: MissionPillar[] = [
@@ -248,17 +250,17 @@
 
 				<p class="lead-copy">
 					Most trading education services are built with a single, predatory goal: extract as much
-					money from you as possible by selling overpriced courses and fake "holy grail" indicators. <strong
-						>Revolution Trading Pros was built to burn that model to the ground.</strong
-					>
+					money from you as possible by selling overpriced courses and fake "holy grail" indicators. <strong>
+						Revolution Trading Pros was built to burn that model to the ground.
+					</strong>
 				</p>
 
 				<p class="body-copy">
 					Because I have stood on the losing end of the market in the past, I know the sickening
 					feeling of trusting a "guru" only to realize their indicators repaint and their trade
-					calls are hindsight lies. When former Wall Street Goldman Sachs legend <strong
-						>Mark "Goldfinger" McGoldrick</strong
-					>
+					calls are hindsight lies. When former Wall Street Goldman Sachs legend <strong>
+						Mark "Goldfinger" McGoldrick
+					</strong>
 					mentored me directly and called me <em>"the future of trading,"</em> I made a vow: I would bring
 					real Wall Street execution to everyday people at a price anyone can afford.
 				</p>
@@ -277,11 +279,11 @@
 				</blockquote>
 
 				<div class="cta-group">
-					<a href={resolve('/live-trading-rooms/day-trading-room' as '/')} class="btn btn-primary">
+					<a href={resolve('/live-trading-rooms/day-trading-room')} class="btn btn-primary">
 						Explore Our Live Trading Rooms
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
-					<a href={resolve('/alert-services/explosive-swings' as '/')} class="btn btn-outline">
+					<a href={resolveSiteLink('/alert-services/explosive-swings')} class="btn btn-outline">
 						See Video Watchlist &amp; Alert Tiers
 					</a>
 				</div>
@@ -350,7 +352,7 @@
 				</ol>
 
 				<div class="charter-box__footer">
-					<a href={resolve('/about' as '/')} class="text-link">
+					<a href={resolve('/about')} class="text-link">
 						Inspect Our Founder’s Goldman Sachs Pedigree &amp; Track Record
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -388,22 +390,21 @@
 						When you load that indicator in a live market, it whipsaws your account to zero.
 					</p>
 					<div class="crisis-card__resolution">
-						<strong>Our Solution:</strong> Every indicator (<a
-							href={resolve('/store/indicators' as '/')}
-							>Store <CaretRightIcon
+						<strong>Our Solution:</strong> Every indicator (<a href={resolve('/store/indicators')}>
+							Store <CaretRightIcon
 								size={12}
 								weight="bold"
 								class="ic-inline-sm"
 								aria-hidden="true"
-							/> Indicators</a
-						>) and scanner (<a href={resolve('/store/scanners' as '/')}
-							>Store <CaretRightIcon
+							/> Indicators
+						</a>) and scanner (<a href={resolve('/store/scanners')}>
+							Store <CaretRightIcon
 								size={12}
 								weight="bold"
 								class="ic-inline-sm"
 								aria-hidden="true"
-							/> Scanners</a
-						>) we engineer is <strong>100% non-repainting</strong>—built to expose real
+							/> Scanners
+						</a>) we engineer is <strong>100% non-repainting</strong>—built to expose real
 						institutional order flow, abandoned price bars, and liquidity sweeps at a fair price.
 					</div>
 				</article>
@@ -421,11 +422,13 @@
 					</p>
 					<div class="crisis-card__resolution">
 						<strong>Our Solution:</strong> In our live rooms and our affordable alert-only tiers (<a
-							href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings</a
+							href={resolveSiteLink('/alert-services/explosive-swings')}
 						>
+							Explosive Swings
+						</a>
 						&amp;
-						<a href={resolve('/alert-services/spx-profit-pulse' as '/')}>SPX Profit Pulse</a>), we
-						deliver detailed video watchlists with
+						<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a>), we deliver
+						detailed video watchlists with
 						<strong>exact targeted entries, profit exits, and hard invalidation stops</strong> ahead of
 						time.
 					</div>
@@ -444,12 +447,10 @@
 					</p>
 					<div class="crisis-card__resolution">
 						<strong>Our Solution:</strong> We built the
-						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-							>Small Accounts Room</a
-						>
+						<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a>
 						specifically for accounts starting as low as <strong>$500</strong>, and the
-						<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>Swing Trading Room</a
-						> for working professionals who need multi-day precision.
+						<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a> for working
+						professionals who need multi-day precision.
 					</div>
 				</article>
 			</div>
@@ -496,10 +497,10 @@
 							<ul class="pillar-link-list">
 								{#each pillar.routes as route (route.href)}
 									<li>
-										<a href={resolve(route.href as '/')} class="text-link"
-											>{route.label}
-											<ArrowRightIcon size={16} weight="bold" aria-hidden="true" /></a
-										>
+										<a href={resolveSiteLink(route.href)} class="text-link">
+											{route.label}
+											<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
+										</a>
 									</li>
 								{/each}
 							</ul>
@@ -588,11 +589,11 @@
 						</div>
 
 						<div class="protection-card__actions">
-							<a href={resolve(group.primaryLinkHref as '/')} class="btn btn-primary btn--full">
+							<a href={resolveSiteLink(group.primaryLinkHref)} class="btn btn-primary btn--full">
 								{group.primaryLinkLabel}
 								<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 							</a>
-							<a href={resolve(group.secondaryLinkHref as '/')} class="btn btn-outline btn--full">
+							<a href={resolveSiteLink(group.secondaryLinkHref)} class="btn btn-outline btn--full">
 								{group.secondaryLinkLabel}
 								<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 							</a>
@@ -644,14 +645,14 @@
 				victory.
 			</p>
 			<div class="cta-group cta-group--centered">
-				<a href={resolve('/live-trading-rooms/day-trading-room' as '/')} class="btn btn-dark">
+				<a href={resolve('/live-trading-rooms/day-trading-room')} class="btn btn-dark">
 					Join Our Live Trading Rooms
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a href={resolve('/alert-services/explosive-swings' as '/')} class="btn btn-outline-dark">
+				<a href={resolveSiteLink('/alert-services/explosive-swings')} class="btn btn-outline-dark">
 					Get Video Watchlist &amp; Alerts
 				</a>
-				<a href={resolve('/mentorship' as '/')} class="btn btn-outline-dark">
+				<a href={resolve('/mentorship')} class="btn btn-outline-dark">
 					Apply for 1-on-1 Mentorship
 				</a>
 			</div>

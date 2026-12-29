@@ -5,16 +5,12 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 
-/**
- * Sections of the site that are linked from the navigation/footer but not built yet.
- * A 404 for these paths must not fail the build; any other broken link still does.
- */
-const PLANNED_ROUTE_PATTERN =
-	/^\/(live-trading-rooms|alert-services|store|resources|blogs|memberships|login|signup|register|contact|privacy-policy|terms-of-service)(\/|$)/;
+import { isPlannedRoute } from './src/lib/data/routes.ts';
 
 export default defineConfig({
 	plugins: [
 		enhancedImages(),
+		mdsvex({ extensions: ['.svx', '.md'] }),
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
@@ -22,10 +18,10 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
 				experimental: { async: true }
 			},
-			adapter: adapter({ runtime: 'nodejs24.x' }),
+			adapter: adapter({ runtime: 'nodejs26.x' }),
 			prerender: {
 				handleHttpError: ({ status, path, referrer, message }) => {
-					if (status === 404 && PLANNED_ROUTE_PATTERN.test(path)) {
+					if (status === 404 && isPlannedRoute(path)) {
 						console.warn(
 							`[prerender] planned route not built yet: ${path} (linked from ${referrer})`
 						);
@@ -34,7 +30,6 @@ export default defineConfig({
 					throw new Error(message);
 				}
 			},
-			preprocess: [mdsvex({ extensions: ['.svx', '.md'] })],
 			extensions: ['.svelte', '.svx', '.md'],
 			experimental: { remoteFunctions: true }
 		})

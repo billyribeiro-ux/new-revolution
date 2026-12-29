@@ -1,5 +1,6 @@
 <!-- src/routes/live-trading-rooms/small-accounts-room/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
@@ -229,17 +230,17 @@
 					finally found what you have been searching for—not a reckless internet marketer telling
 					you to gamble your last $500 on lottery-ticket options, and not an overpriced course that
 					drains your savings, but
-					<strong
-						>a disciplined, mathematical roadmap engineered specifically for accounts starting as
-						low as $500</strong
-					>.
+					<strong>
+						a disciplined, mathematical roadmap engineered specifically for accounts starting as low
+						as $500
+					</strong>.
 				</p>
 
 				<p class="body-copy">
-					<strong
-						>I know how devastating it feels to blow up a small trading account, because I stood on
-						the losing end myself in the past.</strong
-					>
+					<strong>
+						I know how devastating it feels to blow up a small trading account, because I stood on
+						the losing end myself in the past.
+					</strong>
 					Most trading rooms destroy small accounts because they call out $1,000+ options contracts meant
 					for six-figure portfolios—where one normal dip wipes out 50% of a beginner's capital. Even worse,
 					fake gurus charge $3,000 for repainted "holy grail" indicators, stealing the very capital you
@@ -346,9 +347,9 @@
 
 					<div class="survival-rule">
 						<div class="survival-rule__head">
-							<span class="survival-rule__code"
-								>Law 04 // Pre-Planned Entries, Exits &amp; Stops</span
-							>
+							<span class="survival-rule__code">
+								Law 04 // Pre-Planned Entries, Exits &amp; Stops
+							</span>
 							<span class="survival-rule__pill">Zero Guesswork</span>
 						</div>
 						<p>
@@ -361,7 +362,7 @@
 				<div class="survival-card__footer">
 					<p class="survival-card__note">
 						Want to calculate exact contract risk before entering? Use our free
-						<a href={resolve('/resources/options-calculator' as '/')}>Options Calculator →</a>
+						<a href={resolveSiteLink('/resources/options-calculator')}>Options Calculator →</a>
 					</p>
 				</div>
 			</aside>
@@ -401,9 +402,9 @@
 							<ul class="check-list">
 								{#each phase.rules as rule (rule)}
 									<li>
-										<span class="deliverable-check" aria-hidden="true"
-											><CheckCircleIcon size={18} weight="fill" /></span
-										>
+										<span class="deliverable-check" aria-hidden="true">
+											<CheckCircleIcon size={18} weight="fill" />
+										</span>
 										<span>{rule}</span>
 									</li>
 								{/each}
@@ -421,8 +422,9 @@
 	<section class="section is-light playbooks-section" aria-labelledby="playbooks-h2">
 		<div class="container">
 			<div class="section-heading">
-				<span class="eyebrow">Goldman Sachs Mentored Execution • Right-Sized for Small Capital</span
-				>
+				<span class="eyebrow">
+					Goldman Sachs Mentored Execution • Right-Sized for Small Capital
+				</span>
 				<h2 id="playbooks-h2">
 					Four Institutional Setups Engineered Specifically for $500+ Accounts
 				</h2>
@@ -552,7 +554,7 @@
 							rotation, defined-risk vertical spreads, and strict stop-loss discipline.
 						</p>
 					</div>
-					<a href={resolve('/contact' as '/')} class="btn btn-dark btn--full">
+					<a href={resolveSiteLink('/contact')} class="btn btn-dark btn--full">
 						Enroll in the Small Accounts Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -567,16 +569,14 @@
 						<h3 class="route-card__title">Swing Room &amp; Explosive Swings</h3>
 						<p class="route-card__copy">
 							Cannot watch screens during market hours? Join our
-							<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
-								>Swing Trading Room</a
-							>
+							<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 							or our ultra-affordable
-							<a href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings</a>
+							<a href={resolveSiteLink('/alert-services/explosive-swings')}>Explosive Swings</a>
 							video watchlist alert tier for pre-planned multi-day entries, targets, and stops.
 						</p>
 					</div>
 					<a
-						href={resolve('/alert-services/explosive-swings' as '/')}
+						href={resolveSiteLink('/alert-services/explosive-swings')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore Video Watchlist Alerts
@@ -594,14 +594,14 @@
 						<p class="route-card__copy">
 							Already trading with larger capital and want our full-throttle intraday floor? Step
 							into the
-							<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}>Day Trading Room</a>
+							<a href={resolve('/live-trading-rooms/day-trading-room')}>Day Trading Room</a>
 							or
-							<a href={resolve('/alert-services/spx-profit-pulse' as '/')}>SPX Profit Pulse</a>
+							<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a>
 							for real-time voice, live screen sharing, and institutional order flow.
 						</p>
 					</div>
 					<a
-						href={resolve('/live-trading-rooms/day-trading-room' as '/')}
+						href={resolve('/live-trading-rooms/day-trading-room')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore the Day Trading Room
@@ -651,14 +651,14 @@
 				institutional risk discipline.
 			</p>
 			<div class="cta-row cta-row--centered">
-				<a href={resolve('/contact' as '/')} class="btn btn-dark">
+				<a href={resolveSiteLink('/contact')} class="btn btn-dark">
 					Join the Small Accounts Room
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a href={resolve('/alert-services/explosive-swings' as '/')} class="btn btn-outline-dark">
+				<a href={resolveSiteLink('/alert-services/explosive-swings')} class="btn btn-outline-dark">
 					Explosive Swings Video Watchlist
 				</a>
-				<a href={resolve('/resources/options-calculator' as '/')} class="btn btn-outline-dark">
+				<a href={resolveSiteLink('/resources/options-calculator')} class="btn btn-outline-dark">
 					Free Options Risk Calculator
 				</a>
 			</div>

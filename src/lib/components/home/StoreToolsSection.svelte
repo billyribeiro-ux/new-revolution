@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import { revealOnScroll } from '#lib/attachments/reveal.ts';
 	import { STORE_TOOLS, type StoreToolCard } from '#lib/data/homepage.ts';
@@ -98,7 +98,7 @@
 						</ul>
 						<a
 							class="text-link acid"
-							href={resolve(tool.href as '/')}
+							href={resolveSiteLink(tool.href)}
 							onclick={(e) => onPreviewNavigate?.(tool.href, tool.previewTarget, e)}
 						>
 							{tool.ctaLabel}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import {
@@ -60,7 +61,7 @@
 			<div class="hero-ctas">
 				<a
 					class="btn btn-primary"
-					href={resolve('/memberships' as '/')}
+					href={resolveSiteLink('/memberships')}
 					onclick={(e) => onPreviewNavigate?.('/memberships', 'memberships', e)}
 				>
 					Explore Our Memberships
@@ -70,7 +71,7 @@
 				</a>
 				<a
 					class="btn btn-outline"
-					href={resolve('/about' as '/')}
+					href={resolve('/about')}
 					onclick={(e) => onPreviewNavigate?.('/about', 'track-record', e)}
 				>
 					See Track Record &amp; Evidence
@@ -135,7 +136,7 @@
 			<div class="proof-foot">
 				<a
 					class="text-link acid"
-					href={resolve('/about' as '/')}
+					href={resolve('/about')}
 					onclick={(e) => onPreviewNavigate?.('/about', 'track-record', e)}
 				>
 					Explore the case studies

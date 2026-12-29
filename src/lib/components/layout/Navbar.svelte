@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { slide } from 'svelte/transition';
@@ -39,19 +40,18 @@
 	let openDropdownId = $state<string | null>(null);
 	let openMobileSubmenuId = $state<string | null>('live-trading-rooms');
 
+	function lockScroll(body: HTMLElement) {
+		body.classList.add('menu-open');
+		return () => body.classList.remove('menu-open');
+	}
+
 	function toggleMobileMenu() {
 		mobileMenuOpen = !mobileMenuOpen;
-		if (typeof document !== 'undefined') {
-			document.body.classList.toggle('menu-open', mobileMenuOpen);
-		}
 	}
 
 	function closeAllMenus() {
 		mobileMenuOpen = false;
 		openDropdownId = null;
-		if (typeof document !== 'undefined') {
-			document.body.classList.remove('menu-open');
-		}
 	}
 
 	function toggleDropdown(id: string) {
@@ -98,6 +98,7 @@
 	}
 </script>
 
+<svelte:body {@attach mobileMenuOpen ? lockScroll : undefined} />
 <svelte:window onkeydown={handleKeydown} onclick={handleWindowClick} onresize={handleResize} />
 
 <div class="announcement">
@@ -111,7 +112,7 @@
 		</div>
 		<div class="announcement-links">
 			<a
-				href={resolve('/mentorship' as '/')}
+				href={resolve('/mentorship')}
 				onclick={(e) => handleLinkClick('/mentorship', 'mentorship', e)}
 			>
 				<StudentIcon size={16} weight="bold" aria-hidden="true" />
@@ -119,7 +120,7 @@
 				<ArrowUpRightIcon size={13} weight="bold" aria-hidden="true" />
 			</a>
 			<a
-				href={resolve('/resources/free-trading-ebook' as '/')}
+				href={resolve('/resources/free-trading-ebook')}
 				onclick={(e) => handleLinkClick('/resources/free-trading-ebook', 'ebook', e)}
 			>
 				<BookOpenIcon size={16} weight="bold" aria-hidden="true" />
@@ -172,11 +173,11 @@
 							onfocusin={() => (openDropdownId = item.id)}
 						>
 							{#each item.children as sub (sub.href)}
-								{@const SubIcon = sub.icon ? NAV_ICONS[sub.icon] : null}
+								{const SubIcon = $derived(sub.icon ? NAV_ICONS[sub.icon] : null)}
 								<li>
 									<a
 										class="dropdown-link"
-										href={resolve(sub.href as '/')}
+										href={resolveSiteLink(sub.href)}
 										data-desc={sub.description}
 										aria-current={isActive(sub.href) ? 'page' : undefined}
 										onclick={(e) => handleLinkClick(sub.href, sub.previewTarget, e)}
@@ -199,7 +200,7 @@
 					<div class="nav-item">
 						<a
 							class="nav-link"
-							href={resolve(item.href as '/')}
+							href={resolveSiteLink(item.href)}
 							aria-current={isActive(item.href) ? 'page' : undefined}
 							onclick={(e) => handleLinkClick(item.href!, item.previewTarget, e)}
 						>
@@ -212,14 +213,14 @@
 
 		<div class="nav-actions">
 			<a
-				href={resolve('/login' as '/')}
+				href={resolveSiteLink('/login')}
 				class="btn btn-outline"
 				onclick={(e) => handleLinkClick('/login', undefined, e)}
 			>
 				Member Login
 			</a>
 			<a
-				href={resolve('/memberships' as '/')}
+				href={resolveSiteLink('/memberships')}
 				class="btn btn-primary"
 				onclick={(e) => handleLinkClick('/memberships', 'memberships', e)}
 			>
@@ -251,7 +252,7 @@
 	>
 		<ul class="mobile-nav-list">
 			{#each MAIN_NAVIGATION as item (item.id)}
-				{@const ItemIcon = item.icon ? NAV_ICONS[item.icon] : null}
+				{const ItemIcon = $derived(item.icon ? NAV_ICONS[item.icon] : null)}
 				<li class={['mobile-nav-item', { active: isGroupActive(item) }]}>
 					{#if item.children && item.children.length > 0}
 						<button
@@ -275,10 +276,10 @@
 						{#if openMobileSubmenuId === item.id}
 							<ul class="mobile-submenu" transition:slide={{ duration: slideDuration }}>
 								{#each item.children as sub (sub.href)}
-									{@const SubIcon = sub.icon ? NAV_ICONS[sub.icon] : null}
+									{const SubIcon = $derived(sub.icon ? NAV_ICONS[sub.icon] : null)}
 									<li>
 										<a
-											href={resolve(sub.href as '/')}
+											href={resolveSiteLink(sub.href)}
 											data-desc={sub.description}
 											aria-current={isActive(sub.href) ? 'page' : undefined}
 											onclick={(e) => handleLinkClick(sub.href, sub.previewTarget, e)}
@@ -297,7 +298,7 @@
 					{:else if item.href}
 						<a
 							class="mobile-nav-link"
-							href={resolve(item.href as '/')}
+							href={resolveSiteLink(item.href)}
 							aria-current={isActive(item.href) ? 'page' : undefined}
 							onclick={(e) => handleLinkClick(item.href!, item.previewTarget, e)}
 						>
@@ -320,14 +321,14 @@
 
 		<div class="mobile-nav-actions">
 			<a
-				href={resolve('/login' as '/')}
+				href={resolveSiteLink('/login')}
 				class="btn btn-outline"
 				onclick={(e) => handleLinkClick('/login', undefined, e)}
 			>
 				<SignInIcon size={16} weight="bold" aria-hidden="true" /> Member Login
 			</a>
 			<a
-				href={resolve('/memberships' as '/')}
+				href={resolveSiteLink('/memberships')}
 				class="btn btn-primary"
 				onclick={(e) => handleLinkClick('/memberships', 'memberships', e)}
 			>

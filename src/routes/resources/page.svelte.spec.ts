@@ -38,7 +38,7 @@ describe('/resources/+page.ts load()', () => {
 describe('/resources/+page.svelte component', () => {
 	it('renders the hero H1, 3 flagship utilities, 6 resource categories with exact H3 headings, 24 resource items, and bottom CTA banner', async () => {
 		const data = runLoad();
-		render(Page, { data: data as never });
+		render(Page, { params: {}, data: data as never });
 
 		const h1 = page.getByRole('heading', {
 			level: 1,

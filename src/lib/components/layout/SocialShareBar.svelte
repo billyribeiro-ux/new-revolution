@@ -19,7 +19,7 @@
 		<p class="social-bar__label">Find us on:</p>
 		<ul class="social-bar__list">
 			{#each SOCIAL_LINKS as link (link.id)}
-				{@const Icon = icons[link.id]}
+				{const Icon = $derived(icons[link.id])}
 				<li>
 					<!-- eslint-disable svelte/no-navigation-without-resolve -- external social profiles, not app routes -->
 					<a

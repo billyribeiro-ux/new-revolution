@@ -43,6 +43,7 @@ describe('/store/scanners/+page.svelte', () => {
 
 	it('enforces a single H1, strict H1 -> H2 -> H3 hierarchy (zero H4s), and 4 semantic H3 FAQ summaries', async () => {
 		render(Page, {
+			params: {},
 			data: {
 				pageMetaTags: {},
 				jsonLdSchema: buildScannersStoreJsonLd(SITE_ORIGIN)
@@ -68,6 +69,7 @@ describe('/store/scanners/+page.svelte', () => {
 
 	it('switches the interactive Live Radar Terminal across all 3 radar engines and filters the 8-scanner catalog', async () => {
 		render(Page, {
+			params: {},
 			data: {
 				pageMetaTags: {},
 				jsonLdSchema: buildScannersStoreJsonLd(SITE_ORIGIN)

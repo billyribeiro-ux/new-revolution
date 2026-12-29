@@ -1,25 +1,30 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import type { ActionData } from './$types';
+	import { loginOrRegister } from '../auth.remote.ts';
 
-	let { form }: { form: ActionData } = $props();
+	const { fields } = loginOrRegister;
 </script>
 
 <h1>Login</h1>
-<form method="post" action="?/signInEmail" use:enhance>
+<form {...loginOrRegister}>
 	<label>
 		Email
-		<input type="email" name="email" />
+		<input {...fields.email.as('email')} autocomplete="email" required />
 	</label>
 	<label>
 		Password
-		<input type="password" name="password" />
+		<input {...fields._password.as('password')} autocomplete="current-password" required />
 	</label>
 	<label>
 		Name (for registration)
-		<input name="name" />
+		<input {...fields.name.as('text')} autocomplete="name" />
 	</label>
-	<button>Login</button>
-	<button formaction="?/signUpEmail">Register</button>
+	<button {...fields.action.as('submit', 'login')} disabled={!!loginOrRegister.pending}>
+		Login
+	</button>
+	<button {...fields.action.as('submit', 'register')} disabled={!!loginOrRegister.pending}>
+		Register
+	</button>
+	{#each fields.allIssues() as issue (issue.message)}
+		<p role="alert">{issue.message}</p>
+	{/each}
 </form>
-<p style="color: red">{form?.message ?? ''}</p>

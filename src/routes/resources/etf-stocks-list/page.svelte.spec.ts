@@ -34,6 +34,7 @@ describe('/resources/etf-stocks-list page', () => {
 
 	it('renders the H1, 5 ETF benefits, 5 ETF types, 12 featured ETFs, 11 sector ETF cards, 7 comparison rows, 4 FAQs, and 5 room CTAs', async () => {
 		render(Page, {
+			params: {},
 			data: {
 				pageMetaTags: {},
 				jsonLdSchema: buildEtfStocksListJsonLd(SITE_ORIGIN)

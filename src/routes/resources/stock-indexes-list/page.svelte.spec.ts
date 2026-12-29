@@ -34,6 +34,7 @@ describe('/resources/stock-indexes-list page', () => {
 
 	it('renders the H1, S&P 500 feature section, 10 index cards with region filtering, and 5 interactive FAQs', async () => {
 		render(Page, {
+			params: {},
 			data: {
 				pageMetaTags: {},
 				jsonLdSchema: buildStockIndexesListJsonLd(SITE_ORIGIN)

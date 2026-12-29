@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
+	import { isPlannedRoute } from '#lib/data/routes.ts';
 	import { scrollY, innerHeight } from 'svelte/reactivity/window';
 	import { JsonLd } from 'svelte-meta-tags';
 	import ArrowUpIcon from 'phosphor-svelte/lib/ArrowUpIcon';
@@ -16,7 +18,7 @@
 	import BlogSection from '#lib/components/home/BlogSection.svelte';
 	import FaqSection from '#lib/components/home/FaqSection.svelte';
 	import ClosingSection from '#lib/components/home/ClosingSection.svelte';
-	import { getDeskStatus } from './home.remote.ts';
+	import { getDeskStatus } from '#lib/home.remote.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -56,27 +58,10 @@
 		}, 4600);
 	}
 
-	// Routes that are built; links to these navigate normally instead of showing the preview toast.
-	const LIVE_ROUTES = new Set([
-		'/about',
-		'/our-mission',
-		'/mentorship',
-		'/live-trading-rooms/day-trading-room',
-		'/live-trading-rooms/swing-trading-room',
-		'/live-trading-rooms/small-accounts-room',
-		'/alert-services/spx-profit-pulse',
-		'/blogs',
-		'/store/indicators',
-		'/store/courses',
-		'/store/scanners',
-		'/resources',
-		'/resources/etf-stocks-list',
-		'/resources/stock-indexes-list',
-		'/sitemap.xml'
-	]);
+	onDestroy(() => clearTimeout(toastTimer));
 
 	function handlePreviewLink(href: string, targetId?: string, event?: MouseEvent) {
-		if (LIVE_ROUTES.has(href)) return;
+		if (!isPlannedRoute(href)) return;
 		event?.preventDefault();
 		if (targetId && typeof document !== 'undefined') {
 			const element = document.getElementById(targetId);
@@ -128,7 +113,7 @@
 	<ArrowUpIcon size={18} weight="bold" aria-hidden="true" />
 </button>
 
-<div class="preview-label">SVELTE 5 / SVELTEKIT 3.1 ENTERPRISE BLUEPRINT</div>
+<div class="preview-label">SVELTE 5 / SVELTEKIT 3 ENTERPRISE BLUEPRINT</div>
 
 <div class={['toast', { show: toastVisible }]} id="toast" role="status" aria-live="polite">
 	{toastMessage}

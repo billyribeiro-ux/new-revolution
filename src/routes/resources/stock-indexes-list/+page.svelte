@@ -23,9 +23,9 @@
 		IconBuildingSkyscraper,
 		IconChevronDown
 	} from '#lib/icons/index.ts';
-	import type { PageData } from './$types';
+	import type { PageProps } from './$types';
 
-	let { data }: { data: PageData } = $props();
+	let { data }: PageProps = $props();
 
 	// Major Stock Indexes with detailed info
 	const majorIndexes = [
@@ -253,22 +253,28 @@
 									href="https://www.tradingview.com/symbols/AMEX-SPY/"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="etf-chip">SPY</a
+									class="etf-chip"
 								>
+									SPY
+								</a>
 								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 								<a
 									href="https://www.tradingview.com/symbols/AMEX-VOO/"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="etf-chip">VOO</a
+									class="etf-chip"
 								>
+									VOO
+								</a>
 								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 								<a
 									href="https://www.tradingview.com/symbols/AMEX-IVV/"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="etf-chip">IVV</a
+									class="etf-chip"
 								>
+									IVV
+								</a>
 							</div>
 						</div>
 					</div>

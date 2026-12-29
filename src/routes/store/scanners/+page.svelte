@@ -1,12 +1,14 @@
 <!-- src/routes/store/scanners/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import { JsonLd } from 'svelte-meta-tags';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import { SCANNERS_STORE_FAQ_ITEMS } from '#lib/seo/structured-data.ts';
-	import type { PageData } from './$types';
+	import type { PageProps } from './$types';
 
 	type ScannerCategory =
 		| 'all'
@@ -17,7 +19,7 @@
 
 	type RadarPreviewTab = 'squeeze-radar' | 'liquidity-sweep' | 'contrarian-oxy';
 
-	export interface ScannerProduct {
+	interface ScannerProduct {
 		id: string;
 		slug: string;
 		code: string;
@@ -52,16 +54,10 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
-	interface Props {
-		data?: Partial<PageData> & {
-			scanners?: ScannerProduct[];
-		};
-	}
-
-	let { data }: Props = $props();
+	let { data }: PageProps = $props();
 
 	const categoryTabs: { id: ScannerCategory; label: string }[] = [
 		{ id: 'all', label: 'All Scanners (8)' },
@@ -179,7 +175,7 @@
 		}
 	};
 
-	const defaultScannersCatalog: ScannerProduct[] = [
+	const scannersCatalog: ScannerProduct[] = [
 		{
 			id: 'move-prior-to-the-move-radar',
 			slug: 'move-prior-to-the-move-radar',
@@ -431,10 +427,6 @@
 	let activeCategory = $state<ScannerCategory>('all');
 	let activeRadarTab = $state<RadarPreviewTab>('squeeze-radar');
 
-	const scannersCatalog = $derived(
-		data?.scanners && data.scanners.length > 0 ? data.scanners : defaultScannersCatalog
-	);
-
 	const filteredScanners = $derived(
 		activeCategory === 'all'
 			? scannersCatalog
@@ -452,9 +444,7 @@
 	}
 </script>
 
-{#if data?.jsonLdSchema}
-	<JsonLd schema={data.jsonLdSchema} />
-{/if}
+<JsonLd schema={data.jsonLdSchema} />
 
 <div class="app-shell">
 	<Navbar />
@@ -513,17 +503,17 @@
 						institutional move is already 80% over. Our
 						<strong>100% Non-Repainting Trading Scanners</strong> scan thousands of stocks, ETFs,
 						and options chains in real time—surfacing
-						<strong
-							>multi-timeframe volatility squeezes, institutional liquidity sweeps, and smart-money
-							accumulation before the breakout candle even prints</strong
-						>.
+						<strong>
+							multi-timeframe volatility squeezes, institutional liquidity sweeps, and smart-money
+							accumulation before the breakout candle even prints
+						</strong>.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know the frustration of missing A+ moves or buying late at the top, because I stood
-							on the losing end myself in the past.</strong
-						>
+						<strong>
+							I know the frustration of missing A+ moves or buying late at the top, because I stood
+							on the losing end myself in the past.
+						</strong>
 						Retail traders lose because they waste hours hunting for setups manually while Wall Street
 						algorithms scan the entire market in milliseconds. When former Goldman Sachs proprietary trading
 						legend <strong>Mark "Goldfinger" McGoldrick</strong> mentored me directly and called me
@@ -570,8 +560,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeRadarTab === 'squeeze-radar'}
-							class="radar-tab"
-							class:radar-tab--active={activeRadarTab === 'squeeze-radar'}
+							class={['radar-tab', { 'radar-tab--active': activeRadarTab === 'squeeze-radar' }]}
 							onclick={() => (activeRadarTab = 'squeeze-radar')}
 						>
 							1. 18-TF Squeeze
@@ -580,8 +569,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeRadarTab === 'liquidity-sweep'}
-							class="radar-tab"
-							class:radar-tab--active={activeRadarTab === 'liquidity-sweep'}
+							class={['radar-tab', { 'radar-tab--active': activeRadarTab === 'liquidity-sweep' }]}
 							onclick={() => (activeRadarTab = 'liquidity-sweep')}
 						>
 							2. Stop-Hunt Sweep
@@ -590,8 +578,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeRadarTab === 'contrarian-oxy'}
-							class="radar-tab"
-							class:radar-tab--active={activeRadarTab === 'contrarian-oxy'}
+							class={['radar-tab', { 'radar-tab--active': activeRadarTab === 'contrarian-oxy' }]}
 							onclick={() => (activeRadarTab = 'contrarian-oxy')}
 						>
 							3. +600% OXY Scan
@@ -678,8 +665,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeCategory === tab.id}
-							class="filter-tab"
-							class:filter-tab--active={activeCategory === tab.id}
+							class={['filter-tab', { 'filter-tab--active': activeCategory === tab.id }]}
 							onclick={() => (activeCategory = tab.id)}
 						>
 							{tab.label}
@@ -727,11 +713,13 @@
 												font-size="9"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#ffffff">NVDA ▲</text
+												fill="#ffffff"
 											>
-											<text x="56" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc"
-												>ULTRA SQUEEZE</text
-											>
+												NVDA ▲
+											</text>
+											<text x="56" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc">
+												ULTRA SQUEEZE
+											</text>
 											<rect
 												x="112"
 												y="32"
@@ -747,11 +735,13 @@
 												font-size="9"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#ffffff">SPY ▲</text
+												fill="#ffffff"
 											>
-											<text x="160" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc"
-												>6-TF ALIGNED</text
-											>
+												SPY ▲
+											</text>
+											<text x="160" y="64" font-size="7.5" text-anchor="middle" fill="#cccccc">
+												6-TF ALIGNED
+											</text>
 											<rect x="216" y="32" width="96" height="42" fill="#ffffff" />
 											<text
 												x="264"
@@ -759,16 +749,20 @@
 												font-size="9"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#000000">META ▲</text
+												fill="#000000"
 											>
+												META ▲
+											</text>
 											<text
 												x="264"
 												y="64"
 												font-size="7.5"
 												font-weight="800"
 												text-anchor="middle"
-												fill="#000000">FIRING NOW</text
+												fill="#000000"
 											>
+												FIRING NOW
+											</text>
 										</svg>
 									{:else if scanner.radarPattern === 'sweep'}
 										<svg viewBox="0 0 320 84" class="scanner-svg">
@@ -846,16 +840,18 @@
 
 								<div class="scanner-card__banner-bottom">
 									<span itemprop="applicationCategory">{scanner.categoryLabel}</span>
-									<span class="scanner-card__platforms" itemprop="operatingSystem"
-										>{scanner.platforms}</span
-									>
+									<span class="scanner-card__platforms" itemprop="operatingSystem">
+										{scanner.platforms}
+									</span>
 								</div>
 							</div>
 
 							<!-- Card Body: Crawlable H3 + Hook + Full Features List (Zero Truncation) -->
 							<div class="scanner-card__body">
 								<h3 class="scanner-card__title" itemprop="name">
-									<a href={resolve(`/store/scanners/${scanner.slug}` as '/')}>{scanner.name}</a>
+									<a href={resolve('/store/scanners/[slug]', { slug: scanner.slug })}>
+										{scanner.name}
+									</a>
 								</h3>
 
 								<p class="scanner-card__hook">
@@ -888,7 +884,7 @@
 							<!-- Card Footer: Crawlable <a href> Links (Fixes Old Page's JS goto() Bug) -->
 							<div class="scanner-card__footer">
 								<a
-									href={resolve(`/store/scanners/${scanner.slug}` as '/')}
+									href={resolve('/store/scanners/[slug]', { slug: scanner.slug })}
 									class="btn btn--solid btn--full"
 									itemprop="url"
 									aria-label={`Learn more about ${scanner.name}`}
@@ -974,7 +970,7 @@
 						</h3>
 						<p class="workflow-card__copy">
 							Plug your entry and stop into our free
-							<a href={resolve('/resources/options-calculator' as '/')}>Options Calculator</a> to select
+							<a href={resolveSiteLink('/resources/options-calculator')}>Options Calculator</a> to select
 							the optimal Delta, expiration window, or vertical spread—ensuring your risk is 100% capped
 							before submitting the order.
 						</p>
@@ -1065,10 +1061,10 @@
 						</summary>
 						<p class="faq-item__answer">
 							If you are building a small account starting around $500, use
-							<strong
-								>Scanner 04 ($500+ Small Account Affordable Options &amp; Spread Scanner)</strong
-							>, which filters strictly for liquid options contracts and vertical spreads that fit a
-							small risk budget. If you work a 9-to-5 career, use
+							<strong>
+								Scanner 04 ($500+ Small Account Affordable Options &amp; Spread Scanner)
+							</strong>, which filters strictly for liquid options contracts and vertical spreads
+							that fit a small risk budget. If you work a 9-to-5 career, use
 							<strong>Scanner 05 (Working Professional 20-Minute End-of-Day Swing Scanner)</strong> to
 							plan conditional multi-day orders in the evening.
 						</p>
@@ -1088,7 +1084,7 @@
 							<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a>,
 							and use them to curate the setups in
 							<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a> and
-							<a href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings</a>.
+							<a href={resolveSiteLink('/alert-services/explosive-swings')}>Explosive Swings</a>.
 						</p>
 					</details>
 				</div>
@@ -1120,7 +1116,7 @@
 									<h3 class="room-cta-card__title">{room.title}</h3>
 									<p class="room-cta-card__desc">{room.description}</p>
 								</div>
-								<a href={resolve(room.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(room.href)} class="btn btn--solid btn--full">
 									{room.ctaLabel}
 								</a>
 							</article>

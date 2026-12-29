@@ -1,5 +1,7 @@
 <!-- src/routes/blogs/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
@@ -29,7 +31,7 @@
 	interface FeaturedTopic {
 		category: string;
 		title: string;
-		href: string;
+		href: SiteHref;
 		readTime: string;
 		publishedDisplay: string;
 	}
@@ -39,7 +41,7 @@
 		title: string;
 		description: string;
 		ctaText: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	const categories = [
@@ -311,7 +313,7 @@
 					<!-- Left 7 Columns: Flagship Featured Blog Card -->
 					<article class="hero-post-card" itemscope itemtype="https://schema.org/BlogPosting">
 						<a
-							href={resolve(`/blogs/${heroPost.slug}` as '/')}
+							href={resolveSiteLink(`/blogs/${heroPost.slug}`)}
 							class="hero-post-card__media"
 							itemprop="url"
 						>
@@ -340,7 +342,7 @@
 							</div>
 
 							<h2 class="hero-post-card__title" itemprop="headline">
-								<a href={resolve(`/blogs/${heroPost.slug}` as '/')}>{heroPost.title}</a>
+								<a href={resolveSiteLink(`/blogs/${heroPost.slug}`)}>{heroPost.title}</a>
 							</h2>
 
 							<p class="hero-post-card__excerpt" itemprop="description">
@@ -376,7 +378,7 @@
 									</div>
 								</div>
 
-								<a href={resolve(`/blogs/${heroPost.slug}` as '/')} class="btn btn--solid">
+								<a href={resolveSiteLink(`/blogs/${heroPost.slug}`)} class="btn btn--solid">
 									Read Full Guide →
 								</a>
 							</div>
@@ -393,7 +395,7 @@
 
 							<div class="featured-topics-list">
 								{#each featuredTopics as topic (topic.href)}
-									<a href={resolve(topic.href as '/')} class="featured-topic-item">
+									<a href={resolveSiteLink(topic.href)} class="featured-topic-item">
 										<span class="featured-topic-item__cat">{topic.category}</span>
 										<h3 class="featured-topic-item__title">{topic.title}</h3>
 										<div class="featured-topic-item__meta">
@@ -468,8 +470,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeCategory === cat.id}
-							class="category-tab"
-							class:category-tab--active={activeCategory === cat.id}
+							class={['category-tab', { 'category-tab--active': activeCategory === cat.id }]}
 							onclick={() => (activeCategory = cat.id)}
 						>
 							{cat.label}
@@ -483,7 +484,7 @@
 						<article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
 							<!-- Top Media & Category Overlay -->
 							<a
-								href={resolve(`/blogs/${post.slug}` as '/')}
+								href={resolveSiteLink(`/blogs/${post.slug}`)}
 								class="blog-card__media"
 								itemprop="url"
 							>
@@ -518,7 +519,7 @@
 								</div>
 
 								<h3 class="blog-card__title" itemprop="headline">
-									<a href={resolve(`/blogs/${post.slug}` as '/')}>{post.title}</a>
+									<a href={resolveSiteLink(`/blogs/${post.slug}`)}>{post.title}</a>
 								</h3>
 
 								<p class="blog-card__excerpt" itemprop="description">
@@ -555,7 +556,7 @@
 								</div>
 
 								<a
-									href={resolve(`/blogs/${post.slug}` as '/')}
+									href={resolveSiteLink(`/blogs/${post.slug}`)}
 									class="blog-card__read-btn"
 									aria-label={`Read ${post.title}`}
 								>
@@ -569,15 +570,15 @@
 				<!-- Crawlable SEO Pagination Bar (Fixes Simpler Trading's JS-Only "Show More" Flaw) -->
 				<nav class="pagination-bar" aria-label="Blog Pagination">
 					<a
-						href={resolve('/blogs?page=1' as '/')}
+						href={resolve('/blogs?page=1')}
 						aria-current="page"
 						class="pagination-link pagination-link--active"
 					>
 						1
 					</a>
-					<a href={resolve('/blogs?page=2' as '/')} class="pagination-link">2</a>
-					<a href={resolve('/blogs?page=3' as '/')} class="pagination-link">3</a>
-					<a href={resolve('/blogs?page=2' as '/')} class="pagination-link pagination-link--next">
+					<a href={resolve('/blogs?page=2')} class="pagination-link">2</a>
+					<a href={resolve('/blogs?page=3')} class="pagination-link">3</a>
+					<a href={resolve('/blogs?page=2')} class="pagination-link pagination-link--next">
 						Next Page →
 					</a>
 				</nav>
@@ -610,7 +611,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaText}
 								</a>
 							</article>

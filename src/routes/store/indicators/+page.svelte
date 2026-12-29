@@ -1,5 +1,7 @@
 <!-- src/routes/store/indicators/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
@@ -41,7 +43,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	const filterTabs: { id: IndicatorCategory; label: string }[] = [
@@ -341,17 +343,17 @@
 					<p class="lead-copy">
 						When you load our custom indicators onto your charts, you immediately see what 95% of
 						retail traders are blind to:
-						<strong
-							>where institutional balance sheets are accumulating, where retail breakout chasers
-							are trapped, and where volatility is about to explode</strong
-						>—with zero repainting and zero hindsight lies.
+						<strong>
+							where institutional balance sheets are accumulating, where retail breakout chasers are
+							trapped, and where volatility is about to explode
+						</strong>—with zero repainting and zero hindsight lies.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I hate the online indicator industry because I have stood on the losing end myself in
-							the past.</strong
-						>
+						<strong>
+							I hate the online indicator industry because I have stood on the losing end myself in
+							the past.
+						</strong>
 						I know how predatory marketers operate: they take a free lagging oscillator, add lookahead
 						code that erases losing arrows after the candle closes, slap a $2,500 price tag on it, and
 						call it a "holy grail." At Revolution Trading Pros,
@@ -366,9 +368,9 @@
 						These are the exact tools on our screens when we called the
 						<strong>2020 COVID Top and Bottom</strong>, called the
 						<strong>2022 Market Top and Bottom</strong>, and shorted
-						<strong
-							>Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain</strong
-						>
+						<strong>
+							Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain
+						</strong>
 						while Warren Buffett bought millions long.
 					</p>
 
@@ -376,7 +378,7 @@
 						<a href="#popular-indicators-grid" class="btn btn--solid">
 							Browse Popular Indicators ↓
 						</a>
-						<a href={resolve('/store/scanners' as '/')} class="btn btn--outline">
+						<a href={resolve('/store/scanners')} class="btn btn--outline">
 							Explore Live Market Scanners →
 						</a>
 					</div>
@@ -416,9 +418,9 @@
 							<dd>
 								Works seamlessly on 1-minute scalping charts, multi-day swing charts for working
 								professionals, and affordable options setups in our
-								<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-									>Small Accounts Room</a
-								>.
+								<a href={resolve('/live-trading-rooms/small-accounts-room')}>
+									Small Accounts Room
+								</a>.
 							</dd>
 						</div>
 						<div class="engineering-list__item">
@@ -426,9 +428,7 @@
 							<dd>
 								Every indicator includes complete installation guides, strategy training, and live
 								daily demonstration inside our
-								<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}
-									>Live Trading Rooms</a
-								>.
+								<a href={resolve('/live-trading-rooms/day-trading-room')}>Live Trading Rooms</a>.
 							</dd>
 						</div>
 					</dl>
@@ -471,8 +471,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeCategory === tab.id}
-							class="filter-tab"
-							class:filter-tab--active={activeCategory === tab.id}
+							class={['filter-tab', { 'filter-tab--active': activeCategory === tab.id }]}
 							onclick={() => (activeCategory = tab.id)}
 						>
 							{tab.label}
@@ -534,8 +533,10 @@
 												font-size="8"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#000000">SWEEP TRAP ▼</text
+												fill="#000000"
 											>
+												SWEEP TRAP ▼
+											</text>
 										</svg>
 									{:else if indicator.chartPattern === 'squeeze'}
 										<svg viewBox="0 0 320 96" class="telemetry-svg">
@@ -568,8 +569,10 @@
 												font-size="8"
 												font-weight="900"
 												text-anchor="middle"
-												fill="#000000">IGNITION ▲</text
+												fill="#000000"
 											>
+												IGNITION ▲
+											</text>
 										</svg>
 									{:else if indicator.chartPattern === 'levels'}
 										<svg viewBox="0 0 320 96" class="telemetry-svg">
@@ -671,9 +674,12 @@
 										: 'Inspect Specs & Timeframes +'}
 								</button>
 								<a
-									href={resolve(
-										`/store/indicators/${indicator.id === 'move-prior-to-the-move-pro' ? 'move-prior-to-the-move-system' : indicator.id}` as '/'
-									)}
+									href={resolve('/store/indicators/[slug]', {
+										slug:
+											indicator.id === 'move-prior-to-the-move-pro'
+												? 'move-prior-to-the-move-system'
+												: indicator.id
+									})}
 									class="btn btn--solid btn--full"
 									aria-label={`Learn more and get access to ${indicator.name}`}
 								>
@@ -689,10 +695,10 @@
 					<button type="button" class="btn btn--solid" onclick={showAllIndicators}>
 						See All Indicators ({indicatorsCatalog.length})
 					</button>
-					<a href={resolve('/store/scanners' as '/')} class="btn btn--outline">
+					<a href={resolve('/store/scanners')} class="btn btn--outline">
 						Explore Institutional Scanners →
 					</a>
-					<a href={resolve('/store/courses' as '/')} class="btn btn--outline">
+					<a href={resolve('/store/courses')} class="btn btn--outline">
 						Explore Trading Courses →
 					</a>
 				</div>
@@ -833,9 +839,9 @@
 									Our custom indicators are built for <strong>ThinkorSwim (thinkScript)</strong> and
 									<strong>TradingView</strong>. They work across all liquid US stocks, sector and
 									index ETFs (see our free
-									<a href={resolve('/resources/etf-stocks-list' as '/')}>ETF Stocks List</a>
+									<a href={resolve('/resources/etf-stocks-list')}>ETF Stocks List</a>
 									and
-									<a href={resolve('/resources/stock-indexes-list' as '/')}>Stock Indexes List</a>),
+									<a href={resolve('/resources/stock-indexes-list')}>Stock Indexes List</a>),
 									SPX/NDX index charts, and options contracts on intraday, daily, and weekly
 									timeframes.
 								</p>
@@ -843,25 +849,23 @@
 								<p class="faq-item__answer">
 									Yes. Because our indicators plot objective entry triggers and tight structural
 									stop-loss invalidation levels, they are ideal both for
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-										>Small Accounts Room ($500+)</a
-									>
+									<a href={resolve('/live-trading-rooms/small-accounts-room')}>
+										Small Accounts Room ($500+)
+									</a>
 									traders who need strict risk caps and for 9-to-5 working professionals in our
-									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
-										>Swing Trading Room</a
-									>
+									<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 									and
-									<a href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings</a>
+									<a href={resolveSiteLink('/alert-services/explosive-swings')}>Explosive Swings</a>
 									alert tier.
 								</p>
 							{:else}
 								<p class="faq-item__answer">
 									Our
-									<a href={resolve('/store/scanners' as '/')}>Institutional Scanners</a>
+									<a href={resolve('/store/scanners')}>Institutional Scanners</a>
 									automatically scan the entire market in real time to find tickers triggering our indicator
 									conditions (such as Multi-Timeframe Squeezes or Liquidity Sweeps), while our
-									<a href={resolve('/store/courses' as '/')}>Trading Courses</a> teach you the complete
-									Goldman Sachs-mentored execution rules behind every setup.
+									<a href={resolve('/store/courses')}>Trading Courses</a> teach you the complete Goldman
+									Sachs-mentored execution rules behind every setup.
 								</p>
 							{/if}
 						</details>
@@ -895,7 +899,7 @@
 									<h3 class="room-cta-card__title">{room.title}</h3>
 									<p class="room-cta-card__desc">{room.description}</p>
 								</div>
-								<a href={resolve(room.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(room.href)} class="btn btn--solid btn--full">
 									{room.ctaLabel}
 								</a>
 							</article>

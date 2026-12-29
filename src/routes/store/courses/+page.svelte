@@ -1,5 +1,7 @@
 <!-- src/routes/store/courses/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
@@ -26,7 +28,7 @@
 		coreOutcome: string;
 		syllabus: string[];
 		recommendedRoomLabel: string;
-		recommendedRoomHref: string;
+		recommendedRoomHref: SiteHref;
 	}
 
 	interface LearningDeliverable {
@@ -47,7 +49,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	const trackFilters: { id: CourseTrack; label: string }[] = [
@@ -424,17 +426,17 @@
 						immediately know you finally found what you have been searching for—not a marketer
 						reading basic candlestick slides off a screen, and not a sales pitch for a fake "holy
 						grail" indicator, but
-						<strong
-							>a complete, step-by-step institutional curriculum built to make you a self-sufficient
-							trader</strong
-						>.
+						<strong>
+							a complete, step-by-step institutional curriculum built to make you a self-sufficient
+							trader
+						</strong>.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know how infuriating it is to waste money on trading courses that don't work in
-							live markets, because I stood on the losing end myself in the past.</strong
-						>
+						<strong>
+							I know how infuriating it is to waste money on trading courses that don't work in live
+							markets, because I stood on the losing end myself in the past.
+						</strong>
 						Most trading education companies charge $2,500 to $5,000 for basic retail patterns that Wall
 						Street algorithms actively hunt for liquidity. That is why I built Revolution Trading Pros
 						on one unbreakable rule:
@@ -444,10 +446,10 @@
 					<p class="body-copy">
 						Personally mentored by former Wall Street Goldman Sachs proprietary trading legend
 						<strong>Mark "Goldfinger" McGoldrick</strong>—who described me as
-						<em>"the future of trading"</em>—I codified our entire methodology (<strong
-							>"The Move Prior to The Move™"</strong
-						>) into structured, accessible courses. You learn the exact institutional order flow,
-						Options Greeks mathematics, and macro cycle rules behind our live calls on the
+						<em>"the future of trading"</em>—I codified our entire methodology (<strong>
+							"The Move Prior to The Move™"
+						</strong>) into structured, accessible courses. You learn the exact institutional order
+						flow, Options Greeks mathematics, and macro cycle rules behind our live calls on the
 						<strong>2020 COVID Top and Bottom</strong>, the
 						<strong>2022 Market Top and Bottom</strong>, and our
 						<strong>+600% overnight gain on OXY Put Options live</strong> opposite Warren Buffett.
@@ -457,7 +459,7 @@
 						<a href="#popular-courses-catalog" class="btn btn--solid">
 							Explore Popular Courses ↓
 						</a>
-						<a href={resolve('/store/indicators' as '/')} class="btn btn--outline">
+						<a href={resolve('/store/indicators')} class="btn btn--outline">
 							View Non-Repainting Indicators →
 						</a>
 					</div>
@@ -586,8 +588,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeTrack === tab.id}
-							class="filter-tab"
-							class:filter-tab--active={activeTrack === tab.id}
+							class={['filter-tab', { 'filter-tab--active': activeTrack === tab.id }]}
 							onclick={() => (activeTrack = tab.id)}
 						>
 							{tab.label}
@@ -641,7 +642,7 @@
 								{/if}
 
 								<div class="course-card__room-bridge">
-									<a href={resolve(course.recommendedRoomHref as '/')} class="bridge-link">
+									<a href={resolveSiteLink(course.recommendedRoomHref)} class="bridge-link">
 										{course.recommendedRoomLabel}
 									</a>
 								</div>
@@ -660,9 +661,12 @@
 										: 'Inspect 4-Module Syllabus +'}
 								</button>
 								<a
-									href={resolve(
-										`/store/courses/${course.id === 'move-prior-to-the-move-masterclass' ? 'move-prior-to-the-move-ultra' : course.id}` as '/'
-									)}
+									href={resolve('/store/courses/[slug]', {
+										slug:
+											course.id === 'move-prior-to-the-move-masterclass'
+												? 'move-prior-to-the-move-ultra'
+												: course.id
+									})}
 									class="btn btn--solid btn--full"
 									aria-label={`Learn more and enroll in ${course.title}`}
 								>
@@ -678,10 +682,10 @@
 					<button type="button" class="btn btn--solid" onclick={() => selectTrackAndScroll('all')}>
 						See All Courses ({coursesCatalog.length})
 					</button>
-					<a href={resolve('/store/indicators' as '/')} class="btn btn--outline">
+					<a href={resolve('/store/indicators')} class="btn btn--outline">
 						Explore Custom Indicators →
 					</a>
-					<a href={resolve('/store/scanners' as '/')} class="btn btn--outline">
+					<a href={resolve('/store/scanners')} class="btn btn--outline">
 						Explore Institutional Scanners →
 					</a>
 				</div>
@@ -748,10 +752,10 @@
 							millions of dollars.
 						</p>
 						<div class="lineage-card__links">
-							<a href={resolve('/about' as '/')} class="btn btn--outline btn--full">
+							<a href={resolve('/about')} class="btn btn--outline btn--full">
 								Read Full Track Record &amp; Story →
 							</a>
-							<a href={resolve('/mentorship' as '/')} class="btn btn--solid btn--full">
+							<a href={resolve('/mentorship')} class="btn btn--solid btn--full">
 								Apply for 1-on-1 Mentorship →
 							</a>
 						</div>
@@ -849,37 +853,35 @@
 							{#if faq.id === 'beginner-500-account'}
 								<p class="faq-item__answer">
 									Start with
-									<strong
-										>Course 02 (The $500+ Small Account Compounding &amp; T+1 Cash Rotation
-										Blueprint)</strong
-									>
+									<strong>
+										Course 02 (The $500+ Small Account Compounding &amp; T+1 Cash Rotation
+										Blueprint)
+									</strong>
 									paired with <strong>Course 08 (Ironclad Risk Architecture)</strong>. They give you
 									the exact mathematical position-sizing rules, cash-account settlement rotation,
 									and pre-trade checklists we execute daily inside our
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-										>Small Accounts Room</a
-									>.
+									<a href={resolve('/live-trading-rooms/small-accounts-room')}>
+										Small Accounts Room
+									</a>.
 								</p>
 							{:else if faq.id === 'indicators-scanners-optional'}
 								<p class="faq-item__answer">
 									<strong>No—raw price, volume, and Options Greeks come first.</strong> Every course
 									teaches you how to read institutional market structure on any standard charting
 									platform. Our 100% non-repainting
-									<a href={resolve('/store/indicators' as '/')}>Custom Indicators</a> and
-									<a href={resolve('/store/scanners' as '/')}>Institutional Scanners</a> are optional
-									accelerators designed to spot those exact setups faster across multiple timeframes.
+									<a href={resolve('/store/indicators')}>Custom Indicators</a> and
+									<a href={resolve('/store/scanners')}>Institutional Scanners</a> are optional accelerators
+									designed to spot those exact setups faster across multiple timeframes.
 								</p>
 							{:else if faq.id === 'courses-vs-mentorship-rooms'}
 								<p class="faq-item__answer">
 									Our <strong>Courses</strong> give you permanent, on-demand video modules and
 									written playbooks to study at your own pace. Our
-									<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}
-										>Live Trading Rooms</a
-									>
+									<a href={resolve('/live-trading-rooms/day-trading-room')}>Live Trading Rooms</a>
 									and
-									<a href={resolve('/alert-services/explosive-swings' as '/')}>Alert Services</a>
+									<a href={resolveSiteLink('/alert-services/explosive-swings')}>Alert Services</a>
 									let you execute those playbooks alongside our desk in real time. Our
-									<a href={resolve('/mentorship' as '/')}>1-on-1 Mentorship</a> is an application-and-approval-only
+									<a href={resolve('/mentorship')}>1-on-1 Mentorship</a> is an application-and-approval-only
 									private coaching partnership for Portfolio Managers, Pro Traders, and Struggling Traders
 									seeking direct personal transformation.
 								</p>
@@ -922,7 +924,7 @@
 									<h3 class="room-cta-card__title">{room.title}</h3>
 									<p class="room-cta-card__desc">{room.description}</p>
 								</div>
-								<a href={resolve(room.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(room.href)} class="btn btn--solid btn--full">
 									{room.ctaLabel}
 								</a>
 							</article>

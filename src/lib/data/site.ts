@@ -1,3 +1,5 @@
+import type { SiteHref } from './routes.ts';
+
 export interface SocialLink {
 	id: 'youtube' | 'x' | 'facebook' | 'instagram';
 	label: string;
@@ -17,7 +19,7 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
  * Phone and email are intentionally empty until real values are supplied; the block then
  * falls back to the contact page link instead of showing invented details.
  */
-export const SUPPORT_CONTACT: { phone: string; email: string; contactHref: string } = {
+export const SUPPORT_CONTACT: { phone: string; email: string; contactHref: SiteHref } = {
 	phone: '',
 	email: '',
 	contactHref: '/contact'

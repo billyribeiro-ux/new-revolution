@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import { revealOnScroll } from '#lib/attachments/reveal.ts';
 	import { CLOSING_CONTENT, type ClosingContent } from '#lib/data/homepage.ts';
@@ -25,7 +25,7 @@
 			<div class="closing-actions">
 				<a
 					class="btn btn-dark"
-					href={resolve(content.primaryCta.href as '/')}
+					href={resolveSiteLink(content.primaryCta.href)}
 					onclick={(e) =>
 						onPreviewNavigate?.(content.primaryCta.href, content.primaryCta.previewTarget, e)}
 				>
@@ -36,7 +36,7 @@
 				</a>
 				<a
 					class="btn btn-outline-dark"
-					href={resolve(content.secondaryCta.href as '/')}
+					href={resolveSiteLink(content.secondaryCta.href)}
 					onclick={(e) =>
 						onPreviewNavigate?.(content.secondaryCta.href, content.secondaryCta.previewTarget, e)}
 				>

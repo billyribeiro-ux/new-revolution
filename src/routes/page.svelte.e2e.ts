@@ -1390,7 +1390,7 @@ test.describe('Revolution Trading Pros Homepage Blueprint', () => {
 		await expect(page.locator('#formStatus')).toBeVisible();
 		await expect(page.locator('#formStatus')).toContainText('Preview only');
 
-		// Submit whitespace-only firstName (bypasses HTML5 required, triggers server Valibot v.trim() + v.minLength(1))
+		// Submit whitespace-only firstName (bypasses HTML5 required, triggers shared Valibot v.trim() + v.minLength(1))
 		await page.fill('#firstName', '   ');
 		await page.click('#ebookForm button[type="submit"]');
 

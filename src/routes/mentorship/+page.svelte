@@ -1,5 +1,7 @@
 <!-- src/routes/mentorship/+page.svelte -->
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import ArrowDownIcon from 'phosphor-svelte/lib/ArrowDownIcon';
@@ -146,14 +148,12 @@
 	];
 
 	let selectedTrack = $state<CandidateTrackId>('professional-trader');
-	let fullName = $state('');
-	let email = $state('');
-	let phone = $state('');
-	let country = $state('United States');
-	let capitalTier = $state('$25,000 – $100,000 (Active / Full-Time)');
-	let primaryBottleneck = $state('');
-	let coachabilityConfirmed = $state(false);
-	let applicationSubmitted = $state(false);
+	let previewReady = $state(false);
+	let previewComplete = $state(false);
+
+	onMount(() => {
+		previewReady = true;
+	});
 
 	function selectTrackAndScroll(trackId: CandidateTrackId) {
 		selectedTrack = trackId;
@@ -162,8 +162,7 @@
 
 	function handleApplicationSubmit(event: SubmitEvent) {
 		event.preventDefault();
-		if (!coachabilityConfirmed) return;
-		applicationSubmitted = true;
+		previewComplete = true;
 	}
 </script>
 
@@ -216,10 +215,10 @@
 
 				<p class="lead-copy">
 					If our goal were making quick money off subscriptions, there would be a "Buy Now" checkout
-					button on this page. <strong
-						>There isn’t one—because at Revolution Trading Pros, we care about people, not
-						collecting fees.</strong
-					>
+					button on this page. <strong>
+						There isn’t one—because at Revolution Trading Pros, we care about people, not collecting
+						fees.
+					</strong>
 				</p>
 
 				<p class="body-copy">
@@ -283,9 +282,9 @@
 					<div class="admissions-specs__row">
 						<dt>02 // Institutional Lineage</dt>
 						<dd>
-							Direct proprietary trading methodology passed down by former <strong
-								>Goldman Sachs legend Mark "Goldfinger" McGoldrick</strong
-							>.
+							Direct proprietary trading methodology passed down by former <strong>
+								Goldman Sachs legend Mark "Goldfinger" McGoldrick
+							</strong>.
 						</dd>
 					</div>
 					<div class="admissions-specs__row">
@@ -337,10 +336,10 @@
 					the Corner
 				</h2>
 				<p class="body-copy section-header__desc">
-					A group webinar forces everyone into the same box. Because our mentorship is strictly <strong
-						>1-on-1</strong
-					>, your curriculum, risk architecture, and live drills are custom-engineered around one of
-					three dedicated tracks:
+					A group webinar forces everyone into the same box. Because our mentorship is strictly <strong>
+						1-on-1
+					</strong>, your curriculum, risk architecture, and live drills are custom-engineered
+					around one of three dedicated tracks:
 				</p>
 			</div>
 
@@ -371,9 +370,9 @@
 								<ul class="deliverable-list">
 									{#each track.deliverables as item (item)}
 										<li>
-											<span class="deliverable-check" aria-hidden="true"
-												><CheckCircleIcon size={18} weight="fill" /></span
-											>
+											<span class="deliverable-check" aria-hidden="true">
+												<CheckCircleIcon size={18} weight="fill" />
+											</span>
 											<span>{item}</span>
 										</li>
 									{/each}
@@ -419,11 +418,11 @@
 					</p>
 
 					<p class="body-copy">
-						Then I was mentored by former Goldman Sachs proprietary trading giant <strong
-							>Mark "Goldfinger" McGoldrick</strong
-						>. He didn't teach me how to sell courses; he taught me how Wall Street balance sheets
-						hunt retail stops, how institutional liquidity dries up at macro tops, and how to deploy
-						options with ruthless mathematical asymmetry.
+						Then I was mentored by former Goldman Sachs proprietary trading giant <strong>
+							Mark "Goldfinger" McGoldrick
+						</strong>. He didn't teach me how to sell courses; he taught me how Wall Street balance
+						sheets hunt retail stops, how institutional liquidity dries up at macro tops, and how to
+						deploy options with ruthless mathematical asymmetry.
 					</p>
 
 					<p class="body-copy">
@@ -453,9 +452,9 @@
 						<h3 class="proof-box__title">Shorted OXY Live vs. Warren Buffett’s Long</h3>
 						<p class="proof-box__copy">
 							While Warren Buffett bought millions in Occidental Petroleum (OXY) and retail chased
-							the headline, we spotted institutional distribution and banked <strong
-								>600% overnight on OXY Put Options live</strong
-							>.
+							the headline, we spotted institutional distribution and banked <strong>
+								600% overnight on OXY Put Options live
+							</strong>.
 						</p>
 					</div>
 
@@ -514,9 +513,9 @@
 							<ul class="outcome-list">
 								{#each item.outcomes as outcome (outcome)}
 									<li>
-										<span class="outcome-bullet" aria-hidden="true"
-											><CaretRightIcon size={14} weight="fill" /></span
-										>
+										<span class="outcome-bullet" aria-hidden="true">
+											<CaretRightIcon size={14} weight="fill" />
+										</span>
 										<span>{outcome}</span>
 									</li>
 								{/each}
@@ -551,48 +550,48 @@
 					</div>
 					<ul class="vetting-list">
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> "Holy Grail" Shortcut Seekers:</strong
-							> Anyone looking for a magic repainting arrow indicator so they never have to learn price
-							structure or risk management.
+								/> "Holy Grail" Shortcut Seekers:
+							</strong> Anyone looking for a magic repainting arrow indicator so they never have to learn
+							price structure or risk management.
 						</li>
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> Uncoachable Egos:</strong
-							> Traders who refuse to journal their trades, ignore hard stop-loss levels, or blame the
-							market instead of taking ownership.
+								/> Uncoachable Egos:
+							</strong> Traders who refuse to journal their trades, ignore hard stop-loss levels, or blame
+							the market instead of taking ownership.
 						</li>
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> Lottery-Ticket Gamblers:</strong
-							> Applicants looking to bet 100% of their rent money on a single 0DTE option trade overnight
-							without risk controls.
+								/> Lottery-Ticket Gamblers:
+							</strong> Applicants looking to bet 100% of their rent money on a single 0DTE option trade
+							overnight without risk controls.
 						</li>
 						<li>
-							<strong
-								><XCircleIcon
+							<strong>
+								<XCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--no"
 									aria-hidden="true"
-								/> Zero Time Commitment:</strong
-							> Anyone unwilling to show up prepared for their scheduled 1-on-1 trade reviews and execution
-							drills.
+								/> Zero Time Commitment:
+							</strong> Anyone unwilling to show up prepared for their scheduled 1-on-1 trade reviews
+							and execution drills.
 						</li>
 					</ul>
 				</div>
@@ -605,48 +604,48 @@
 					</div>
 					<ul class="vetting-list">
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Portfolio Managers &amp; Desk Leads:</strong
-							> Seeking institutional macro inflection timing, liquidity-sweep telemetry, and asymmetric
-							options hedging overlays.
+								/> Portfolio Managers &amp; Desk Leads:
+							</strong> Seeking institutional macro inflection timing, liquidity-sweep telemetry, and
+							asymmetric options hedging overlays.
 						</li>
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Full-Time &amp; Developing Pro Traders:</strong
-							> Ready to audit their execution leaks, scale contract/share sizing mathematically, and
-							master order flow.
+								/> Full-Time &amp; Developing Pro Traders:
+							</strong> Ready to audit their execution leaks, scale contract/share sizing mathematically,
+							and master order flow.
 						</li>
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Coachable Struggling Traders:</strong
-							> Honest about past losses, ready to throw away fake guru habits, and committed to following
-							a mechanical entry/exit/stop checklist.
+								/> Coachable Struggling Traders:
+							</strong> Honest about past losses, ready to throw away fake guru habits, and committed
+							to following a mechanical entry/exit/stop checklist.
 						</li>
 						<li>
-							<strong
-								><CheckCircleIcon
+							<strong>
+								<CheckCircleIcon
 									size={18}
 									weight="fill"
 									class="ic-mark ic-mark--yes"
 									aria-hidden="true"
-								/> Long-Term Builders ($500+ to $10M+):</strong
-							> Regardless of starting capital, traders who treat this as an elite profession and put
-							in the work.
+								/> Long-Term Builders ($500+ to $10M+):
+							</strong> Regardless of starting capital, traders who treat this as an elite profession
+							and put in the work.
 						</li>
 					</ul>
 				</div>
@@ -665,43 +664,32 @@
 		<div class="container">
 			<div class="application-wrapper">
 				<div class="application-header">
-					<span class="eyebrow">Official Admissions Portal • Manual Review</span>
-					<h2 id="application-h2">Submit Your 1-on-1 Mentorship Application Dossier</h2>
+					<span class="eyebrow">Application preview</span>
+					<h2 id="application-h2">Preview the 1-on-1 Mentorship Application</h2>
 					<p class="body-copy">
-						Complete every field below with 100% honesty. No payment is collected on this page.
-						Every application is reviewed personally by our desk to determine if we can genuinely
-						help you achieve your goals.
+						Use sample details to try the form. Your answers stay in this browser.
 					</p>
 				</div>
 
-				{#if applicationSubmitted}
-					<div class="submission-confirmation" role="status" aria-live="polite">
-						<span class="eyebrow">Application Logged</span>
-						<h3 class="submission-confirmation__title">
-							Your 1-on-1 Mentorship Dossier Has Been Received for Manual Review.
-						</h3>
+				{#if previewComplete}
+					<div class="submission-confirmation" role="status">
+						<h3 class="submission-confirmation__title">Preview complete</h3>
 						<p class="body-copy">
-							Thank you, <strong>{fullName}</strong>. Our admissions desk has logged your
-							application under the
-							<strong>{selectedTrack.replaceAll('-', ' ').toUpperCase()}</strong>
-							track. We review all applications manually and will reach out to
-							<strong>{email}</strong> if your profile is approved for a 1-on-1 diagnostic call.
+							You completed the <strong>{selectedTrack.replaceAll('-', ' ')}</strong> application preview.
+							No application was sent or saved.
 						</p>
 					</div>
 				{:else}
-					<form
-						method="POST"
-						action="?/submitMentorshipApplication"
-						class="application-form"
-						onsubmit={handleApplicationSubmit}
-					>
+					<form class="application-form" onsubmit={handleApplicationSubmit}>
 						<!-- Step 1: Candidate Track Radio Selector -->
 						<fieldset class="form-fieldset">
 							<legend class="form-legend">01 // Select Your Candidate Track (Required)</legend>
 							<div class="track-selector-grid">
 								<label
-									class="track-radio-card"
-									class:track-radio-card--active={selectedTrack === 'portfolio-manager'}
+									class={[
+										'track-radio-card',
+										{ 'track-radio-card--active': selectedTrack === 'portfolio-manager' }
+									]}
 								>
 									<input
 										type="radio"
@@ -712,14 +700,16 @@
 									/>
 									<span class="track-radio-card__tag">Track 01</span>
 									<strong class="track-radio-card__title">Portfolio Manager / Allocator</strong>
-									<span class="track-radio-card__desc"
-										>Macro cycle timing, options hedging &amp; institutional execution</span
-									>
+									<span class="track-radio-card__desc">
+										Macro cycle timing, options hedging &amp; institutional execution
+									</span>
 								</label>
 
 								<label
-									class="track-radio-card"
-									class:track-radio-card--active={selectedTrack === 'professional-trader'}
+									class={[
+										'track-radio-card',
+										{ 'track-radio-card--active': selectedTrack === 'professional-trader' }
+									]}
 								>
 									<input
 										type="radio"
@@ -729,14 +719,16 @@
 									/>
 									<span class="track-radio-card__tag">Track 02</span>
 									<strong class="track-radio-card__title">Professional / Active Trader</strong>
-									<span class="track-radio-card__desc"
-										>Breaking PnL plateaus, scaling size &amp; order-flow mastery</span
-									>
+									<span class="track-radio-card__desc">
+										Breaking PnL plateaus, scaling size &amp; order-flow mastery
+									</span>
 								</label>
 
 								<label
-									class="track-radio-card"
-									class:track-radio-card--active={selectedTrack === 'struggling-trader'}
+									class={[
+										'track-radio-card',
+										{ 'track-radio-card--active': selectedTrack === 'struggling-trader' }
+									]}
 								>
 									<input
 										type="radio"
@@ -746,9 +738,9 @@
 									/>
 									<span class="track-radio-card__tag">Track 03</span>
 									<strong class="track-radio-card__title">Struggling Trader Turnaround</strong>
-									<span class="track-radio-card__desc"
-										>Stop the bleeding, unlearn fake guru habits &amp; rebuild mechanically</span
-									>
+									<span class="track-radio-card__desc">
+										Stop the bleeding, unlearn fake guru habits &amp; rebuild mechanically
+									</span>
 								</label>
 							</div>
 						</fieldset>
@@ -763,7 +755,6 @@
 										type="text"
 										id="applicant-name"
 										name="fullName"
-										bind:value={fullName}
 										required
 										autocomplete="name"
 										placeholder="Enter your full name"
@@ -776,7 +767,6 @@
 										type="email"
 										id="applicant-email"
 										name="email"
-										bind:value={email}
 										required
 										autocomplete="email"
 										placeholder="you@domain.com"
@@ -789,7 +779,6 @@
 										type="tel"
 										id="applicant-phone"
 										name="phone"
-										bind:value={phone}
 										required
 										autocomplete="tel"
 										placeholder="+1 (555) 000-0000"
@@ -798,7 +787,7 @@
 
 								<div class="form-field">
 									<label for="applicant-country">Country / Market Jurisdiction *</label>
-									<select id="applicant-country" name="country" bind:value={country} required>
+									<select id="applicant-country" name="country" required>
 										<option value="United States">United States</option>
 										<option value="Canada">Canada</option>
 										<option value="United Kingdom / Europe">United Kingdom / Europe</option>
@@ -810,53 +799,48 @@
 
 						<!-- Step 3: Trading Profile & Diagnostic Audit -->
 						<fieldset class="form-fieldset">
-							<legend class="form-legend"
-								>03 // Capital Mandate, Markets Traded &amp; Diagnostic Audit</legend
-							>
+							<legend class="form-legend">
+								03 // Capital Mandate, Markets Traded &amp; Diagnostic Audit
+							</legend>
 							<div class="form-grid-2">
 								<div class="form-field">
 									<label for="applicant-capital">Current Trading Capital or AUM Tier *</label>
-									<select
-										id="applicant-capital"
-										name="capitalTier"
-										bind:value={capitalTier}
-										required
-									>
-										<option value="$500 – $5,000 (Small Account Turnaround)"
-											>$500 – $5,000 (Small Account Turnaround)</option
-										>
-										<option value="$5,000 – $25,000 (Developing Trader)"
-											>$5,000 – $25,000 (Developing Trader)</option
-										>
-										<option value="$25,000 – $100,000 (Active / Full-Time)"
-											>$25,000 – $100,000 (Active / Full-Time)</option
-										>
-										<option value="$100,000 – $1,000,000 (Professional Desk)"
-											>$100,000 – $1,000,000 (Professional Desk)</option
-										>
-										<option value="$1,000,000+ (Portfolio Manager / Institutional / Family Office)"
-											>$1,000,000+ (Portfolio Manager / Institutional / Family Office)</option
-										>
+									<select id="applicant-capital" name="capitalTier" required>
+										<option value="$500 – $5,000 (Small Account Turnaround)">
+											$500 – $5,000 (Small Account Turnaround)
+										</option>
+										<option value="$5,000 – $25,000 (Developing Trader)">
+											$5,000 – $25,000 (Developing Trader)
+										</option>
+										<option selected value="$25,000 – $100,000 (Active / Full-Time)">
+											$25,000 – $100,000 (Active / Full-Time)
+										</option>
+										<option value="$100,000 – $1,000,000 (Professional Desk)">
+											$100,000 – $1,000,000 (Professional Desk)
+										</option>
+										<option value="$1,000,000+ (Portfolio Manager / Institutional / Family Office)">
+											$1,000,000+ (Portfolio Manager / Institutional / Family Office)
+										</option>
 									</select>
 								</div>
 
 								<div class="form-field">
-									<label for="applicant-schedule"
-										>Primary Trading Schedule &amp; Availability *</label
-									>
+									<label for="applicant-schedule">
+										Primary Trading Schedule &amp; Availability *
+									</label>
 									<select id="applicant-schedule" name="scheduleType" required>
-										<option value="Full-Time Market Hours (9:30 AM – 4:00 PM ET)"
-											>Full-Time Market Hours (9:30 AM – 4:00 PM ET)</option
-										>
-										<option value="Portfolio Manager / Institutional Mandate"
-											>Portfolio Manager / Institutional Mandate</option
-										>
-										<option value="Working Professional (9-to-5 / Swing & Pre-Planned Execution)"
-											>Working Professional (9-to-5 / Swing &amp; Pre-Planned Execution)</option
-										>
-										<option value="Opening Bell Only (First 60–90 Minutes)"
-											>Opening Bell Only (First 60–90 Minutes)</option
-										>
+										<option value="Full-Time Market Hours (9:30 AM – 4:00 PM ET)">
+											Full-Time Market Hours (9:30 AM – 4:00 PM ET)
+										</option>
+										<option value="Portfolio Manager / Institutional Mandate">
+											Portfolio Manager / Institutional Mandate
+										</option>
+										<option value="Working Professional (9-to-5 / Swing & Pre-Planned Execution)">
+											Working Professional (9-to-5 / Swing &amp; Pre-Planned Execution)
+										</option>
+										<option value="Opening Bell Only (First 60–90 Minutes)">
+											Opening Bell Only (First 60–90 Minutes)
+										</option>
 									</select>
 								</div>
 							</div>
@@ -870,7 +854,6 @@
 									id="applicant-bottleneck"
 									name="primaryBottleneck"
 									rows="4"
-									bind:value={primaryBottleneck}
 									required
 									placeholder="Describe your current execution struggles, portfolio mandate, or what has held you back from consistent profitability..."
 								></textarea>
@@ -880,12 +863,7 @@
 						<!-- Step 4: Coachability Pledge & Submit -->
 						<div class="form-pledge-box">
 							<label class="checkbox-label">
-								<input
-									type="checkbox"
-									name="coachabilityPledge"
-									bind:checked={coachabilityConfirmed}
-									required
-								/>
+								<input type="checkbox" name="coachabilityPledge" required />
 								<span>
 									<strong>Mandatory Candidate Pledge:</strong> I understand that Revolution Trading Pros
 									1-on-1 Mentorship is strictly by application and approval only. If accepted, I commit
@@ -896,14 +874,17 @@
 						</div>
 
 						<div class="form-submit-row">
-							<button type="submit" class="btn btn-primary btn--full btn--large">
-								Submit 1-on-1 Mentorship Application for Review
+							<button
+								type="submit"
+								disabled={!previewReady}
+								class="btn btn-primary btn--full btn--large"
+							>
+								Check Application Preview
 								<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 							</button>
-							<p class="form-privacy-note">
-								Strict Confidentiality: All Portfolio Manager, Professional Trader, and Turnaround
-								applications are reviewed under strict non-disclosure by our senior desk.
-							</p>
+							<noscript>
+								<p class="form-privacy-note">Enable JavaScript to try this preview.</p>
+							</noscript>
 						</div>
 					</form>
 				{/if}
@@ -952,20 +933,17 @@
 				small accounts.
 			</p>
 			<div class="cta-row">
-				<a href={resolve('/live-trading-rooms/day-trading-room' as '/')} class="btn btn-dark">
+				<a href={resolve('/live-trading-rooms/day-trading-room')} class="btn btn-dark">
 					Live Day Trading Room
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a
-					href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/live-trading-rooms/small-accounts-room')} class="btn btn-outline-dark">
 					Small Accounts Room ($500+)
 				</a>
-				<a href={resolve('/alert-services/explosive-swings' as '/')} class="btn btn-outline-dark">
+				<a href={resolveSiteLink('/alert-services/explosive-swings')} class="btn btn-outline-dark">
 					Explosive Swings Video Watchlist
 				</a>
-				<a href={resolve('/store/indicators' as '/')} class="btn btn-outline-dark">
+				<a href={resolve('/store/indicators')} class="btn btn-outline-dark">
 					Non-Repainting Indicators
 				</a>
 			</div>

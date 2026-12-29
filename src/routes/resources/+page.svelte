@@ -1,14 +1,16 @@
 <!-- src/routes/resources/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import { JsonLd } from 'svelte-meta-tags';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
-	import type { PageData } from './$types';
+	import type { PageProps } from './$types';
 
 	interface ResourceItemLink {
 		label: string;
-		href: string;
+		href: SiteHref;
 		tag: string;
 	}
 
@@ -33,10 +35,10 @@
 		name: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
-	let { data }: { data: PageData } = $props();
+	let { data }: PageProps = $props();
 
 	/* ===========================================================================
      3 CANONICAL MENU PUBLIC UTILITIES (USES .flagship-utility-card SO
@@ -319,7 +321,7 @@
 					</p>
 
 					<div class="hero-cta-row">
-						<a href={resolve('/resources/options-calculator' as '/')} class="btn btn--solid">
+						<a href={resolveSiteLink('/resources/options-calculator')} class="btn btn--solid">
 							Launch Free Options Calculator →
 						</a>
 						<a href={resolve('/resources/etf-stocks-list')} class="btn btn--outline">
@@ -346,12 +348,12 @@
 									<span class="flagship-utility-card__badge">{util.badge}</span>
 								</div>
 								<strong class="flagship-utility-card__name">
-									<a href={resolve(util.href as '/')}>{util.name}</a>
+									<a href={resolveSiteLink(util.href)}>{util.name}</a>
 								</strong>
 								<p class="flagship-utility-card__desc">{util.description}</p>
-								<a href={resolve(util.href as '/')} class="flagship-utility-card__link"
-									>{util.ctaLabel}</a
-								>
+								<a href={resolveSiteLink(util.href)} class="flagship-utility-card__link">
+									{util.ctaLabel}
+								</a>
 							</div>
 						{/each}
 					</div>
@@ -481,7 +483,7 @@
 							<ul class="resource-card__list">
 								{#each category.items as item (item.label)}
 									<li class="resource-card__item">
-										<a href={resolve(item.href as '/')} class="resource-card__link">
+										<a href={resolveSiteLink(item.href)} class="resource-card__link">
 											<svg
 												class="resource-card__check"
 												fill="currentColor"
@@ -523,7 +525,7 @@
 
 					<div class="resources-cta__actions">
 						<!-- Exact Text & href="/signup" Required by Vitest Browser Test -->
-						<a href={resolve('/signup' as '/')} class="resources-cta__btn btn btn--solid">
+						<a href={resolveSiteLink('/signup')} class="resources-cta__btn btn btn--solid">
 							Get Started Free
 						</a>
 						<a href={resolve('/live-trading-rooms/day-trading-room')} class="btn btn--outline">

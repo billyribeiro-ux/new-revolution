@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import BriefcaseIcon from 'phosphor-svelte/lib/BriefcaseIcon';
 	import LightningIcon from 'phosphor-svelte/lib/LightningIcon';
@@ -39,7 +39,7 @@
 
 		<div class="audience-grid">
 			{#each personas as persona (persona.title)}
-				{@const PersonaGlyph = personaIcons[persona.icon]}
+				{const PersonaGlyph = $derived(personaIcons[persona.icon])}
 				<article class="audience-card reveal" {@attach revealOnScroll}>
 					<div class="persona-head" aria-hidden="true">
 						<span class="persona-icon"><PersonaGlyph size={28} weight="duotone" /></span>
@@ -50,7 +50,7 @@
 					<p>{persona.description}</p>
 					<a
 						class="text-link acid"
-						href={resolve(persona.href as '/')}
+						href={resolveSiteLink(persona.href)}
 						onclick={(e) => onPreviewNavigate?.(persona.href, persona.previewTarget, e)}
 					>
 						<span>{persona.ctaLabel}</span>

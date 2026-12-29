@@ -1,5 +1,7 @@
 <!-- src/routes/store/scanners/[slug]/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
@@ -59,7 +61,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	/* ===========================================================================
@@ -455,7 +457,7 @@
 				</ol>
 				<p class="breadcrumb-bar__member">
 					<span>Already a Member?</span>
-					<a href={resolve('/login' as '/')}>Sign In Here →</a>
+					<a href={resolveSiteLink('/login')}>Sign In Here →</a>
 				</p>
 			</div>
 		</nav>
@@ -498,10 +500,10 @@
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know how exhausting it is to spend hours clicking through charts only to buy at the
-							top of an exhausted move, because I stood on the losing end myself in the past.</strong
-						>
+						<strong>
+							I know how exhausting it is to spend hours clicking through charts only to buy at the
+							top of an exhausted move, because I stood on the losing end myself in the past.
+						</strong>
 						Most retail stock screeners use lagging oscillators that only alert you after Wall Street
 						algorithms have already made their money. When former Goldman Sachs proprietary trading legend
 						<strong>Mark "Goldfinger" McGoldrick</strong> mentored me directly and called me
@@ -533,8 +535,7 @@
 								type="button"
 								role="tab"
 								aria-selected={selectedCadence === 'monthly'}
-								class="cadence-btn"
-								class:cadence-btn--active={selectedCadence === 'monthly'}
+								class={['cadence-btn', { 'cadence-btn--active': selectedCadence === 'monthly' }]}
 								onclick={() => (selectedCadence = 'monthly')}
 							>
 								Monthly Access Cadence
@@ -543,8 +544,7 @@
 								type="button"
 								role="tab"
 								aria-selected={selectedCadence === 'annual'}
-								class="cadence-btn"
-								class:cadence-btn--active={selectedCadence === 'annual'}
+								class={['cadence-btn', { 'cadence-btn--active': selectedCadence === 'annual' }]}
 								onclick={() => (selectedCadence = 'annual')}
 							>
 								Annual Access Cadence
@@ -565,7 +565,7 @@
 						</p>
 
 						<div class="cta-row">
-							<a href={resolve('/contact' as '/')} class="btn btn--solid">
+							<a href={resolveSiteLink('/contact')} class="btn btn--solid">
 								Unlock {scannerConfig.name} ({selectedCadence === 'annual' ? 'Annual' : 'Monthly'})
 								→
 							</a>
@@ -598,8 +598,10 @@
 								type="button"
 								role="tab"
 								aria-selected={activeTerminalMode === 'options-ignition'}
-								class="terminal-tab"
-								class:terminal-tab--active={activeTerminalMode === 'options-ignition'}
+								class={[
+									'terminal-tab',
+									{ 'terminal-tab--active': activeTerminalMode === 'options-ignition' }
+								]}
 								onclick={() => (activeTerminalMode = 'options-ignition')}
 							>
 								{terminalModes['options-ignition'].label}
@@ -608,8 +610,10 @@
 								type="button"
 								role="tab"
 								aria-selected={activeTerminalMode === 'multi-tf-squeeze'}
-								class="terminal-tab"
-								class:terminal-tab--active={activeTerminalMode === 'multi-tf-squeeze'}
+								class={[
+									'terminal-tab',
+									{ 'terminal-tab--active': activeTerminalMode === 'multi-tf-squeeze' }
+								]}
 								onclick={() => (activeTerminalMode = 'multi-tf-squeeze')}
 							>
 								{terminalModes['multi-tf-squeeze'].label}
@@ -618,8 +622,10 @@
 								type="button"
 								role="tab"
 								aria-selected={activeTerminalMode === 'small-account-filter'}
-								class="terminal-tab"
-								class:terminal-tab--active={activeTerminalMode === 'small-account-filter'}
+								class={[
+									'terminal-tab',
+									{ 'terminal-tab--active': activeTerminalMode === 'small-account-filter' }
+								]}
 								onclick={() => (activeTerminalMode = 'small-account-filter')}
 							>
 								{terminalModes['small-account-filter'].label}
@@ -732,7 +738,7 @@
 
 				<div class="features-grid">
 					{#each scannerFeatures as feature (feature.id)}
-						<article class="feature-card" class:feature-card--bonus={feature.isBonus}>
+						<article class={['feature-card', { 'feature-card--bonus': feature.isBonus }]}>
 							<div>
 								<div class="feature-card__top">
 									<div class="feature-card__icon-box" aria-hidden="true">
@@ -935,45 +941,43 @@
 							<ul class="package-list">
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong>Real-Time {scannerConfig.name} Suite</strong> (ThinkorSwim, TradingView &amp;
-										Mobile)</span
-									>
+									<span>
+										<strong>Real-Time {scannerConfig.name} Suite</strong> (ThinkorSwim, TradingView &amp;
+										Mobile)
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong>All 50+ Institutional Filters</strong> (18-TF Squeeze, Liquidity Sweeps &amp;
-										RVOL)</span
-									>
+									<span>
+										<strong>All 50+ Institutional Filters</strong> (18-TF Squeeze, Liquidity Sweeps &amp;
+										RVOL)
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong>Dedicated $500+ Small Account &amp; 9-to-5 Swing Scan Presets</strong
-										></span
-									>
+									<span>
+										<strong>Dedicated $500+ Small Account &amp; 9-to-5 Swing Scan Presets</strong>
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong>Instant SMS, Email &amp; Mobile App Trigger Notifications</strong
-										></span
-									>
+									<span>
+										<strong>Instant SMS, Email &amp; Mobile App Trigger Notifications</strong>
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong
-											>Quick-Start 5-Minute Installation Video &amp; Workspace Templates</strong
-										></span
-									>
+									<span>
+										<strong>
+											Quick-Start 5-Minute Installation Video &amp; Workspace Templates
+										</strong>
+									</span>
 								</li>
 							</ul>
 						</div>
 
 						<div class="package-card__footer">
-							<a href={resolve('/contact' as '/')} class="btn btn--outline btn--full">
+							<a href={resolveSiteLink('/contact')} class="btn btn--outline btn--full">
 								Get Started With Monthly Access →
 							</a>
 						</div>
@@ -997,46 +1001,43 @@
 							<ul class="package-list">
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong>Everything Included in Monthly {scannerConfig.name} Access</strong
-										></span
-									>
+									<span>
+										<strong>Everything Included in Monthly {scannerConfig.name} Access</strong>
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong>BONUS: 5 Recorded Live-Market Scanning &amp; Execution Days</strong
-										></span
-									>
+									<span>
+										<strong>BONUS: 5 Recorded Live-Market Scanning &amp; Execution Days</strong>
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong
-											>BONUS: On-Chart Historical Expectancy &amp; Move Duration Module</strong
-										></span
-									>
+									<span>
+										<strong>
+											BONUS: On-Chart Historical Expectancy &amp; Move Duration Module
+										</strong>
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong
-											>BONUS: Options Greeks &amp; Scanner Strike-Selection Playbook PDF</strong
-										></span
-									>
+									<span>
+										<strong>
+											BONUS: Options Greeks &amp; Scanner Strike-Selection Playbook PDF
+										</strong>
+									</span>
 								</li>
 								<li>
 									<span class="check-mark" aria-hidden="true">✓</span>
-									<span
-										><strong>Priority 1-on-1 Desk Support for Custom Scan Configuration</strong
-										></span
-									>
+									<span>
+										<strong>Priority 1-on-1 Desk Support for Custom Scan Configuration</strong>
+									</span>
 								</li>
 							</ul>
 						</div>
 
 						<div class="package-card__footer">
-							<a href={resolve('/contact' as '/')} class="btn btn--solid btn--full">
+							<a href={resolveSiteLink('/contact')} class="btn btn--solid btn--full">
 								Get Started With Annual Access →
 							</a>
 						</div>
@@ -1172,7 +1173,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaLabel}
 								</a>
 							</article>

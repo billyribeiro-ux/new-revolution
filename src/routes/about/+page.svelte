@@ -1,5 +1,7 @@
 <!-- src/routes/about/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
@@ -29,7 +31,7 @@
 		badge: string;
 		items: {
 			name: string;
-			href: string;
+			href: SiteHref;
 			audience: string;
 			summary: string;
 		}[];
@@ -245,13 +247,11 @@
 				</blockquote>
 
 				<div class="cta-row">
-					<a href={resolve('/live-trading-rooms/day-trading-room' as '/')} class="btn btn-primary">
+					<a href={resolve('/live-trading-rooms/day-trading-room')} class="btn btn-primary">
 						Explore Our Live Trading Rooms
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
-					<a href={resolve('/mentorship' as '/')} class="btn btn-outline">
-						Apply for 1-on-1 Mentorship
-					</a>
+					<a href={resolve('/mentorship')} class="btn btn-outline"> Apply for 1-on-1 Mentorship </a>
 				</div>
 			</div>
 
@@ -290,9 +290,9 @@
 					<div class="credentials-list__row">
 						<dt>Single-Stock Options Proof</dt>
 						<dd>
-							Shorted <strong
-								>Occidental Petroleum (OXY) on Put Options live for +600% overnight</strong
-							>
+							Shorted <strong>
+								Occidental Petroleum (OXY) on Put Options live for +600% overnight
+							</strong>
 							while Warren Buffett bought millions long.
 						</dd>
 					</div>
@@ -313,7 +313,7 @@
 				</dl>
 
 				<div class="credentials-card__footer">
-					<a href={resolve('/our-mission' as '/')} class="text-link">
+					<a href={resolve('/our-mission')} class="text-link">
 						Read Our Full Anti-Guru Mission Statement
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -395,46 +395,47 @@
 						<h3 class="comparison-block__title">The Predatory "Fake Guru" Model</h3>
 						<ul class="comparison-list">
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Overpriced "Holy Grail" Indicators:</strong
-								> Selling lagging, repainted scripts for exorbitant fees that fail in live volatility.
+									/> Overpriced "Holy Grail" Indicators:
+								</strong> Selling lagging, repainted scripts for exorbitant fees that fail in live volatility.
 							</li>
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Zero Institutional Pedigree:</strong
-								> Self-proclaimed "experts" who have never been trained by an institutional prop trader
-								or called a major macro turn.
+									/> Zero Institutional Pedigree:
+								</strong> Self-proclaimed "experts" who have never been trained by an institutional prop
+								trader or called a major macro turn.
 							</li>
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Profiting Off Losses:</strong
-								> Making millions from subscription churn while members blow up their brokerage accounts.
+									/> Profiting Off Losses:
+								</strong> Making millions from subscription churn while members blow up their brokerage
+								accounts.
 							</li>
 							<li>
-								<strong
-									><XCircleIcon
+								<strong>
+									<XCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--no"
 										aria-hidden="true"
-									/> Ignoring Small Accounts &amp; Working Pros:</strong
-								> Teaching reckless sizing that destroys $500 accounts and impossible schedules for 9-to-5
-								workers.
+									/> Ignoring Small Accounts &amp; Working Pros:
+								</strong> Teaching reckless sizing that destroys $500 accounts and impossible schedules
+								for 9-to-5 workers.
 							</li>
 						</ul>
 					</div>
@@ -444,47 +445,48 @@
 						<h3 class="comparison-block__title">The Revolution Trading Pros Standard</h3>
 						<ul class="comparison-list">
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> Goldman Sachs Mentored Edge:</strong
-								> Direct lineage from Mark "Goldfinger" McGoldrick—built on real institutional order flow
-								and liquidity mechanics.
+									/> Goldman Sachs Mentored Edge:
+								</strong> Direct lineage from Mark "Goldfinger" McGoldrick—built on real institutional
+								order flow and liquidity mechanics.
 							</li>
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> People Over Making Money:</strong
-								> Kept intentionally affordable so your capital stays in your trading account where it
-								belongs.
+									/> People Over Making Money:
+								</strong> Kept intentionally affordable so your capital stays in your trading account
+								where it belongs.
 							</li>
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> Exact Entries, Exits &amp; Stops Ahead of Time:</strong
-								> Every live trade and video watchlist maps out clear trigger levels, targets, and hard
-								stops before price moves.
+									/> Exact Entries, Exits &amp; Stops Ahead of Time:
+								</strong> Every live trade and video watchlist maps out clear trigger levels, targets,
+								and hard stops before price moves.
 							</li>
 							<li>
-								<strong
-									><CheckCircleIcon
+								<strong>
+									<CheckCircleIcon
 										size={18}
 										weight="fill"
 										class="ic-mark ic-mark--yes"
 										aria-hidden="true"
-									/> Application-Only 1-on-1 Mentorship:</strong
-								> You cannot simply buy 1-on-1 coaching; we approve only committed, coachable traders.
+									/> Application-Only 1-on-1 Mentorship:
+								</strong> You cannot simply buy 1-on-1 coaching; we approve only committed, coachable
+								traders.
 							</li>
 						</ul>
 					</div>
@@ -568,7 +570,7 @@
 						exact targeted entries, profit exits, and hard stop-losses you can set and manage around your
 						workday.
 					</p>
-					<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')} class="text-link">
+					<a href={resolve('/live-trading-rooms/swing-trading-room')} class="text-link">
 						Explore the Swing Trading Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -584,7 +586,7 @@
 						setups, navigate cash-account T+1 settlement rules, and enforce ironclad risk management so
 						you compound safely.
 					</p>
-					<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')} class="text-link">
+					<a href={resolve('/live-trading-rooms/small-accounts-room')} class="text-link">
 						Explore the Small Accounts Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -599,7 +601,7 @@
 						moves with <strong>SPX Profit Pulse</strong>. Watch and hear our exact execution on
 						entries, scaling out, and trailing stops in real time.
 					</p>
-					<a href={resolve('/live-trading-rooms/day-trading-room' as '/')} class="text-link">
+					<a href={resolve('/live-trading-rooms/day-trading-room')} class="text-link">
 						Explore the Day Trading Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -615,7 +617,7 @@
 						exact thesis, entry triggers, profit targets, and invalidation stops before the move
 						happens.
 					</p>
-					<a href={resolve('/alert-services/explosive-swings' as '/')} class="text-link">
+					<a href={resolveSiteLink('/alert-services/explosive-swings')} class="text-link">
 						Explore Video Watchlist Alerts
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -654,12 +656,12 @@
 								<article class="ecosystem-item">
 									<span class="meta-label">{item.audience}</span>
 									<h3 class="ecosystem-item__name">
-										<a href={resolve(item.href as '/')}>{item.name}</a>
+										<a href={resolveSiteLink(item.href)}>{item.name}</a>
 									</h3>
 									<p class="ecosystem-item__summary">{item.summary}</p>
-									<a href={resolve(item.href as '/')} class="text-link"
-										>View Details <ArrowRightIcon size={16} weight="bold" aria-hidden="true" /></a
-									>
+									<a href={resolveSiteLink(item.href)} class="text-link">
+										View Details <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
+									</a>
 								</article>
 							{/each}
 						</div>
@@ -711,14 +713,14 @@
 				Wall Street, and puts your success first.
 			</p>
 			<div class="cta-row cta-row--centered">
-				<a href={resolve('/live-trading-rooms/day-trading-room' as '/')} class="btn btn-dark">
+				<a href={resolve('/live-trading-rooms/day-trading-room')} class="btn btn-dark">
 					Join Our Live Trading Rooms
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a href={resolve('/alert-services/explosive-swings' as '/')} class="btn btn-outline-dark">
+				<a href={resolveSiteLink('/alert-services/explosive-swings')} class="btn btn-outline-dark">
 					Explore Video Watchlist Alerts
 				</a>
-				<a href={resolve('/mentorship' as '/')} class="btn btn-outline-dark">
+				<a href={resolve('/mentorship')} class="btn btn-outline-dark">
 					Apply for 1-on-1 Mentorship
 				</a>
 			</div>

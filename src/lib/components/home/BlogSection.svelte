@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import { revealOnScroll } from '#lib/attachments/reveal.ts';
@@ -27,7 +28,7 @@
 				</p>
 			</div>
 			<a
-				href={resolve('/blogs' as '/')}
+				href={resolve('/blogs')}
 				class="btn btn-outline-dark"
 				onclick={(e) => onPreviewNavigate?.('/blogs', 'blog', e)}
 			>
@@ -110,7 +111,7 @@
 						<p>{article.excerpt}</p>
 						<a
 							class="text-link dark"
-							href={resolve(article.href as '/')}
+							href={resolveSiteLink(article.href)}
 							onclick={(e) => onPreviewNavigate?.(article.href, 'blog', e)}
 						>
 							<span>Read Full Article</span>

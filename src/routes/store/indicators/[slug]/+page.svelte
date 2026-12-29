@@ -1,5 +1,7 @@
 <!-- src/routes/store/indicators/[slug]/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
@@ -41,7 +43,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	/* ===========================================================================
@@ -276,7 +278,7 @@
 					<li aria-hidden="true">
 						<CaretRightIcon size={12} weight="bold" />
 					</li>
-					<li><a href={resolve('/store/indicators' as '/')}>Store: Indicators</a></li>
+					<li><a href={resolve('/store/indicators')}>Store: Indicators</a></li>
 					<li aria-hidden="true">
 						<CaretRightIcon size={12} weight="bold" />
 					</li>
@@ -284,7 +286,7 @@
 				</ol>
 				<p class="breadcrumb-bar__member">
 					<span>Already a Member?</span>
-					<a href={resolve('/login' as '/')}>Sign In Here →</a>
+					<a href={resolveSiteLink('/login')}>Sign In Here →</a>
 				</p>
 			</div>
 		</nav>
@@ -323,17 +325,17 @@
 					<p class="lead-copy">
 						<strong>{indicatorConfig.systemName}</strong> is the single greatest trade-timing
 						breakthrough we have ever released—because it combines
-						<strong
-							>three institutional compression and order-flow signals into one 100% non-repainting
-							indicator</strong
-						>.
+						<strong>
+							three institutional compression and order-flow signals into one 100% non-repainting
+							indicator
+						</strong>.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know the pain of getting chopped up by volatile, "go-nowhere" price action and fake
-							repainted arrows, because I stood on the losing end myself in the past.</strong
-						>
+						<strong>
+							I know the pain of getting chopped up by volatile, "go-nowhere" price action and fake
+							repainted arrows, because I stood on the losing end myself in the past.
+						</strong>
 						Once I stopped chasing late retail breakouts and was mentored directly by former Wall Street
 						Goldman Sachs proprietary trading legend
 						<strong>Mark "Goldfinger" McGoldrick</strong>—who called me
@@ -389,8 +391,10 @@
 								type="button"
 								role="tab"
 								aria-selected={activePreviewTab === 'three-levels'}
-								class="preview-tab"
-								class:preview-tab--active={activePreviewTab === 'three-levels'}
+								class={[
+									'preview-tab',
+									{ 'preview-tab--active': activePreviewTab === 'three-levels' }
+								]}
 								onclick={() => (activePreviewTab = 'three-levels')}
 							>
 								1. 3 Power Levels
@@ -399,8 +403,10 @@
 								type="button"
 								role="tab"
 								aria-selected={activePreviewTab === 'early-in-out'}
-								class="preview-tab"
-								class:preview-tab--active={activePreviewTab === 'early-in-out'}
+								class={[
+									'preview-tab',
+									{ 'preview-tab--active': activePreviewTab === 'early-in-out' }
+								]}
 								onclick={() => (activePreviewTab = 'early-in-out')}
 							>
 								2. Early In/Out
@@ -409,8 +415,10 @@
 								type="button"
 								role="tab"
 								aria-selected={activePreviewTab === 'stats-engine'}
-								class="preview-tab"
-								class:preview-tab--active={activePreviewTab === 'stats-engine'}
+								class={[
+									'preview-tab',
+									{ 'preview-tab--active': activePreviewTab === 'stats-engine' }
+								]}
 								onclick={() => (activePreviewTab = 'stats-engine')}
 							>
 								3. Stats Tool
@@ -534,8 +542,10 @@
 										font-size="18"
 										font-weight="900"
 										text-anchor="middle"
-										fill="#000000">+4.9R</text
+										fill="#000000"
 									>
+										+4.9R
+									</text>
 									<text
 										x="98"
 										y="108"
@@ -564,8 +574,10 @@
 										font-size="18"
 										font-weight="900"
 										text-anchor="middle"
-										fill="#000000">8.2 BARS</text
+										fill="#000000"
 									>
+										8.2 BARS
+									</text>
 									<text
 										x="282"
 										y="108"
@@ -630,7 +642,7 @@
 
 				<div class="components-grid">
 					{#each systemComponents as comp (comp.id)}
-						<article id={comp.id} class="comp-card" class:comp-card--bonus={comp.isBonus}>
+						<article id={comp.id} class={['comp-card', { 'comp-card--bonus': comp.isBonus }]}>
 							<div>
 								<div class="comp-card__top">
 									<span class="meta-label">{comp.badge}</span>
@@ -723,31 +735,31 @@
 							<ul class="enrollment-checklist">
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>The Move Prior to The Move™ Core Indicator</strong> (Low, High &amp; Ultra
-										Compression Levels)</span
-									>
+									<span>
+										<strong>The Move Prior to The Move™ Core Indicator</strong> (Low, High &amp; Ultra
+										Compression Levels)
+									</span>
 								</li>
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>Calibrated Buy/Sell Signals &amp; Hard Stops</strong> (With automatic trend
-										filtering)</span
-									>
+									<span>
+										<strong>Calibrated Buy/Sell Signals &amp; Hard Stops</strong> (With automatic trend
+										filtering)
+									</span>
 								</li>
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>MP_EarlyInNOut™ Pro Leading Indicator</strong> (Early accumulation &amp;
-										climax exit alerts)</span
-									>
+									<span>
+										<strong>MP_EarlyInNOut™ Pro Leading Indicator</strong> (Early accumulation &amp; climax
+										exit alerts)
+									</span>
 								</li>
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>On-Chart Historical Stats Engine</strong> (Average gain, duration &amp; long/short
-										ratios)</span
-									>
+									<span>
+										<strong>On-Chart Historical Stats Engine</strong> (Average gain, duration &amp; long/short
+										ratios)
+									</span>
 								</li>
 							</ul>
 						</div>
@@ -759,37 +771,37 @@
 							<ul class="enrollment-checklist">
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>Recorded System Strategy Class</strong> (Complete Goldman Sachs-mentored
-										execution rules)</span
-									>
+									<span>
+										<strong>Recorded System Strategy Class</strong> (Complete Goldman Sachs-mentored execution
+										rules)
+									</span>
 								</li>
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>5 Recorded Live-Trading Days</strong> (Watch real-time execution across stocks
-										&amp; options)</span
-									>
+									<span>
+										<strong>5 Recorded Live-Trading Days</strong> (Watch real-time execution across stocks
+										&amp; options)
+									</span>
 								</li>
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>Special Bonus: Precision Entries Masterclass</strong> (Options Greeks &amp;
-										sniper triggers)</span
-									>
+									<span>
+										<strong>Special Bonus: Precision Entries Masterclass</strong> (Options Greeks &amp;
+										sniper triggers)
+									</span>
 								</li>
 								<li>
 									<span class="check-icon" aria-hidden="true">✓</span>
-									<span
-										><strong>Quick-Start Installation Video &amp; Mobile Setup Guide</strong></span
-									>
+									<span>
+										<strong>Quick-Start Installation Video &amp; Mobile Setup Guide</strong>
+									</span>
 								</li>
 							</ul>
 						</div>
 					</div>
 
 					<div class="enrollment-box__cta-bar">
-						<a href={resolve('/contact' as '/')} class="btn btn--solid btn--large">
+						<a href={resolveSiteLink('/contact')} class="btn btn--solid btn--large">
 							Sign Up Now &amp; Unlock Instant Access →
 						</a>
 						<p class="enrollment-box__support">
@@ -844,9 +856,9 @@
 								called the
 								<strong>2020 COVID Crash Top and Bottom</strong>, called the
 								<strong>2022 Bull Market Top and Bear Bottom</strong>, and shorted
-								<strong
-									>Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain</strong
-								>
+								<strong>
+									Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain
+								</strong>
 								while Warren Buffett bought millions long.
 							</p>
 						</div>
@@ -912,7 +924,7 @@
 						If you would like to speak with our team about how this indicator system fits your
 						platform or account size, call <strong>{indicatorConfig.supportPhone}</strong>, email
 						<a href={`mailto:${indicatorConfig.supportEmail}`}>{indicatorConfig.supportEmail}</a>,
-						or <a href={resolve('/contact' as '/')}>contact us online</a>.
+						or <a href={resolveSiteLink('/contact')}>contact us online</a>.
 					</p>
 				</div>
 			</div>
@@ -943,7 +955,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaLabel}
 								</a>
 							</article>

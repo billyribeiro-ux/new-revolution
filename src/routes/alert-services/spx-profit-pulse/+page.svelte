@@ -1,5 +1,6 @@
 <!-- src/routes/alert-services/spx-profit-pulse/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import { JsonLd } from 'svelte-meta-tags';
@@ -382,17 +383,17 @@
 						found what you have been searching for—not a chaotic Discord group spamming 30 impulsive
 						0DTE lottery tickets with zero stop-losses, and not fake repainted "holy grail" arrows,
 						but
-						<strong
-							>pre-planned institutional S&amp;P 500 index options execution with exact entries,
-							tiered profit exits, and hard invalidation stops</strong
-						>.
+						<strong>
+							pre-planned institutional S&amp;P 500 index options execution with exact entries,
+							tiered profit exits, and hard invalidation stops
+						</strong>.
 					</p>
 
 					<p class="body-copy">
-						<strong
-							>I know how fast an undisciplined trader can blow up trading index options, because I
-							stood on the losing end myself in the past.</strong
-						>
+						<strong>
+							I know how fast an undisciplined trader can blow up trading index options, because I
+							stood on the losing end myself in the past.
+						</strong>
 						Most SPX alert services exist only to churn subscription fees while members get crushed by
 						Theta decay and dealer Gamma traps. That is why I built Revolution Trading Pros around one
 						unbreakable law: <strong>we focus on PEOPLE, not making money.</strong>
@@ -406,9 +407,9 @@
 						exact methodology that allowed us to call the
 						<strong>2020 COVID Top and Bottom</strong>, call the
 						<strong>2022 Bull Market Top and Bear Bottom</strong>, and short
-						<strong
-							>Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain</strong
-						> while Warren Buffett went long millions of dollars.
+						<strong>
+							Occidental Petroleum (OXY) live with Put Options for a 600% overnight gain
+						</strong> while Warren Buffett went long millions of dollars.
 					</p>
 
 					<!-- Upgraded "This Alert Service Is Engineered For:" Box -->
@@ -417,16 +418,16 @@
 						<div class="good-for-grid">
 							<div class="good-for-item">
 								<strong>✓ Full-Time SPX &amp; 0DTE Traders</strong>
-								<span
-									>Real-time dealer gamma walls, opening-bell momentum &amp; afternoon reversals</span
-								>
+								<span>
+									Real-time dealer gamma walls, opening-bell momentum &amp; afternoon reversals
+								</span>
 							</div>
 							<div class="good-for-item">
 								<strong>✓ Busy 9-to-5 Working Professionals</strong>
-								<span
-									>Pre-planned video watchlists &amp; instant mobile alerts—no screen addiction
-									required</span
-								>
+								<span>
+									Pre-planned video watchlists &amp; instant mobile alerts—no screen addiction
+									required
+								</span>
 							</div>
 							<div class="good-for-item">
 								<strong>✓ $500+ Small Account Builders</strong>
@@ -434,10 +435,10 @@
 							</div>
 							<div class="good-for-item">
 								<strong>✓ Tax-Smart US &amp; Canadian Traders</strong>
-								<span
-									>Harness cash settlement, zero early assignment risk &amp; Section 1256 60/40 tax
-									rules</span
-								>
+								<span>
+									Harness cash settlement, zero early assignment risk &amp; Section 1256 60/40 tax
+									rules
+								</span>
 							</div>
 						</div>
 					</div>
@@ -475,8 +476,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeAlertTab === 'zero-dte-momentum'}
-							class="sim-tab"
-							class:sim-tab--active={activeAlertTab === 'zero-dte-momentum'}
+							class={['sim-tab', { 'sim-tab--active': activeAlertTab === 'zero-dte-momentum' }]}
 							onclick={() => (activeAlertTab = 'zero-dte-momentum')}
 						>
 							0DTE Ignition
@@ -485,8 +485,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeAlertTab === 'gamma-wall-reversal'}
-							class="sim-tab"
-							class:sim-tab--active={activeAlertTab === 'gamma-wall-reversal'}
+							class={['sim-tab', { 'sim-tab--active': activeAlertTab === 'gamma-wall-reversal' }]}
 							onclick={() => (activeAlertTab = 'gamma-wall-reversal')}
 						>
 							Gamma Reversal
@@ -495,8 +494,7 @@
 							type="button"
 							role="tab"
 							aria-selected={activeAlertTab === 'defined-risk-spread'}
-							class="sim-tab"
-							class:sim-tab--active={activeAlertTab === 'defined-risk-spread'}
+							class={['sim-tab', { 'sim-tab--active': activeAlertTab === 'defined-risk-spread' }]}
 							onclick={() => (activeAlertTab = 'defined-risk-spread')}
 						>
 							Vertical Spread
@@ -646,7 +644,7 @@
 
 				<div class="packages-grid">
 					{#each cadencePackages as pkg (pkg.id)}
-						<article class="package-card" class:package-card--featured={pkg.featured}>
+						<article class={['package-card', { 'package-card--featured': pkg.featured }]}>
 							<div>
 								{#if pkg.badgeText}
 									<div class="package-card__ribbon">{pkg.badgeText}</div>
@@ -673,10 +671,11 @@
 
 							<div class="package-card__footer">
 								<a
-									href={resolve('/contact' as '/')}
-									class="btn btn--full"
-									class:btn--solid={pkg.featured}
-									class:btn--outline={!pkg.featured}
+									href={resolveSiteLink('/contact')}
+									class={[
+										'btn btn--full',
+										{ 'btn--solid': pkg.featured, 'btn--outline': !pkg.featured }
+									]}
 								>
 									{pkg.ctaLabel}
 								</a>
@@ -807,8 +806,9 @@
 					<h3 class="support-banner__title">Have Questions Before Joining SPX Profit Pulse?</h3>
 					<p class="support-banner__copy">
 						Speak directly with our team at <strong>+1 (203) 721-0940</strong>, email
-						<a href="mailto:support@revolutiontradingpros.com">support@revolutiontradingpros.com</a
-						>, or <a href={resolve('/contact' as '/')}>send us a message online</a>.
+						<a href="mailto:support@revolutiontradingpros.com">
+							support@revolutiontradingpros.com
+						</a>, or <a href={resolveSiteLink('/contact')}>send us a message online</a>.
 					</p>
 				</div>
 			</div>
@@ -839,7 +839,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaLabel}
 								</a>
 							</article>

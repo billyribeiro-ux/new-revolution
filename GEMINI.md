@@ -1,9 +1,9 @@
 ## Project Configuration
 
-- **Language**: TypeScript (`6.0.3`, Node `>=24.0.0` / `v26.13.0` LTS)
-- **Package Manager**: `pnpm` ONLY (`pnpm@12.16.1` enforced via `.npmrc` `engine-strict=true` and `package.json#engines`; `npm`, `yarn`, and `bun` are strictly blocked)
-- **Add-ons**: prettier, eslint, vitest, playwright, enhanced-img, sveltekit-adapter, drizzle, better-auth, mdsvex, ai-tools, experimental
-- **Key Dependencies**: `svelte@^5.57.3`, `@sveltejs/kit@^3.1.0`, `vite@^8.3.5`, `@threlte/core@^8.6.1`, `@threlte/extras@^9.22.4`, `three@^0.186.1`, `@types/node@^26.6.6`, `gsap@^3.15.0`, `phosphor-svelte@^3.1.1`, `svelte-meta-tags@^5.0.3`, `drizzle-orm@^0.45.4`, `better-auth@^1.7.14`
+- **Language**: TypeScript 7.1.2 (`@typescript/native`), Node.js 26.15.1 LTS
+- **Package Manager**: `pnpm@12.31.0` only
+- **Dependencies**: See `package.json`, `pnpm-lock.yaml` and [the release evidence](DEPENDENCY_AUDIT.md).
+- **Type checking**: `pnpm run check` uses Svelte's TypeScript 7 content mapper. The `typescript` alias provides Microsoft's TypeScript 6 API for ESLint.
 
 ---
 

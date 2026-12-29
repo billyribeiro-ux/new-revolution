@@ -1,3 +1,5 @@
+import type { SiteHref } from './routes.ts';
+
 export type NavIconKey =
 	| 'broadcast'
 	| 'bell'
@@ -21,7 +23,7 @@ export type NavIconKey =
 
 export interface SubMenuItem {
 	label: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 	description?: string;
 	icon?: NavIconKey;
@@ -30,7 +32,7 @@ export interface SubMenuItem {
 export interface NavItem {
 	id: string;
 	label: string;
-	href?: string;
+	href?: SiteHref;
 	previewTarget?: string;
 	icon?: NavIconKey;
 	children?: SubMenuItem[];
@@ -315,7 +317,7 @@ export interface TraderPersona {
 	title: string;
 	description: string;
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 }
 
@@ -379,7 +381,7 @@ export interface MembershipTier {
 	featured: boolean;
 	bullets: readonly MembershipChecklistItem[];
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 }
 
@@ -512,7 +514,7 @@ export interface StoreToolCard {
 	description: string;
 	bullets: readonly string[];
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 }
 
@@ -620,7 +622,7 @@ export interface BlogArticle {
 	meta: string;
 	title: string;
 	excerpt: string;
-	href: string;
+	href: SiteHref;
 }
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
@@ -702,12 +704,12 @@ export interface ClosingContent {
 	description: string;
 	primaryCta: {
 		label: string;
-		href: string;
+		href: SiteHref;
 		previewTarget: string;
 	};
 	secondaryCta: {
 		label: string;
-		href: string;
+		href: SiteHref;
 		previewTarget: string;
 	};
 }
@@ -736,7 +738,7 @@ export interface FooterColumn {
 	ariaLabel: string;
 	links: readonly {
 		label: string;
-		href: string;
+		href: SiteHref;
 		previewTarget: string;
 	}[];
 }

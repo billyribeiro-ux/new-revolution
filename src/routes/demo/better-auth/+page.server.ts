@@ -1,20 +1,9 @@
+import { resolve } from '$app/paths';
 import { redirect } from '@sveltejs/kit';
-import type { Actions } from './$types';
 import type { PageServerLoad } from './$types';
-import { auth } from '#lib/server/auth.ts';
 
-export const load: PageServerLoad = (event) => {
-	if (!event.locals.user) {
-		return redirect(302, '/demo/better-auth/login');
-	}
-	return { user: event.locals.user };
-};
-
-export const actions: Actions = {
-	signOut: async (event) => {
-		await auth.api.signOut({
-			headers: event.request.headers
-		});
-		return redirect(302, '/demo/better-auth/login');
-	}
+export const load: PageServerLoad = ({ locals }) => {
+	if (!locals.user) redirect(302, resolve('/demo/better-auth/login'));
+	const { id, name } = locals.user;
+	return { user: { id, name } };
 };

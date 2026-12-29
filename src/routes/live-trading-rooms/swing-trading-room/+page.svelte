@@ -1,5 +1,6 @@
 <!-- src/routes/live-trading-rooms/swing-trading-room/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
@@ -232,10 +233,10 @@
 				</p>
 
 				<p class="body-copy">
-					<strong
-						>I know what it feels like to be on the losing end of the market, because I stood there
-						myself in the past.</strong
-					>
+					<strong>
+						I know what it feels like to be on the losing end of the market, because I stood there
+						myself in the past.
+					</strong>
 					I know the frustration of working hard at your job, buying an overpriced course from an internet
 					guru, and watching your swing trades get chopped to pieces because nobody taught you institutional
 					accumulation, options time-decay control, or hard stop-losses. That is why we built this room
@@ -344,9 +345,9 @@
 
 					<div class="blueprint-item">
 						<div class="blueprint-item__top">
-							<span class="blueprint-item__code"
-								>04 // Hard Stop-Loss &amp; Tiered Profit Targets</span
-							>
+							<span class="blueprint-item__code">
+								04 // Hard Stop-Loss &amp; Tiered Profit Targets
+							</span>
 							<span class="blueprint-item__pill">3R–5R Asymmetry</span>
 						</div>
 						<p>
@@ -359,7 +360,7 @@
 				<div class="swing-blueprint__footer">
 					<p class="swing-blueprint__note">
 						Only want the video watchlist &amp; alerts without the full room? See
-						<a href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings →</a>
+						<a href={resolveSiteLink('/alert-services/explosive-swings')}>Explosive Swings →</a>
 					</p>
 				</div>
 			</aside>
@@ -399,9 +400,9 @@
 							<ul class="check-list">
 								{#each step.deliverables as deliverable (deliverable)}
 									<li>
-										<span class="deliverable-check" aria-hidden="true"
-											><CheckCircleIcon size={18} weight="fill" /></span
-										>
+										<span class="deliverable-check" aria-hidden="true">
+											<CheckCircleIcon size={18} weight="fill" />
+										</span>
 										<span>{deliverable}</span>
 									</li>
 								{/each}
@@ -547,7 +548,7 @@
 							stops, portfolio rotation workshops, and direct Q&amp;A with our team.
 						</p>
 					</div>
-					<a href={resolve('/contact' as '/')} class="btn btn-dark btn--full">
+					<a href={resolveSiteLink('/contact')} class="btn btn-dark btn--full">
 						Enroll in the Swing Trading Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -562,13 +563,13 @@
 						<h3 class="route-card__title">Explosive Swings (Alert Service)</h3>
 						<p class="route-card__copy">
 							Prefer an ultra-affordable alert-only membership without full room sessions?
-							<a href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings</a>
+							<a href={resolveSiteLink('/alert-services/explosive-swings')}>Explosive Swings</a>
 							sends you our detailed video watchlists and trade alerts complete with exact targeted entries,
 							profit exits, and stop-loss levels.
 						</p>
 					</div>
 					<a
-						href={resolve('/alert-services/explosive-swings' as '/')}
+						href={resolveSiteLink('/alert-services/explosive-swings')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore Explosive Swings Alerts
@@ -585,15 +586,13 @@
 						<h3 class="route-card__title">Small Accounts Room ($500+ Capital)</h3>
 						<p class="route-card__copy">
 							Growing an account starting as low as <strong>$500</strong>? Our dedicated
-							<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-								>Small Accounts Room</a
-							>
+							<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a>
 							teaches strict small-account risk management, affordable options and stock selection, and
 							safe capital compounding.
 						</p>
 					</div>
 					<a
-						href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
+						href={resolve('/live-trading-rooms/small-accounts-room')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore Small Accounts Room
@@ -643,17 +642,14 @@
 				financial future. Step into a Swing Trading Room that puts people over profits.
 			</p>
 			<div class="cta-row cta-row--centered">
-				<a href={resolve('/contact' as '/')} class="btn btn-dark">
+				<a href={resolveSiteLink('/contact')} class="btn btn-dark">
 					Join the Swing Trading Room
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a href={resolve('/alert-services/explosive-swings' as '/')} class="btn btn-outline-dark">
+				<a href={resolveSiteLink('/alert-services/explosive-swings')} class="btn btn-outline-dark">
 					Explore Explosive Swings Alerts
 				</a>
-				<a
-					href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/live-trading-rooms/small-accounts-room')} class="btn btn-outline-dark">
 					Small Accounts Room ($500+)
 				</a>
 			</div>

@@ -3,3 +3,25 @@ allowBuilds:
   esbuild: true
 overrides:
   drizzle-kit>@esbuild-kit/esm-loader: '-'
+  # node-pre-gyp's tar 7 range excludes the security fixes in tar 8.
+  '@mapbox/node-pre-gyp>tar': '8.2.3'
+# Only exempt the exact Dec 28–29 releases in this upgrade from pnpm's 24h delay.
+minimumReleaseAgeExclude:
+  - '@isaacs/nonrecursive-glob-match@1.1.14'
+  - '@threlte/extras@9.25.2'
+  - '@typescript-eslint/eslint-plugin@8.79.0'
+  - '@typescript-eslint/parser@8.79.0'
+  - '@typescript-eslint/project-service@8.79.0'
+  - '@typescript-eslint/scope-manager@8.79.0'
+  - '@typescript-eslint/tsconfig-utils@8.79.0'
+  - '@typescript-eslint/type-utils@8.79.0'
+  - '@typescript-eslint/types@8.79.0'
+  - '@typescript-eslint/typescript-estree@8.79.0'
+  - '@typescript-eslint/utils@8.79.0'
+  - '@typescript-eslint/visitor-keys@8.79.0'
+  - 'https-proxy-agent@7.0.7'
+  - 'magic-string@1.5.4'
+  - 'minimatch@11.0.30'
+  - 'ts-api-utils@2.5.1'
+  - 'tsx@4.23.18'
+  - 'typescript-eslint@8.79.0'

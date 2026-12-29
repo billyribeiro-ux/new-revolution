@@ -1,5 +1,6 @@
 <!-- src/routes/live-trading-rooms/day-trading-room/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
@@ -228,17 +229,17 @@
 					When you log into our <strong>Live Day Trading Room</strong>, you immediately know you
 					finally found what you have been searching for—not a chaotic text chat shouting out
 					hindsight tickers, and not a fake guru peddling repainted "holy grail" indicators, but
-					<strong
-						>real-time institutional execution with live voice, live screen sharing, and 100%
-						transparency</strong
-					>.
+					<strong>
+						real-time institutional execution with live voice, live screen sharing, and 100%
+						transparency
+					</strong>.
 				</p>
 
 				<p class="body-copy">
-					<strong
-						>I know how painful it is to sit on the losing end of day trading, because I stood there
-						myself in the past.</strong
-					>
+					<strong>
+						I know how painful it is to sit on the losing end of day trading, because I stood there
+						myself in the past.
+					</strong>
 					I watched how typical chatrooms operate: moderators front-running illiquid penny stocks so members
 					become their exit liquidity, or posting winning screenshots after the close without ever mentioning
 					a stop-loss. That is why I built Revolution Trading Pros around one unbreakable rule:
@@ -358,9 +359,7 @@
 				<div class="execution-ticket__footer">
 					<p class="execution-ticket__note">
 						Starting with a $500 account? See our dedicated
-						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-							>Small Accounts Room →</a
-						>
+						<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room →</a>
 					</p>
 				</div>
 			</aside>
@@ -399,9 +398,9 @@
 							<ul class="check-list">
 								{#each block.deliverables as item (item)}
 									<li>
-										<span class="deliverable-check" aria-hidden="true"
-											><CheckCircleIcon size={18} weight="fill" /></span
-										>
+										<span class="deliverable-check" aria-hidden="true">
+											<CheckCircleIcon size={18} weight="fill" />
+										</span>
 										<span>{item}</span>
 									</li>
 								{/each}
@@ -552,7 +551,7 @@
 									screen sharing, and intraday stock, ETF, and options execution.
 								</p>
 							</div>
-							<a href={resolve('/contact' as '/')} class="btn btn-dark btn--full">
+							<a href={resolveSiteLink('/contact')} class="btn btn-dark btn--full">
 								Enroll in the Day Trading Room
 								<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 							</a>
@@ -567,16 +566,14 @@
 								<h3 class="route-card__title">Swing Trading Room &amp; Explosive Swings</h3>
 								<p class="route-card__copy">
 									Can’t watch live screens during market hours? Join our
-									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
-										>Swing Trading Room</a
-									>
+									<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 									or our affordable
-									<a href={resolve('/alert-services/explosive-swings' as '/')}>Explosive Swings</a>
+									<a href={resolveSiteLink('/alert-services/explosive-swings')}>Explosive Swings</a>
 									video watchlist tier for multi-day setups with pre-planned entries, targets, and stops.
 								</p>
 							</div>
 							<a
-								href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
+								href={resolve('/live-trading-rooms/swing-trading-room')}
 								class="btn btn-outline-dark btn--full"
 							>
 								Explore the Swing Trading Room
@@ -594,14 +591,14 @@
 								<p class="route-card__copy">
 									Trading with a smaller balance requires strict contract affordability,
 									cash-account T+1 rotation, and ironclad drawdown rules. Our
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-										>Small Accounts Room</a
-									>
+									<a href={resolve('/live-trading-rooms/small-accounts-room')}>
+										Small Accounts Room
+									</a>
 									is engineered specifically for accounts starting as low as $500.
 								</p>
 							</div>
 							<a
-								href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
+								href={resolve('/live-trading-rooms/small-accounts-room')}
 								class="btn btn-outline-dark btn--full"
 							>
 								Explore the Small Accounts Room
@@ -652,17 +649,14 @@
 				Step onto a transparent live trading floor built to put people over profits.
 			</p>
 			<div class="cta-row cta-row--centered">
-				<a href={resolve('/contact' as '/')} class="btn btn-dark">
+				<a href={resolveSiteLink('/contact')} class="btn btn-dark">
 					Join the Live Day Trading Room
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a
-					href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/live-trading-rooms/small-accounts-room')} class="btn btn-outline-dark">
 					Small Accounts Room ($500+)
 				</a>
-				<a href={resolve('/mentorship' as '/')} class="btn btn-outline-dark">
+				<a href={resolve('/mentorship')} class="btn btn-outline-dark">
 					Apply for 1-on-1 Mentorship
 				</a>
 			</div>

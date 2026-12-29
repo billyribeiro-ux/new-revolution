@@ -34,9 +34,9 @@ pnpm dlx sv add tailwindcss
 
 ## Developing
 
-> **Note:** This project strictly enforces **`pnpm` (`pnpm@12.16.1`)** via `.npmrc` (`engine-strict=true`) and `package.json#engines`. Running `npm`, `yarn`, or `bun` is blocked.
+Use Node.js 26.15.1 LTS (see `.node-version`) and pnpm 12.31.0. Run `pnpm install --frozen-lockfile` to install the verified dependency tree. The [December 2026 audit](DEPENDENCY_AUDIT.md) records release dates, compatibility decisions and checks.
 
-Once you've installed dependencies with `pnpm install`, start the development server:
+Start the development server with the following command.
 
 ```sh
 pnpm run dev
@@ -64,21 +64,3 @@ pnpm run build
 ```
 
 You can preview the production build with `pnpm run preview`.
-
-## Key Dependency Versions
-
-| Package            | Version    |
-| :----------------- | :--------- |
-| `svelte`           | `^5.57.3`  |
-| `@sveltejs/kit`    | `^3.1.0`   |
-| `vite`             | `^8.3.5`   |
-| `typescript`       | `6.0.3`    |
-| `@types/node`      | `^26.6.6`  |
-| `@threlte/core`    | `^8.6.1`   |
-| `@threlte/extras`  | `^9.22.4`  |
-| `three`            | `^0.186.1` |
-| `gsap`             | `^3.15.0`  |
-| `phosphor-svelte`  | `^3.1.1`   |
-| `svelte-meta-tags` | `^5.0.3`   |
-| `drizzle-orm`      | `^0.45.4`  |
-| `better-auth`      | `^1.7.14`  |

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import { revealOnScroll } from '#lib/attachments/reveal.ts';
 	import {
@@ -7,7 +8,8 @@
 		type EbookProfile,
 		type EbookTakeaway
 	} from '#lib/data/homepage.ts';
-	import { submitEbookLead } from '../../../routes/home.remote.ts';
+	import { submitEbookLead } from '#lib/home.remote.ts';
+	import { ebookSchema } from '#lib/ebook.ts';
 
 	interface Props {
 		takeaways?: readonly EbookTakeaway[];
@@ -16,10 +18,13 @@
 
 	let { takeaways = EBOOK_TAKEAWAYS, profiles = EBOOK_PROFILES }: Props = $props();
 
-	let localFormStatus = $state('');
+	const lead = submitEbookLead.preflight(ebookSchema);
+	// Native submissions need SSR even when the form appears on the static homepage.
+	const fallback = resolve('/resources/free-trading-ebook');
+	let submissionFailed = $state(false);
 </script>
 
-<!-- 08 / EBOOK (<h3> for eBook title + SvelteKit 3.1 experimental remote form) -->
+<!-- 08 / EBOOK (<h3> for eBook title + SvelteKit remote form) -->
 <section class="section ebook" id="ebook" aria-labelledby="ebook-title">
 	<div class="container ebook-grid">
 		<div class="reveal" {@attach revealOnScroll}>
@@ -48,20 +53,15 @@
 			class="ebook-form reveal"
 			id="ebookForm"
 			{@attach revealOnScroll}
-			{...submitEbookLead.enhance(async (form) => {
-				localFormStatus = '';
+			{...lead.enhance(async (form) => {
+				submissionFailed = false;
 				try {
-					const ok = await form.submit();
-					if (ok) {
-						localFormStatus =
-							submitEbookLead.result?.message ??
-							'Preview only: the form validates locally, but no email was sent or data collected. Connect email delivery and publish the eBook before launch.';
-					}
+					await form.submit();
 				} catch {
-					localFormStatus =
-						'Preview only: the form validates locally, but no email was sent or data collected. Connect email delivery and publish the eBook before launch.';
+					submissionFailed = true;
 				}
 			})}
+			action={fallback + lead.action}
 		>
 			<div class="form-caption">EARLY ACCESS / DIGITAL EDITION</div>
 			<h3>Where should we send your free eBook?</h3>
@@ -75,9 +75,9 @@
 					minlength="1"
 					maxlength="80"
 					required
-					{...submitEbookLead.fields.firstName.as('text')}
+					{...lead.fields.firstName.as('text')}
 				/>
-				{#each submitEbookLead.fields.firstName.issues() as issue (issue.message)}
+				{#each lead.fields.firstName.issues() as issue (issue.message)}
 					<p class="field-issue">{issue.message}</p>
 				{/each}
 			</div>
@@ -89,27 +89,27 @@
 					placeholder="Enter your best email address"
 					autocomplete="email"
 					required
-					{...submitEbookLead.fields.email.as('email')}
+					{...lead.fields.email.as('email')}
 				/>
-				{#each submitEbookLead.fields.email.issues() as issue (issue.message)}
+				{#each lead.fields.email.issues() as issue (issue.message)}
 					<p class="field-issue">{issue.message}</p>
 				{/each}
 			</div>
 
 			<div class="field">
 				<label for="profile">Which best describes you?</label>
-				<select id="profile" required {...submitEbookLead.fields.profile.as('select')}>
+				<select id="profile" required {...lead.fields.profile.as('select')}>
 					<option value="" selected disabled>Select your trading profile</option>
 					{#each profiles as profileOption (profileOption)}
 						<option value={profileOption}>{profileOption}</option>
 					{/each}
 				</select>
-				{#each submitEbookLead.fields.profile.issues() as issue (issue.message)}
+				{#each lead.fields.profile.issues() as issue (issue.message)}
 					<p class="field-issue">{issue.message}</p>
 				{/each}
 			</div>
 
-			<button class="btn btn-primary" type="submit" disabled={!!submitEbookLead.pending}>
+			<button class="btn btn-primary" type="submit" disabled={!!lead.pending}>
 				<span>Send Me the Free eBook</span>
 				<span class="arrow" aria-hidden="true">
 					<ArrowUpRightIcon size={16} weight="bold" />
@@ -117,14 +117,14 @@
 			</button>
 
 			<p class="privacy">
-				DESIGN PREVIEW: This form does not collect, store, or transmit your information. Connect a
-				consent-aware mailing service and create the eBook before launching.
+				Preview only. This site validates your details on the server without saving them or sending
+				email.
 			</p>
 
-			{#if !submitEbookLead.fields.allIssues()?.length && (localFormStatus || submitEbookLead.result?.message)}
-				<p class="form-status" id="formStatus" role="status" aria-live="polite">
-					{localFormStatus || submitEbookLead.result?.message}
-				</p>
+			{#if submissionFailed}
+				<p class="field-issue" role="alert">We couldn’t validate your details. Please try again.</p>
+			{:else if !lead.pending && !lead.fields.allIssues()?.length && lead.result}
+				<p class="form-status" id="formStatus" role="status">{lead.result.message}</p>
 			{/if}
 		</form>
 	</div>

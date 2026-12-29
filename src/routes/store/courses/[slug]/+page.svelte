@@ -1,5 +1,7 @@
 <!-- src/routes/store/courses/[slug]/+page.svelte -->
 <script lang="ts">
+	import type { SiteHref } from '#lib/data/routes.ts';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import '#lib/styles/inner-page.css';
 	import { resolve } from '$app/paths';
 	import CaretRightIcon from 'phosphor-svelte/lib/CaretRightIcon';
@@ -44,7 +46,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	/* ===========================================================================
@@ -364,7 +366,7 @@
 					<li aria-hidden="true">
 						<CaretRightIcon size={12} weight="bold" />
 					</li>
-					<li><a href={resolve('/store/courses' as '/')}>Trading Courses</a></li>
+					<li><a href={resolve('/store/courses')}>Trading Courses</a></li>
 					<li aria-hidden="true">
 						<CaretRightIcon size={12} weight="bold" />
 					</li>
@@ -581,27 +583,27 @@
 							<ul class="package-checklist">
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#core-indicator"
-										>Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)</a
-									>
+									<a href="#core-indicator">
+										Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#multi-timeframe"
-										>Multi-Timeframe Compression Matrix (Up to 18 Timeframes)</a
-									>
+									<a href="#multi-timeframe">
+										Multi-Timeframe Compression Matrix (Up to 18 Timeframes)
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#stats-engine"
-										>On-Chart Historical Expectancy &amp; Squeeze Stats Engine</a
-									>
+									<a href="#stats-engine">
+										On-Chart Historical Expectancy &amp; Squeeze Stats Engine
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#bonus-early-in-out"
-										><strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator</a
-									>
+									<a href="#bonus-early-in-out">
+										<strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
@@ -611,7 +613,7 @@
 						</div>
 
 						<div class="package-card__footer">
-							<a href={resolve('/contact' as '/')} class="btn btn--outline btn--full">
+							<a href={resolveSiteLink('/contact')} class="btn btn--outline btn--full">
 								Select Indicator Suite Package →
 							</a>
 						</div>
@@ -642,45 +644,45 @@
 							<ul class="package-checklist">
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#accelerator-class"
-										><strong>INCLUDED:</strong> 6-Module Move Prior to The Move™ Accelerator Class</a
-									>
+									<a href="#accelerator-class">
+										<strong>INCLUDED:</strong> 6-Module Move Prior to The Move™ Accelerator Class
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#core-indicator"
-										>Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)</a
-									>
+									<a href="#core-indicator">
+										Move Prior to The Move™ Ultra Indicator (3 Dynamic Filters)
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#multi-timeframe"
-										>Multi-Timeframe Compression Matrix (Up to 18 Timeframes)</a
-									>
+									<a href="#multi-timeframe">
+										Multi-Timeframe Compression Matrix (Up to 18 Timeframes)
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#stats-engine"
-										>On-Chart Historical Expectancy &amp; Squeeze Stats Engine</a
-									>
+									<a href="#stats-engine">
+										On-Chart Historical Expectancy &amp; Squeeze Stats Engine
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<a href="#bonus-early-in-out"
-										><strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator</a
-									>
+									<a href="#bonus-early-in-out">
+										<strong>BONUS:</strong> MP_EarlyInNOut™ Pro Leading Indicator
+									</a>
 								</li>
 								<li>
 									<span class="package-check" aria-hidden="true">✓</span>
-									<span
-										>Written Execution Playbook, Options Greeks Matrix &amp; Install Session</span
-									>
+									<span>
+										Written Execution Playbook, Options Greeks Matrix &amp; Install Session
+									</span>
 								</li>
 							</ul>
 						</div>
 
 						<div class="package-card__footer">
-							<a href={resolve('/contact' as '/')} class="btn btn--solid btn--full">
+							<a href={resolveSiteLink('/contact')} class="btn btn--solid btn--full">
 								Enroll in Complete Indicators + Class Bundle →
 							</a>
 						</div>
@@ -766,14 +768,16 @@
 														font-size="9"
 														font-weight="900"
 														text-anchor="middle"
-														fill="#000000">1. STRUCTURE</text
+														fill="#000000"
 													>
-													<text x="61" y="106" font-size="8" text-anchor="middle" fill="#333333"
-														>Order Flow &amp;</text
-													>
-													<text x="61" y="118" font-size="8" text-anchor="middle" fill="#333333"
-														>Absorption</text
-													>
+														1. STRUCTURE
+													</text>
+													<text x="61" y="106" font-size="8" text-anchor="middle" fill="#333333">
+														Order Flow &amp;
+													</text>
+													<text x="61" y="118" font-size="8" text-anchor="middle" fill="#333333">
+														Absorption
+													</text>
 
 													<rect
 														x="121"
@@ -790,14 +794,16 @@
 														font-size="9"
 														font-weight="900"
 														text-anchor="middle"
-														fill="#000000">2. GREEKS</text
+														fill="#000000"
 													>
-													<text x="170" y="106" font-size="8" text-anchor="middle" fill="#333333"
-														>Delta, Gamma,</text
-													>
-													<text x="170" y="118" font-size="8" text-anchor="middle" fill="#333333"
-														>Theta &amp; Vega</text
-													>
+														2. GREEKS
+													</text>
+													<text x="170" y="106" font-size="8" text-anchor="middle" fill="#333333">
+														Delta, Gamma,
+													</text>
+													<text x="170" y="118" font-size="8" text-anchor="middle" fill="#333333">
+														Theta &amp; Vega
+													</text>
 
 													<rect x="230" y="60" width="98" height="84" fill="#000000" />
 													<text
@@ -806,14 +812,16 @@
 														font-size="9"
 														font-weight="900"
 														text-anchor="middle"
-														fill="#ffffff">3. EXECUTION</text
+														fill="#ffffff"
 													>
-													<text x="279" y="106" font-size="8" text-anchor="middle" fill="#dddddd"
-														>Exact Entry,</text
-													>
-													<text x="279" y="118" font-size="8" text-anchor="middle" fill="#dddddd"
-														>Target &amp; Stop</text
-													>
+														3. EXECUTION
+													</text>
+													<text x="279" y="106" font-size="8" text-anchor="middle" fill="#dddddd">
+														Exact Entry,
+													</text>
+													<text x="279" y="118" font-size="8" text-anchor="middle" fill="#dddddd">
+														Target &amp; Stop
+													</text>
 												</svg>
 											{:else if comp.svgType === 'core-indicator'}
 												<svg viewBox="0 0 340 160" class="comp-svg">
@@ -912,8 +920,10 @@
 														font-size="16"
 														font-weight="900"
 														text-anchor="middle"
-														fill="#000000">79.4%</text
+														fill="#000000"
 													>
+														79.4%
+													</text>
 													<text
 														x="87"
 														y="114"
@@ -942,8 +952,10 @@
 														font-size="16"
 														font-weight="900"
 														text-anchor="middle"
-														fill="#000000">30–45 DTE</text
+														fill="#000000"
 													>
+														30–45 DTE
+													</text>
 													<text
 														x="253"
 														y="114"
@@ -1123,9 +1135,7 @@
 								<a href="#packages" class="btn btn--solid">
 									Enroll in Billy’s Accelerator Class &amp; Indicator Suite ↑
 								</a>
-								<a href={resolve('/about' as '/')} class="btn btn--outline">
-									Read Full Track Record →
-								</a>
+								<a href={resolve('/about')} class="btn btn--outline"> Read Full Track Record → </a>
 							</div>
 						</div>
 					</div>
@@ -1206,7 +1216,7 @@
 						Mark "Goldfinger" McGoldrick called "the future of trading."
 					</p>
 					<div class="cta-row cta-row--centered">
-						<a href={resolve('/contact' as '/')} class="btn btn--solid">
+						<a href={resolveSiteLink('/contact')} class="btn btn--solid">
 							Claim My Spot in the Accelerator Class + Indicator Suite →
 						</a>
 						<a href="#packages" class="btn btn--outline"> Compare Both Package Options ↑ </a>
@@ -1226,7 +1236,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaLabel}
 								</a>
 							</article>

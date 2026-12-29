@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { FOOTER_COLUMNS } from '#lib/data/homepage.ts';
@@ -77,7 +78,7 @@
 						{#each col.links as link (link.label)}
 							<li>
 								<a
-									href={resolve(link.href as '/')}
+									href={resolveSiteLink(link.href)}
 									onclick={(e) => handleClick(link.href, link.previewTarget, e)}
 								>
 									{link.label}
@@ -121,7 +122,7 @@
 					{#each bottomLinks as link (link.href)}
 						<li>
 							<a
-								href={resolve(link.href as '/')}
+								href={resolveSiteLink(link.href)}
 								onclick={(e) => handleClick(link.href, 'footer', e)}
 							>
 								<link.icon size={14} weight="bold" aria-hidden="true" />

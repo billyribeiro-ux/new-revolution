@@ -386,9 +386,7 @@
 				<div class="swing-blueprint__footer">
 					<p class="swing-blueprint__note">
 						Only want the video watchlist &amp; alerts without the full room? See
-						<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
-							Sunday Alpha Protocol →
-						</a>
+						<a href={resolve('/alert-services/sunday-alpha-protocol')}>Sunday Alpha Protocol →</a>
 					</p>
 				</div>
 			</aside>
@@ -614,15 +612,13 @@
 						<h3 class="route-card__title">Sunday Alpha Protocol (Alert Service)</h3>
 						<p class="route-card__copy">
 							Prefer an ultra-affordable alert-only membership without full room sessions?
-							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
-								Sunday Alpha Protocol
-							</a>
+							<a href={resolve('/alert-services/sunday-alpha-protocol')}>Sunday Alpha Protocol</a>
 							sends you our detailed video watchlists and trade alerts complete with exact targeted
 							entries, profit exits, and stop-loss levels.
 						</p>
 					</div>
 					<a
-						href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
+						href={resolve('/alert-services/sunday-alpha-protocol')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore Sunday Alpha Protocol
@@ -639,15 +635,13 @@
 						<h3 class="route-card__title">Small Accounts Room ($500+ Capital)</h3>
 						<p class="route-card__copy">
 							Growing an account starting as low as <strong>$500</strong>? Our dedicated
-							<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
-								Small Accounts Room
-							</a>
+							<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a>
 							teaches strict small-account risk management, affordable options and stock selection,
 							and safe capital compounding.
 						</p>
 					</div>
 					<a
-						href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
+						href={resolve('/live-trading-rooms/small-accounts-room')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore Small Accounts Room
@@ -708,16 +702,10 @@
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
 				{/if}
-				<a
-					href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/alert-services/sunday-alpha-protocol')} class="btn btn-outline-dark">
 					Explore Sunday Alpha Protocol
 				</a>
-				<a
-					href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/live-trading-rooms/small-accounts-room')} class="btn btn-outline-dark">
 					Small Accounts Room ($500+)
 				</a>
 			</div>

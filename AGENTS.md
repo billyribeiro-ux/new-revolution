@@ -18,10 +18,10 @@ This document is the **Single Source of Truth (SSOT) rulebook** for every AI age
 ## 1. Repository Governance, Branching & Vite+ Command Safety
 
 1. **Sole Branch `main`:** Only `main` is used locally and on `origin`. Never create feature branches unless the owner explicitly instructs you to, never run bare `git stash` in a shared worktree, and check/update [`docs/TEMPORARY.md`](docs/TEMPORARY.md) (`Active Work` / `Recently Finished`) plus [`CHANGELOG.md`](CHANGELOG.md) (`[Unreleased]`).
-2. **`pnpm` Only:** `pnpm@12.30.1` is pinned by `package.json`. `scripts/check-package-manager.mjs` rejects other package managers. Never run `npm`, `npx`, `yarn`, or `bun`. Use `pnpm exec <bin>` for local binaries and `pnpm dlx` only when an external one-off package is explicitly required.
+2. **`pnpm` Only:** `pnpm@12.31.0` is pinned by `package.json`. `scripts/check-package-manager.mjs` rejects other package managers. Never run `npm`, `npx`, `yarn`, or `bun`. Use `pnpm exec <bin>` for local binaries and `pnpm dlx` only when an external one-off package is explicitly required.
 3. **Project Scripts Over Bare `vp` Built-Ins ([`docs/VITE_PLUS_WORKFLOW.md`](docs/VITE_PLUS_WORKFLOW.md)):**
    - Run `pnpm build` so the full build checks hosted database configuration, generates maintenance and brand artifacts, and verifies the packaged server runtime.
-   - Run `pnpm check` (`svelte-kit sync && svelte-check`) for the TypeScript 6.0.3 compiler API and Svelte diagnostics. Run `pnpm check:native` for the TypeScript 7.1.2 native compiler check.
+   - Run `pnpm check` (`svelte-kit sync && svelte-check`) for the TypeScript 6.0.2 compiler API and Svelte diagnostics. Run `pnpm check:native` for the TypeScript 7.1.2 native compiler check.
    - Run `pnpm lint` (`vp fmt --check . && vp lint . && eslint .`) for formatting, native Oxlint rules, the ESLint Vite+ import policy, and the 37 explicit ESLint Svelte rules, including `svelte/no-navigation-without-resolve`.
    - Upgrade `vite-plus`, `svelte`, `@sveltejs/kit`, or either TypeScript compiler only when explicitly requested. Verify the compiler API peer ranges and native CLI support before changing either TypeScript pin.
 

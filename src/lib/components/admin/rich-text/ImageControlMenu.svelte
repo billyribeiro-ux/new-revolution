@@ -177,17 +177,18 @@
 		}
 	}
 
-	$effect(() => {
+	function handleAltEditRequest() {
 		const request = altEditRequest;
 		if (request !== seenAltRequest) {
 			seenAltRequest = request;
 			if (visible && request > 0) untrack(openEditor);
 		}
-	});
+	}
 </script>
 
 <div
 	{@attach visible && positionMenu}
+	{@attach handleAltEditRequest}
 	class={['image-control-menu', { 'is-hidden': !visible }]}
 	role="toolbar"
 	aria-label="Image controls"

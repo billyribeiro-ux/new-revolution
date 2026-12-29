@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import { onMount } from 'svelte';
 	import type { AdminNotification } from '#lib/types/db.js';
 	import {
@@ -362,10 +362,9 @@
 			notifications = notifications.map((item) => (item.id === updated.id ? updated : item));
 			if (wasUnread) notificationCount = Math.max(0, notificationCount - 1);
 			notificationsOpen = false;
-			// targetHref is a runtime app-path string from the DB (e.g. /admin/analytics),
-			// not a statically-known route ID — goto() accepts a plain string directly,
-			// so resolve()'s typed-route overload (which rejects bare string) is not used here.
-			await goto(resolve(notification.targetHref as '/'));
+			const target = notification.targetHref;
+			if (!target.startsWith('/admin/')) throw new Error('Invalid notification destination');
+			await goto(resolveSiteLink(target as SiteHref));
 		} catch (err) {
 			notificationError = refusalMessage(err, 'Unable to open notification.');
 		}

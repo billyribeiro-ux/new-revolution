@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 
 	import Navbar from './Navbar.svelte';
@@ -71,7 +72,7 @@
 				<ul>
 					{#each links as link (link.href)}
 						<li>
-							<a href={resolve(link.href as '/')}>{cleanPlannedLabel(link.label)} →</a>
+							<a href={resolveSiteLink(link.href)}>{cleanPlannedLabel(link.label)} →</a>
 						</li>
 					{/each}
 					<li><a href={resolve('/resources')}>Public calculators and guides →</a></li>

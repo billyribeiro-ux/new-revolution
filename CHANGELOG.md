@@ -9,6 +9,13 @@ Categories: Added, Changed, Deprecated, Removed, Fixed, Security, Docs.
 
 ## [Unreleased]
 
+### 2026-12-29 — Dependency and Svelte integration
+
+- Integrated the local refresh with the CMS application. Updated pnpm, Postgres.js, Fontsource, Shiki, Threlte Extras, TypeScript ESLint and the transitive lockfile. [Release evidence](DEPENDENCY_AUDIT.md) lists the checked versions.
+- Applied typed paths, reactive attachments and shared validation for the gated eBook preview. Preserved the protected admin login, server-rendered blog, navigation and commerce restrictions.
+- Serialized authenticated Playwright runs to keep temporary CMS posts out of simultaneous sitemap checks.
+- **TEMPORARY (T18)** Updated the scoped tar override to 8.2.3 and refreshed the exact release-age exceptions for December 28–29.
+
 ### 2026-12-25 — Node 26 LTS and dependency refresh
 
 - Updated local Node to 26.15.1, both Vercel function runtimes to 26.x and pnpm to 12.30.1. Refreshed direct dependencies, the Vite+ catalog and the transitive lockfile.

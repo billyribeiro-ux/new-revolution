@@ -1,5 +1,6 @@
 <!-- src/routes/store/scanners/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { resolve } from '$app/paths';
 	import { scrollToSection } from '#lib/utils/scroll.ts';
@@ -35,7 +36,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	interface Props {
@@ -688,7 +689,9 @@
 							<!-- Card Body: Crawlable H3 + Hook + Full Features List (Zero Truncation) -->
 							<div class="scanner-card__body">
 								<h3 class="scanner-card__title" itemprop="name">
-									<a href={resolve(`/store/scanners/${scanner.slug}` as '/')}>{scanner.name}</a>
+									<a href={resolve('/store/scanners/[slug]', { slug: scanner.slug })}>
+										{scanner.name}
+									</a>
 								</h3>
 
 								<p class="scanner-card__hook">
@@ -721,7 +724,7 @@
 							<!-- Card Footer: Crawlable <a href> Links (Fixes Old Page's JS goto() Bug) -->
 							<div class="scanner-card__footer">
 								<a
-									href={resolve(`/store/scanners/${scanner.slug}` as '/')}
+									href={resolve('/store/scanners/[slug]', { slug: scanner.slug })}
 									class="btn btn--solid btn--full"
 									itemprop="url"
 									aria-label={`Learn more about ${scanner.name}`}
@@ -924,9 +927,7 @@
 							<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a>,
 							and use them to curate the setups in
 							<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a> and
-							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
-								Sunday Alpha Protocol
-							</a>.
+							<a href={resolve('/alert-services/sunday-alpha-protocol')}>Sunday Alpha Protocol</a>.
 						</p>
 					</details>
 				</div>
@@ -958,7 +959,7 @@
 									<h3 class="room-cta-card__title">{room.title}</h3>
 									<p class="room-cta-card__desc">{room.description}</p>
 								</div>
-								<a href={resolve(room.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(room.href)} class="btn btn--solid btn--full">
 									{room.ctaLabel}
 								</a>
 							</article>

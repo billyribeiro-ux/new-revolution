@@ -1,3 +1,4 @@
+import type { SiteHref } from '#lib/links.ts';
 /**
  * Static course catalog for /store/courses (module scope: created once, shared by the list page, cards and JSON-LD).
  * `slug` is the detail route segment (`/store/courses/[slug]`); `id` is the stable in-page anchor.
@@ -23,7 +24,7 @@ export interface TradingCourse {
 	hook: string;
 	coreOutcome: string;
 	syllabus: readonly string[];
-	room: { label: string; href: string };
+	room: { label: string; href: SiteHref };
 	/** Rendered as the large lead card when present in the visible list. */
 	featured?: boolean;
 }

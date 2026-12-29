@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { CONCEPT_PREVIEW, openConceptOffer } from '#lib/shared/development-status.ts';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
@@ -74,7 +74,7 @@
 					{:else}
 						<a
 							class={['btn', { 'btn-primary': tier.featured }]}
-							href={resolve(tier.href as '/')}
+							href={resolveSiteLink(tier.href)}
 							onclick={(e) => onPreviewNavigate?.(tier.href, tier.previewTarget, e)}
 						>
 							<span>{tier.ctaLabel}</span>

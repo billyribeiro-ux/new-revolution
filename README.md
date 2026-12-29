@@ -4,7 +4,7 @@ Institutional options, futures, and equities trading education platform, live tr
 
 - **Canonical Production Origin:** `https://www.revolutiontradingpros.com`
 - **Branch Policy:** Sole branch `main` locally and on GitHub (see [`docs/TEMPORARY.md`](docs/TEMPORARY.md)).
-- **Package Manager:** `pnpm` **ONLY** (`pnpm@12.30.1`; `npm`, `npx`, `yarn`, and `bun` are blocked by `scripts/check-package-manager.mjs` and `.npmrc`).
+- **Package Manager:** `pnpm` **ONLY** (`pnpm@12.31.0`; `npm`, `npx`, `yarn`, and `bun` are blocked by `scripts/check-package-manager.mjs` and `.npmrc`).
 
 ---
 
@@ -12,9 +12,9 @@ Institutional options, futures, and equities trading education platform, live tr
 
 | Layer                         | Technology & Version                                                                                 | Notes                                                                                            |
 | :---------------------------- | :--------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
-| **Runtime & Package Manager** | Node.js `26.x` (`.nvmrc`: `26.15.1`), `pnpm@12.30.1`                                                 | Vercel serverless runtime targets `nodejs26.x` (`vite.config.ts`)                                |
+| **Runtime & Package Manager** | Node.js `26.x` (`.nvmrc`: `26.15.1`), `pnpm@12.31.0`                                                 | Vercel serverless runtime targets `nodejs26.x` (`vite.config.ts`)                                |
 | **Framework**                 | `svelte@5.63.0` (forced Runes), `@sveltejs/kit@3.7.0`, `@sveltejs/adapter-vercel@7.0.5`              | `#lib/*` subpath imports (`package.json`), `$app/state`, typed `resolve()`                       |
-| **TypeScript**                | `typescript@6.0.3` compiler API and `@typescript/native` at `7.1.2`                                  | `pnpm check` for Svelte and TypeScript diagnostics. `pnpm check:native` for the native compiler. |
+| **TypeScript**                | `@typescript/typescript6@6.0.2` compiler API and `@typescript/native` at `7.1.2`                     | `pnpm check` for Svelte and TypeScript diagnostics. `pnpm check:native` for the native compiler. |
 | **Unified Toolchain**         | `vite-plus@1.12.0` (Vite `8.4.5`, Vitest `5.1.2`, Oxlint, Oxfmt) and ESLint `10.17.0`                | ESLint enforces 37 explicit Svelte rules and `vite-plus/prefer-vite-plus-imports`                |
 | **Styling & Typography**      | Native CSS `@layer` SSOT (`src/app.css`) + Svelte 5 scoped `<style>`                                 | Self-hosted WOFF2 (`Plus Jakarta Sans`, `Inter`, `Geist Mono`); zero CSS frameworks              |
 | **Database & Auth**           | `drizzle-orm@0.45.4` (`postgres@4.3.0` / `@electric-sql/pglite@0.6.4`), `better-auth@1.7.32`         | Neon Postgres in Production/Preview and local PGlite in development/test                         |

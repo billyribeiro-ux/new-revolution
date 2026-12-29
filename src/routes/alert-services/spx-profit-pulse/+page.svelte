@@ -1,5 +1,6 @@
 <!-- src/routes/alert-services/spx-profit-pulse/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { CONCEPT_PREVIEW, openConceptOffer } from '#lib/shared/development-status.ts';
 	import { resolve } from '$app/paths';
@@ -826,7 +827,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaLabel}
 								</a>
 							</article>

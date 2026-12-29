@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import DevelopmentNotice from './DevelopmentNotice.svelte';
 	import ConceptPurchaseDialog from './ConceptPurchaseDialog.svelte';
@@ -55,6 +56,11 @@
 		);
 	}
 
+	function lockScroll(body: HTMLElement) {
+		body.classList.add('menu-open');
+		return () => body.classList.remove('menu-open');
+	}
+
 	function toggleMobileMenu(event: MouseEvent) {
 		const shell = (event.currentTarget as HTMLElement).closest<HTMLElement>('.nav-shell');
 		const nextOpen = !mobileMenuOpen;
@@ -69,7 +75,6 @@
 		if (!mobileMenuOpen) {
 			openMobileSubmenuId = null;
 		}
-		document.body.classList.toggle('menu-open', mobileMenuOpen);
 		if (mobileMenuOpen && shell) {
 			updateMenuSpace(shell);
 		}
@@ -79,9 +84,6 @@
 		mobileMenuOpen = false;
 		openDropdownId = null;
 		openMobileSubmenuId = null;
-		if (typeof document !== 'undefined') {
-			document.body.classList.remove('menu-open');
-		}
 	}
 
 	function toggleDropdown(id: string) {
@@ -213,11 +215,11 @@
 			rootAttrObserver.disconnect();
 			window.removeEventListener('resize', schedule);
 			document.fonts.removeEventListener('loadingdone', schedule);
-			document.body.classList.remove('menu-open');
 		};
 	}
 </script>
 
+<svelte:body {@attach mobileMenuOpen ? lockScroll : undefined} />
 <svelte:window onkeydown={handleKeydown} onclick={handleWindowClick} />
 
 <DevelopmentNotice />
@@ -234,7 +236,7 @@
 		</div>
 		<div class="announcement-links">
 			<a
-				href={resolve('/mentorship' as '/')}
+				href={resolve('/mentorship')}
 				onclick={(e) => handleLinkClick('/mentorship', 'mentorship', e)}
 			>
 				<StudentIcon size={16} weight="bold" aria-hidden="true" />
@@ -242,10 +244,7 @@
 				<ArrowUpRightIcon size={13} weight="bold" aria-hidden="true" />
 			</a>
 			{#if FREE_EBOOK_AVAILABLE}
-				<a
-					href={resolve('/resources' as '/')}
-					onclick={(e) => handleLinkClick('/resources', 'ebook', e)}
-				>
+				<a href={resolve('/resources')} onclick={(e) => handleLinkClick('/resources', 'ebook', e)}>
 					<BookOpenIcon size={16} weight="bold" aria-hidden="true" />
 					Free Trading eBook
 					<ArrowUpRightIcon size={13} weight="bold" aria-hidden="true" />
@@ -311,7 +310,7 @@
 								<li>
 									<a
 										class="dropdown-link"
-										href={resolve(sub.href as '/')}
+										href={resolveSiteLink(sub.href)}
 										data-desc={sub.description}
 										aria-current={isActive(sub.href) ? 'page' : undefined}
 										onclick={(e) => handleLinkClick(sub.href, sub.previewTarget, e)}
@@ -334,7 +333,7 @@
 					<div class="nav-item">
 						<a
 							class="nav-link"
-							href={resolve(item.href as '/')}
+							href={resolveSiteLink(item.href)}
 							aria-current={isActive(item.href) ? 'page' : undefined}
 							onclick={(e) => handleLinkClick(item.href!, item.previewTarget, e)}
 						>
@@ -413,7 +412,7 @@
 									{const SubIcon = $derived(sub.icon ? NAV_ICONS[sub.icon] : null)}
 									<li>
 										<a
-											href={resolve(sub.href as '/')}
+											href={resolveSiteLink(sub.href)}
 											data-desc={sub.description}
 											aria-current={isActive(sub.href) ? 'page' : undefined}
 											onclick={(e) => handleLinkClick(sub.href, sub.previewTarget, e)}
@@ -432,7 +431,7 @@
 					{:else if item.href}
 						<a
 							class="mobile-nav-link"
-							href={resolve(item.href as '/')}
+							href={resolveSiteLink(item.href)}
 							aria-current={isActive(item.href) ? 'page' : undefined}
 							onclick={(e) => handleLinkClick(item.href!, item.previewTarget, e)}
 						>
@@ -486,10 +485,10 @@
 				{#each MAIN_NAVIGATION as item (item.id)}
 					{#if item.children?.length}
 						{#each item.children as child (child.href)}
-							<li><a href={resolve(child.href as '/')}>{child.label}</a></li>
+							<li><a href={resolveSiteLink(child.href)}>{child.label}</a></li>
 						{/each}
 					{:else if item.href}
-						<li><a href={resolve(item.href as '/')}>{item.label}</a></li>
+						<li><a href={resolveSiteLink(item.href)}>{item.label}</a></li>
 					{/if}
 				{/each}
 				<li><a href={resolve('/login')}>Member Login</a></li>

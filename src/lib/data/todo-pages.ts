@@ -1,3 +1,4 @@
+import type { SiteHref } from '#lib/links.ts';
 import { BRAND } from '#lib/config/brand.ts';
 /**
  * Central registry of every unbuilt destination ("TODO" placeholder page) across the site.
@@ -23,7 +24,7 @@ export interface TodoBreadcrumbItem {
 
 export interface TodoRelatedLink {
 	label: string;
-	href: string;
+	href: SiteHref;
 	description: string;
 }
 

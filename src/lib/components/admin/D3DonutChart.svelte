@@ -16,7 +16,7 @@
 
 	let { data, centerLabel = '', centerValue = '', size = 200 }: Props = $props();
 
-	const uid = Math.random().toString(36).slice(2, 8);
+	const uid = $props.id();
 	const palette = [
 		'#c5a059',
 		'#60a5fa',
@@ -141,14 +141,10 @@
 			.text(centerLabel || 'Total');
 	}
 
+	let first = true;
 	function chart(svgEl: SVGSVGElement) {
-		let first = true;
-		$effect(() => {
-			void data;
-			void size;
-			render(svgEl, first);
-			first = false;
-		});
+		render(svgEl, first);
+		first = false;
 	}
 </script>
 

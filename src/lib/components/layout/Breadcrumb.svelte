@@ -1,14 +1,13 @@
 <!-- src/lib/components/layout/Breadcrumb.svelte -->
 <script lang="ts">
-	import { resolve } from '$app/paths';
-	import type { RouteId } from '$app/types';
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import type { Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
 
 	interface Crumb {
 		label: string;
-		/** Route pathname, resolved with `resolve()` here. Omit on the current page. */
-		href?: RouteId;
+		/** Concrete route pathname. Omit on the current page. */
+		href?: SiteHref;
 	}
 
 	/** `class` lands on the inner content box, so a page can align it with its own container (e.g. the global `container`). */
@@ -25,8 +24,7 @@
 			{#each items as item (item.label)}
 				<li aria-current={item.href ? undefined : 'page'}>
 					{#if item.href}
-						<!-- resolve() overloads are per-route; a RouteId union needs this single, contained cast. -->
-						<a href={resolve(item.href as '/')}>{item.label}</a>
+						<a href={resolveSiteLink(item.href)}>{item.label}</a>
 					{:else}
 						<span>{item.label}</span>
 					{/if}

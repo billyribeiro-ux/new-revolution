@@ -1,3 +1,4 @@
+import type { SiteHref } from '#lib/links.ts';
 /**
  * Static content for /resources. Module scope: created once, not per component instance.
  * Hrefs use `string` because several targets are planned routes (see PLANNED_ROUTE_PATTERN in vite.config.ts).
@@ -5,7 +6,7 @@
 
 export interface ResourceItemLink {
 	label: string;
-	href: string;
+	href: SiteHref;
 	tag: string;
 }
 
@@ -32,7 +33,7 @@ export interface FlagshipUtility {
 	name: string;
 	description: string;
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 }
 
 /* ===========================================================================

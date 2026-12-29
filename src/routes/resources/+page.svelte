@@ -1,5 +1,6 @@
 <!-- src/routes/resources/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { isTodoRoute } from '#lib/data/todo-pages.ts';
 	import HistoricalDisclosure from '#lib/components/shared/HistoricalDisclosure.svelte';
 	import { BRAND } from '#lib/config/brand.ts';
@@ -156,10 +157,10 @@
 									<span class="flagship-utility-card__badge">{util.badge}</span>
 								</div>
 								<strong class="flagship-utility-card__name">
-									<a href={resolve(util.href as '/')}>{util.name}</a>
+									<a href={resolveSiteLink(util.href)}>{util.name}</a>
 								</strong>
 								<p class="flagship-utility-card__desc">{util.description}</p>
-								<a href={resolve(util.href as '/')} class="flagship-utility-card__link">
+								<a href={resolveSiteLink(util.href)} class="flagship-utility-card__link">
 									{util.ctaLabel}
 								</a>
 							</div>
@@ -442,7 +443,7 @@
 												</span>
 											</div>
 										{:else}
-											<a href={resolve(item.href as '/')} class="resource-card__link">
+											<a href={resolveSiteLink(item.href)} class="resource-card__link">
 												<svg
 													class="resource-card__check"
 													fill="currentColor"

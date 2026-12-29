@@ -1,3 +1,4 @@
+import type { SiteHref } from '#lib/links.ts';
 import { BRAND } from '#lib/config/brand.ts';
 import { FREE_EBOOK_AVAILABLE, isNavigationHrefVisible } from './launch-gate.ts';
 
@@ -24,7 +25,7 @@ export type NavIconKey =
 
 export interface SubMenuItem {
 	label: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 	description?: string;
 	icon?: NavIconKey;
@@ -33,7 +34,7 @@ export interface SubMenuItem {
 export interface NavItem {
 	id: string;
 	label: string;
-	href?: string;
+	href?: SiteHref;
 	previewTarget?: string;
 	icon?: NavIconKey;
 	children?: SubMenuItem[];
@@ -424,7 +425,7 @@ export interface TraderPersona {
 	title: string;
 	description: string;
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 }
 
@@ -488,7 +489,7 @@ export interface MembershipTier {
 	featured: boolean;
 	bullets: readonly MembershipChecklistItem[];
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 }
 
@@ -621,7 +622,7 @@ export interface StoreToolCard {
 	description: string;
 	bullets: readonly string[];
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 	previewTarget: string;
 }
 
@@ -767,12 +768,12 @@ export interface ClosingContent {
 	description: string;
 	primaryCta: {
 		label: string;
-		href: string;
+		href: SiteHref;
 		previewTarget: string;
 	};
 	secondaryCta: {
 		label: string;
-		href: string;
+		href: SiteHref;
 		previewTarget: string;
 	};
 }
@@ -801,7 +802,7 @@ export interface FooterColumn {
 	ariaLabel: string;
 	links: readonly {
 		label: string;
-		href: string;
+		href: SiteHref;
 		previewTarget: string;
 	}[];
 }
@@ -952,7 +953,7 @@ const FULL_FOOTER_COLUMNS: readonly FooterColumn[] = [
 				? [
 						{
 							label: 'Free Trading eBook',
-							href: '/resources',
+							href: '/resources' as const,
 							previewTarget: 'ebook'
 						}
 					]

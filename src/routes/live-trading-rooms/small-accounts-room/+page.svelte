@@ -621,18 +621,14 @@
 						<h3 class="route-card__title">Swing Room &amp; Sunday Alpha Protocol</h3>
 						<p class="route-card__copy">
 							Interested in a different schedule? Explore our proposed
-							<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
-								Swing Trading Room
-							</a>
+							<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 							or our ultra-affordable
-							<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
-								Sunday Alpha Protocol
-							</a>
+							<a href={resolve('/alert-services/sunday-alpha-protocol')}>Sunday Alpha Protocol</a>
 							video watchlist alert tier for pre-planned multi-day entries, targets, and stops.
 						</p>
 					</div>
 					<a
-						href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
+						href={resolve('/alert-services/sunday-alpha-protocol')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore Video Watchlist Alerts
@@ -650,14 +646,14 @@
 						<p class="route-card__copy">
 							Already trading with larger capital and want our full-throttle intraday floor? Step
 							into the
-							<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}>Day Trading Room</a>
+							<a href={resolve('/live-trading-rooms/day-trading-room')}>Day Trading Room</a>
 							or
-							<a href={resolve('/alert-services/spx-profit-pulse' as '/')}>SPX Profit Pulse</a>
+							<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a>
 							for real-time voice, live screen sharing, and institutional order flow.
 						</p>
 					</div>
 					<a
-						href={resolve('/live-trading-rooms/day-trading-room' as '/')}
+						href={resolve('/live-trading-rooms/day-trading-room')}
 						class="btn btn-outline-dark btn--full"
 					>
 						Explore the Day Trading Room
@@ -718,10 +714,7 @@
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
 				{/if}
-				<a
-					href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/alert-services/sunday-alpha-protocol')} class="btn btn-outline-dark">
 					Sunday Alpha Protocol Video Watchlist
 				</a>
 				<a href={resolve('/resources/options-calculator')} class="btn btn-outline-dark">

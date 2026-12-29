@@ -384,9 +384,7 @@
 				<div class="execution-ticket__footer">
 					<p class="execution-ticket__note">
 						Starting with a $500 account? See our dedicated
-						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
-							Small Accounts Room →
-						</a>
+						<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room →</a>
 					</p>
 				</div>
 			</aside>
@@ -613,11 +611,9 @@
 								<h3 class="route-card__title">Swing Trading Room &amp; Sunday Alpha Protocol</h3>
 								<p class="route-card__copy">
 									Interested in a different schedule? Explore our proposed
-									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
-										Swing Trading Room
-									</a>
+									<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 									or our affordable
-									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+									<a href={resolve('/alert-services/sunday-alpha-protocol')}>
 										Sunday Alpha Protocol
 									</a>
 									video watchlist tier for multi-day setups with pre-planned entries, targets, and
@@ -625,7 +621,7 @@
 								</p>
 							</div>
 							<a
-								href={resolve('/live-trading-rooms/swing-trading-room' as '/')}
+								href={resolve('/live-trading-rooms/swing-trading-room')}
 								class="btn btn-outline-dark btn--full"
 							>
 								Explore the Swing Trading Room
@@ -643,14 +639,14 @@
 								<p class="route-card__copy">
 									Trading with a smaller balance requires strict contract affordability,
 									cash-account T+1 rotation, and ironclad drawdown rules. Our
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+									<a href={resolve('/live-trading-rooms/small-accounts-room')}>
 										Small Accounts Room
 									</a>
 									is engineered specifically for accounts starting as low as $500.
 								</p>
 							</div>
 							<a
-								href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
+								href={resolve('/live-trading-rooms/small-accounts-room')}
 								class="btn btn-outline-dark btn--full"
 							>
 								Explore the Small Accounts Room
@@ -725,13 +721,10 @@
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
 				{/if}
-				<a
-					href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/live-trading-rooms/small-accounts-room')} class="btn btn-outline-dark">
 					Small Accounts Room ($500+)
 				</a>
-				<a href={resolve('/mentorship' as '/')} class="btn btn-outline-dark">
+				<a href={resolve('/mentorship')} class="btn btn-outline-dark">
 					{CONCEPT_PREVIEW ? 'Explore the Mentorship Concept' : 'Apply for 1-on-1 Mentorship'}
 				</a>
 			</div>

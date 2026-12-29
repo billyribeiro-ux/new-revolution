@@ -214,11 +214,7 @@
 		svgEl = wrap.querySelector<SVGSVGElement>('svg') ?? undefined;
 		tooltipEl = wrap.querySelector<HTMLDivElement>('.heatmap-tooltip') ?? undefined;
 
-		$effect(() => {
-			void data;
-			void weeks;
-			render();
-		});
+		render();
 
 		return () => {
 			svgEl = undefined;

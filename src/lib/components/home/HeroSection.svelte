@@ -69,7 +69,7 @@
 			<div class="hero-ctas">
 				<a
 					class="btn btn-primary"
-					href={resolve('/memberships' as '/')}
+					href={resolve('/memberships')}
 					onclick={(e) => onPreviewNavigate?.('/memberships', 'memberships', e)}
 				>
 					Explore Our Memberships
@@ -79,7 +79,7 @@
 				</a>
 				<a
 					class="btn btn-outline"
-					href={resolve('/about' as '/')}
+					href={resolve('/about')}
 					onclick={(e) => onPreviewNavigate?.('/about', 'track-record', e)}
 				>
 					Meet the Founder
@@ -144,7 +144,7 @@
 			<div class="proof-foot">
 				<a
 					class="text-link acid"
-					href={resolve('/editorial-policy' as '/')}
+					href={resolve('/editorial-policy')}
 					onclick={(e) => onPreviewNavigate?.('/editorial-policy', 'footer', e)}
 				>
 					Read the editorial policy

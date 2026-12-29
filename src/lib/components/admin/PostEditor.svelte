@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import type { ResolvedPathname } from '$app/types';
 	import PostEditorTopBar from './PostEditorTopBar.svelte';
 	import PostEditorMainColumn from './PostEditorMainColumn.svelte';
 	import PostEditorSidebar from './PostEditorSidebar.svelte';
@@ -170,9 +170,9 @@
 			const destUrl = nav.to?.url;
 			if (!destUrl) return;
 			nav.cancel();
-			const targetHref = `${destUrl.pathname}${destUrl.search}${destUrl.hash}`;
+			const targetHref = `${destUrl.pathname}${destUrl.search}${destUrl.hash}` as ResolvedPathname;
 			pendingClientNavigation = () => {
-				void goto(resolve(targetHref as '/'));
+				void goto(targetHref);
 			};
 			confirmLeaveOpen = true;
 		});

@@ -58,20 +58,18 @@
 			.attr('opacity', (_, i) => 0.3 + 0.7 * (data.length > 1 ? i / (data.length - 1) : 1));
 	}
 
+	let first = true;
 	function chart(svgEl: SVGSVGElement) {
-		let first = true;
-		$effect(() => {
-			// Read every input now: values read inside the setTimeout are not
-			// tracked, so later color or size changes were ignored.
-			const inputs = { data: [...data], color, width, height, barRadius };
-			if (first) {
-				first = false;
-				render(svgEl, inputs);
-				return;
-			}
-			const t = setTimeout(() => render(svgEl, inputs), 50);
-			return () => clearTimeout(t);
-		});
+		// Read every input now: values read inside the setTimeout are not
+		// tracked, so later color or size changes were ignored.
+		const inputs = { data: [...data], color, width, height, barRadius };
+		if (first) {
+			first = false;
+			render(svgEl, inputs);
+			return;
+		}
+		const t = setTimeout(() => render(svgEl, inputs), 50);
+		return () => clearTimeout(t);
 	}
 </script>
 

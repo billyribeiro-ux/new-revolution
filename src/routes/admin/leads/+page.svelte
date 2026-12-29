@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import type { ResolvedPathname } from '$app/types';
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import SEO from '#lib/components/SEO.svelte';
 	import KpiCard from '#lib/components/admin/KpiCard.svelte';
@@ -207,13 +207,13 @@
 	// Act on `?lead=` once the list is on screen, and again whenever a link
 	// arrives while the page is already open: a same-route navigation reuses
 	// this component instead of remounting it, so onMount does not run again.
-	$effect(() => {
+	function followLinkedRecord() {
 		const raw = requestedLead;
 		if (raw === null || loading || loadError) return;
 		// Remote queries are awaited outside the effect context, as in onMount.
 		const timer = setTimeout(() => void openLinkedLead(raw), 0);
 		return () => clearTimeout(timer);
-	});
+	}
 
 	/** Remove one consumed query parameter, keeping every other one. */
 	async function dropQueryParam(name: string): Promise<void> {
@@ -221,7 +221,7 @@
 		// `page.url` is read-only in SvelteKit 3: edit a copy.
 		const next = new URL(page.url.href);
 		next.searchParams.delete(name);
-		await goto(resolve(`${next.pathname}${next.search}${next.hash}` as '/'), {
+		await goto(`${next.pathname}${next.search}${next.hash}` as ResolvedPathname, {
 			replace: true,
 			reset: false
 		});
@@ -688,7 +688,7 @@
 
 <SEO title="Leads | Admin" description="Manage captured leads" noindex={true} />
 
-<div class="leads-page">
+<div class="leads-page" {@attach followLinkedRecord}>
 	<header class="leads-page__header">
 		<div>
 			<h1>Leads</h1>

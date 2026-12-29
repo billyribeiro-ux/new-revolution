@@ -1,5 +1,6 @@
 <!-- src/routes/about/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import HistoricalDisclosure from '#lib/components/shared/HistoricalDisclosure.svelte';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { resolve } from '$app/paths';
@@ -32,7 +33,7 @@
 		badge: string;
 		items: {
 			name: string;
-			href: string;
+			href: SiteHref;
 			audience: string;
 			summary: string;
 		}[];
@@ -363,7 +364,7 @@
 				</dl>
 
 				<div class="credentials-card__footer">
-					<a href={resolve('/our-mission' as '/')} class="text-link">
+					<a href={resolve('/our-mission')} class="text-link">
 						Read Our Full Anti-Guru Mission Statement
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -635,7 +636,7 @@
 						plans with exact targeted entries, profit exits, and hard stop-losses you can set and
 						manage around your workday.
 					</p>
-					<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')} class="text-link">
+					<a href={resolve('/live-trading-rooms/swing-trading-room')} class="text-link">
 						Explore the Swing Trading Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -651,7 +652,7 @@
 						liquid setups, navigate cash-account T+1 settlement rules, and enforce ironclad risk
 						management so you compound safely.
 					</p>
-					<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')} class="text-link">
+					<a href={resolve('/live-trading-rooms/small-accounts-room')} class="text-link">
 						Explore the Small Accounts Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -666,7 +667,7 @@
 						moves with <strong>SPX Profit Pulse</strong>. Watch and hear our exact execution on
 						entries, scaling out, and trailing stops in real time.
 					</p>
-					<a href={resolve('/live-trading-rooms/day-trading-room' as '/')} class="text-link">
+					<a href={resolve('/live-trading-rooms/day-trading-room')} class="text-link">
 						Explore the Day Trading Room
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -682,7 +683,7 @@
 						exact thesis, entry triggers, profit targets, and invalidation stops before the move
 						happens.
 					</p>
-					<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')} class="text-link">
+					<a href={resolve('/alert-services/sunday-alpha-protocol')} class="text-link">
 						Explore Video Watchlist Alerts
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -719,7 +720,7 @@
 								<article class="ecosystem-item">
 									<span class="meta-label">{item.audience}</span>
 									<h3 class="ecosystem-item__name">
-										<a href={resolve(item.href as '/')}>{item.name}</a>
+										<a href={resolveSiteLink(item.href)}>{item.name}</a>
 									</h3>
 									{#if item.href === '/resources'}
 										<p class="ecosystem-item__summary">
@@ -739,7 +740,7 @@
 									{:else}
 										<p class="ecosystem-item__summary">{item.summary}</p>
 									{/if}
-									<a href={resolve(item.href as '/')} class="text-link">
+									<a href={resolveSiteLink(item.href)} class="text-link">
 										View Details <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 									</a>
 								</article>

@@ -1,5 +1,6 @@
 <!-- src/routes/our-mission/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { resolve } from '$app/paths';
 	import { CONCEPT_PREVIEW, openConceptOffer } from '#lib/shared/development-status.ts';
@@ -22,7 +23,7 @@
 		proofPoint: string;
 		routes: {
 			label: string;
-			href: string;
+			href: SiteHref;
 		}[];
 	}
 
@@ -40,9 +41,9 @@
 		painPoint: string;
 		solution: string;
 		primaryLinkLabel: string;
-		primaryLinkHref: string;
+		primaryLinkHref: SiteHref;
 		secondaryLinkLabel: string;
-		secondaryLinkHref: string;
+		secondaryLinkHref: SiteHref;
 	}
 
 	const missionPillars: MissionPillar[] = [
@@ -385,7 +386,7 @@
 				</ol>
 
 				<div class="charter-box__footer">
-					<a href={resolve('/about' as '/')} class="text-link">
+					<a href={resolve('/about')} class="text-link">
 						Read the Founder’s Reported Background
 						<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 					</a>
@@ -447,13 +448,13 @@
 					</p>
 					<div class="crisis-card__resolution">
 						<strong>Our Solution:</strong> In our live rooms and our affordable alert-only tiers (<a
-							href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
+							href={resolve('/alert-services/sunday-alpha-protocol')}
 						>
 							Sunday Alpha Protocol
 						</a>
 						&amp;
-						<a href={resolve('/alert-services/spx-profit-pulse' as '/')}>SPX Profit Pulse</a>), we
-						deliver detailed video watchlists with
+						<a href={resolve('/alert-services/spx-profit-pulse')}>SPX Profit Pulse</a>), we deliver
+						detailed video watchlists with
 						<strong>exact targeted entries, profit exits, and hard invalidation stops</strong> ahead
 						of time.
 					</div>
@@ -472,13 +473,9 @@
 					</p>
 					<div class="crisis-card__resolution">
 						<strong>Our Solution:</strong> We built the
-						<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
-							Small Accounts Room
-						</a>
+						<a href={resolve('/live-trading-rooms/small-accounts-room')}>Small Accounts Room</a>
 						specifically for accounts starting as low as <strong>$500</strong>, and the
-						<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
-							Swing Trading Room
-						</a>
+						<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 						for working professionals who need multi-day precision.
 					</div>
 				</article>
@@ -526,7 +523,7 @@
 							<ul class="pillar-link-list">
 								{#each pillar.routes as route (route.href)}
 									<li>
-										<a href={resolve(route.href as '/')} class="text-link">
+										<a href={resolveSiteLink(route.href)} class="text-link">
 											{route.label} <ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 										</a>
 									</li>
@@ -628,12 +625,12 @@
 									<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 								</button>
 							{:else}
-								<a href={resolve(group.primaryLinkHref as '/')} class="btn btn-primary btn--full">
+								<a href={resolveSiteLink(group.primaryLinkHref)} class="btn btn-primary btn--full">
 									{group.primaryLinkLabel}
 									<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 								</a>
 							{/if}
-							<a href={resolve(group.secondaryLinkHref as '/')} class="btn btn-outline btn--full">
+							<a href={resolveSiteLink(group.secondaryLinkHref)} class="btn btn-outline btn--full">
 								{group.secondaryLinkLabel}
 								<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 							</a>

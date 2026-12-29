@@ -4,18 +4,18 @@ This repository uses the project-local **Vite+** toolchain (`vite-plus@1.12.0`).
 
 ---
 
-## 1. Installed Toolchain as of December 25, 2026
+## 1. Installed Toolchain as of December 29, 2026
 
 | Component                     | Version / Config                                                                                               | Role                                                                                                                      |
 | :---------------------------- | :------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
 | **Node.js**                   | `26.x` (`.nvmrc` / `.node-version`: `26.15.1`)                                                                 | Local development, build, and CLI runtime (Vercel functions target `nodejs26.x`)                                          |
-| **`pnpm`**                    | `pnpm@12.30.1`                                                                                                 | Sole package manager (`scripts/check-package-manager.mjs` blocks `npm`, `yarn`, `bun`)                                    |
+| **`pnpm`**                    | `pnpm@12.31.0`                                                                                                 | Sole package manager (`scripts/check-package-manager.mjs` blocks `npm`, `yarn`, `bun`)                                    |
 | **Svelte**                    | `svelte@5.63.0`, `@sveltejs/kit@3.7.0`, `@sveltejs/vite-plugin-svelte@7.4.0`, `@sveltejs/adapter-vercel@7.0.5` | Runes, typed routes, SSR and prerendering, and the Vercel adapter                                                         |
 | **Vite+**                     | `vite-plus@1.12.0` (`pnpm exec vp`)                                                                            | Unified CLI orchestrating Vite, Rolldown, Vitest, Oxlint, and Oxfmt                                                       |
 | **`vite` alias**              | `npm:@voidzero-dev/vite-plus-core@8.4.5000`                                                                    | Mapped via `pnpm-workspace.yaml` `catalog:` (Vite `8.4.5`, Rolldown `1.5.1`)                                              |
 | **Vitest**                    | `vitest@5.1.2` + `@vitest/browser-playwright@5.1.2`                                                            | `server` (Node) + `client` (headless Chromium) test projects (`maxWorkers: 4`)                                            |
-| **TypeScript & Svelte Check** | `typescript@6.0.3`, `@typescript/native` aliased to `npm:typescript@7.1.2`, `svelte-check@4.8.2`               | TypeScript 6 supplies the JavaScript compiler API. `pnpm check:native` uses the native TypeScript 7 compiler.             |
-| **Linting**                   | Oxlint `1.99.0`, ESLint `10.17.0`, `eslint-plugin-svelte@3.24.1`, `typescript-eslint@8.77.0`                   | Vite+ runs native Oxlint rules with `typeCheck: false`. ESLint runs the Vite+ import policy and 37 explicit Svelte rules. |
+| **TypeScript & Svelte Check** | `@typescript/typescript6@6.0.2`, `@typescript/native` aliased to `npm:typescript@7.1.2`, `svelte-check@4.8.2`  | TypeScript 6 supplies the JavaScript compiler API. `pnpm check:native` uses the native TypeScript 7 compiler.             |
+| **Linting**                   | Oxlint `1.99.0`, ESLint `10.17.0`, `eslint-plugin-svelte@3.24.1`, `typescript-eslint@8.79.0`                   | Vite+ runs native Oxlint rules with `typeCheck: false`. ESLint runs the Vite+ import policy and 37 explicit Svelte rules. |
 | **Formatting**                | Oxfmt `0.84.0`                                                                                                 | Configured in the `vite.config.ts` `fmt` block (tabs, single quotes, `printWidth: 100`, Svelte formatting)                |
 
 SvelteKit is configured in [`vite.config.ts`](../vite.config.ts) through `sveltekit({ compilerOptions, adapter, extensions, experimental })`. The `mdsvex@1.2.0` Vite plugin runs before `sveltekit()`. [`package.json`](../package.json), [`pnpm-workspace.yaml`](../pnpm-workspace.yaml), and [`pnpm-lock.yaml`](../pnpm-lock.yaml) define the package versions.
@@ -72,7 +72,7 @@ PLAYWRIGHT_PORT=4273 pnpm exec playwright test
 
 ### Authenticated Playwright Run
 
-The Playwright preview uses `memory://e2e` by default. Seventeen admin and CMS cases require a seeded admin and `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD`. Two concept-preview cases remain skipped while `CONCEPT_PREVIEW` is `false`.
+The Playwright preview uses `memory://e2e` by default. Seventeen admin and CMS cases require a seeded admin and `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD`. When both credentials are set, Playwright uses one worker so that the image flow can remove its temporary published post before the sitemap inventory check. Two concept-preview cases remain skipped while `CONCEPT_PREVIEW` is `false`.
 
 Run these commands in a disposable copy of the project with its own installed dependencies. The seed command and preview both use `.svelte-kit/pglite-blog` relative to that directory when given a `pglite://` URL. The URL suffix does not select a directory.
 
@@ -89,7 +89,7 @@ pnpm db:seed-admin --revoke
 
 ## 4. TypeScript & Editor Recovery
 
-`pnpm check` uses TypeScript 6.0.3, the latest JavaScript compiler API accepted by `typescript-eslint@8.77.0` (`>=4.8.4 <6.1.0`). This is the one expected entry in `pnpm outdated`. Keep the native compiler at the current stable TypeScript release through the `@typescript/native` alias.
+The `typescript` alias supplies [Microsoft's TypeScript 6 compatibility API](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) for `pnpm check` and `typescript-eslint@8.79.0`. See the [registry evidence](../DEPENDENCY_AUDIT.md) for the compiler versions and aliases.
 
 `pnpm check:native` uses Svelte Check’s `--tsgo` mode with TypeScript 7.1.2. [tsconfig.native.json](../tsconfig.native.json) extends the standard configuration and registers `@sveltejs/ts-content-mapper` only for application sources. This keeps the mapper out of Oxlint’s default TypeScript configuration.
 

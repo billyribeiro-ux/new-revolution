@@ -1061,16 +1061,10 @@
 					All Live Trading Rooms
 					<ArrowRightIcon size={16} weight="bold" aria-hidden="true" />
 				</a>
-				<a
-					href={resolve('/live-trading-rooms/small-accounts-room' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/live-trading-rooms/small-accounts-room')} class="btn btn-outline-dark">
 					Small Accounts Room ($500+)
 				</a>
-				<a
-					href={resolve('/alert-services/sunday-alpha-protocol' as '/')}
-					class="btn btn-outline-dark"
-				>
+				<a href={resolve('/alert-services/sunday-alpha-protocol')} class="btn btn-outline-dark">
 					Sunday Alpha Protocol Video Watchlist
 				</a>
 				<a href={resolve('/methodology')} class="btn btn-outline-dark">Our Methodology</a>

@@ -6,6 +6,8 @@ if (!Number.isInteger(previewPort) || previewPort < 1 || previewPort > 65535) {
 }
 
 export default defineConfig({
+	// Signed-in tests publish and remove CMS posts in the same database the sitemap tests read.
+	workers: process.env.E2E_ADMIN_EMAIL && process.env.E2E_ADMIN_PASSWORD ? 1 : undefined,
 	use: { baseURL: `http://localhost:${previewPort}` },
 	webServer: {
 		command: `pnpm run build && pnpm run preview --port ${previewPort}`,

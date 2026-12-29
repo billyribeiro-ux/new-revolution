@@ -1,5 +1,6 @@
 <!-- src/routes/store/courses/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { resolve } from '$app/paths';
 	import { CONCEPT_PREVIEW } from '#lib/shared/development-status.ts';
@@ -35,7 +36,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	const courseDeliverables: LearningDeliverable[] = [
@@ -552,10 +553,10 @@
 							results).
 						</p>
 						<div class="lineage-card__links">
-							<a href={resolve('/about' as '/')} class="btn btn--outline btn--full">
+							<a href={resolve('/about')} class="btn btn--outline btn--full">
 								Read Full Track Record &amp; Story →
 							</a>
-							<a href={resolve('/mentorship' as '/')} class="btn btn--solid btn--full">
+							<a href={resolve('/mentorship')} class="btn btn--solid btn--full">
 								Explore the Mentorship Concept →
 							</a>
 						</div>
@@ -666,7 +667,7 @@
 									paired with <strong>Course 08 (Ironclad Risk Architecture)</strong>. They give you
 									the exact mathematical position-sizing rules, cash-account settlement rotation,
 									and pre-trade checklists we execute daily inside our
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+									<a href={resolve('/live-trading-rooms/small-accounts-room')}>
 										Small Accounts Room
 									</a>.
 								</p>
@@ -682,15 +683,11 @@
 								<p class="faq-item__answer">
 									Our <strong>Courses</strong> give you permanent, on-demand video modules and
 									written playbooks to study at your own pace. Our
-									<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}>
-										Live Trading Rooms
-									</a>
+									<a href={resolve('/live-trading-rooms/day-trading-room')}>Live Trading Rooms</a>
 									and
-									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
-										Alert Services
-									</a>
+									<a href={resolve('/alert-services/sunday-alpha-protocol')}>Alert Services</a>
 									let you execute those playbooks alongside our desk in real time. Our
-									<a href={resolve('/mentorship' as '/')}>1-on-1 Mentorship</a> is an
+									<a href={resolve('/mentorship')}>1-on-1 Mentorship</a> is an
 									application-and-approval-only private coaching partnership for Portfolio Managers,
 									Pro Traders, and Struggling Traders seeking direct personal transformation.
 								</p>
@@ -733,7 +730,7 @@
 									<h3 class="room-cta-card__title">{room.title}</h3>
 									<p class="room-cta-card__desc">{room.description}</p>
 								</div>
-								<a href={resolve(room.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(room.href)} class="btn btn--solid btn--full">
 									{room.ctaLabel}
 								</a>
 							</article>

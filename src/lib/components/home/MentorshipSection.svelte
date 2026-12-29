@@ -51,7 +51,7 @@
 				{/each}
 				<a
 					class="btn btn-primary"
-					href={resolve('/mentorship' as '/')}
+					href={resolve('/mentorship')}
 					onclick={(e) => onPreviewNavigate?.('/mentorship', 'mentorship', e)}
 				>
 					<span>Apply for 1-on-1 Mentorship</span>

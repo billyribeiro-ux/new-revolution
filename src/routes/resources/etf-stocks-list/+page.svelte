@@ -1,5 +1,6 @@
 <!-- src/routes/resources/etf-stocks-list/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { resolve } from '$app/paths';
 	import { JsonLd } from 'svelte-meta-tags';
@@ -157,7 +158,7 @@
 								or earnings blowup risk, making them ideal for our
 								<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 								and
-								<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+								<a href={resolve('/alert-services/sunday-alpha-protocol')}>
 									Sunday Alpha Protocol
 								</a>.
 							</dd>
@@ -558,7 +559,7 @@
 									<h3 class="room-cta-card__title">{card.title}</h3>
 									<p class="room-cta-card__desc">{card.description}</p>
 								</div>
-								<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 									{card.ctaLabel}
 								</a>
 							</article>

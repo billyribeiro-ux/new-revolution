@@ -1,5 +1,6 @@
 <!-- src/lib/components/store/CourseCard.svelte -->
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 	import CaretDownIcon from 'phosphor-svelte/lib/CaretDownIcon';
 	import GraduationCapIcon from 'phosphor-svelte/lib/GraduationCapIcon';
@@ -25,8 +26,7 @@
 
 	// Detail route is typed against the app's route manifest: a wrong slug key fails `pnpm check`.
 	const detailHref = $derived(resolve('/store/courses/[slug]', { slug: course.slug }));
-	// `room.href` includes routes that are not built yet, so it is not a RouteId; the cast is contained here.
-	const roomHref = $derived(resolve(course.room.href as '/'));
+	const roomHref = $derived(resolveSiteLink(course.room.href));
 
 	/** "Module 1: Title" -> { label: 'Module 1', title: 'Title' }; falls back to the whole string. */
 	function splitModule(text: string): { label: string; title: string } {

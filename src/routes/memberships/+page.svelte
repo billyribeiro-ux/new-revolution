@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolveSiteLink } from '#lib/links.ts';
 	import { resolve } from '$app/paths';
 
 	import { JsonLd } from 'svelte-meta-tags';
@@ -29,7 +30,7 @@
 			description:
 				'Individual education focused on your experience, execution process, and risk discipline. Discuss your goals and program availability with the desk.',
 			cadence: 'Application only',
-			href: '/mentorship',
+			href: '/mentorship' as const,
 			format: 'Private mentorship'
 		}
 	];
@@ -59,7 +60,7 @@
 					<h3>{format.title}</h3>
 					<p class="cadence">{format.cadence}</p>
 					<p>{format.description}</p>
-					<a href={resolve(format.href as '/')}>Explore {format.title} →</a>
+					<a href={resolveSiteLink(format.href)}>Explore {format.title} →</a>
 				</article>
 			{/each}
 		</div>

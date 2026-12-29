@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import type { ResolvedPathname } from '$app/types';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -96,13 +97,13 @@
 	// Act on `?contact=` once the list is on screen, and again whenever a link
 	// arrives while the inbox is already open: a same-route navigation reuses
 	// this component instead of remounting it, so onMount does not run again.
-	$effect(() => {
+	function followLinkedRecord() {
 		const raw = requestedContact;
 		if (raw === null || loading || loadError) return;
 		// Remote queries are awaited outside the effect context, as in onMount.
 		const timer = setTimeout(() => void openLinkedContact(raw), 0);
 		return () => clearTimeout(timer);
-	});
+	}
 
 	/** Remove one consumed query parameter, keeping every other one. */
 	async function dropQueryParam(name: string): Promise<void> {
@@ -110,7 +111,7 @@
 		// `page.url` is read-only in SvelteKit 3: edit a copy.
 		const next = new URL(page.url.href);
 		next.searchParams.delete(name);
-		await goto(resolve(`${next.pathname}${next.search}${next.hash}` as '/'), {
+		await goto(`${next.pathname}${next.search}${next.hash}` as ResolvedPathname, {
 			replace: true,
 			reset: false
 		});
@@ -299,7 +300,7 @@
 
 <SEO title="Inbox | Admin" description="Contact form submissions" noindex={true} />
 
-<div class="inbox-page">
+<div class="inbox-page" {@attach followLinkedRecord}>
 	<header class="inbox-page__header">
 		<div>
 			<h1>Inbox</h1>

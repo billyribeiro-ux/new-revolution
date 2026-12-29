@@ -1,5 +1,6 @@
 <!-- src/routes/store/indicators/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { resolve } from '$app/paths';
 	import { scrollToSection } from '#lib/utils/scroll.ts';
@@ -31,7 +32,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	const comparisonRows: ComparisonRow[] = [
@@ -227,7 +228,7 @@
 						>
 							Browse Popular Indicators ↓
 						</button>
-						<a href={resolve('/store/scanners' as '/')} class="btn btn--outline">
+						<a href={resolve('/store/scanners')} class="btn btn--outline">
 							Explore Live Market Scanners →
 						</a>
 					</div>
@@ -267,7 +268,7 @@
 							<dd>
 								Works seamlessly on 1-minute scalping charts, multi-day swing charts for working
 								professionals, and affordable options setups in our
-								<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+								<a href={resolve('/live-trading-rooms/small-accounts-room')}>
 									Small Accounts Room
 								</a>.
 							</dd>
@@ -277,9 +278,7 @@
 							<dd>
 								Every indicator includes complete installation guides, strategy training, and live
 								daily demonstration inside our
-								<a href={resolve('/live-trading-rooms/day-trading-room' as '/')}>
-									Live Trading Rooms
-								</a>.
+								<a href={resolve('/live-trading-rooms/day-trading-room')}>Live Trading Rooms</a>.
 							</dd>
 						</div>
 					</dl>
@@ -340,12 +339,10 @@
 					<button type="button" class="btn btn--solid" onclick={showAllIndicators}>
 						See All Indicators ({indicatorsCatalog.length})
 					</button>
-					<a href={resolve('/store/scanners' as '/')} class="btn btn--outline">
+					<a href={resolve('/store/scanners')} class="btn btn--outline">
 						Explore Institutional Scanners →
 					</a>
-					<a href={resolve('/store/courses' as '/')} class="btn btn--outline">
-						Explore Trading Courses →
-					</a>
+					<a href={resolve('/store/courses')} class="btn btn--outline">Explore Trading Courses →</a>
 				</div>
 			</div>
 		</section>
@@ -491,9 +488,9 @@
 									Our custom indicators are built for <strong>ThinkorSwim (thinkScript)</strong> and
 									<strong>TradingView</strong>. They work across all liquid US stocks, sector and
 									index ETFs (see our free
-									<a href={resolve('/resources/etf-stocks-list' as '/')}>ETF Stocks List</a>
+									<a href={resolve('/resources/etf-stocks-list')}>ETF Stocks List</a>
 									and
-									<a href={resolve('/resources/stock-indexes-list' as '/')}>Stock Indexes List</a>),
+									<a href={resolve('/resources/stock-indexes-list')}>Stock Indexes List</a>),
 									SPX/NDX index charts, and options contracts on intraday, daily, and weekly
 									timeframes.
 								</p>
@@ -501,15 +498,13 @@
 								<p class="faq-item__answer">
 									Yes. Because our indicators plot objective entry triggers and tight structural
 									stop-loss invalidation levels, they are ideal both for
-									<a href={resolve('/live-trading-rooms/small-accounts-room' as '/')}>
+									<a href={resolve('/live-trading-rooms/small-accounts-room')}>
 										Small Accounts Room ($500+)
 									</a>
 									traders who need strict risk caps and for 9-to-5 working professionals in our
-									<a href={resolve('/live-trading-rooms/swing-trading-room' as '/')}>
-										Swing Trading Room
-									</a>
+									<a href={resolve('/live-trading-rooms/swing-trading-room')}>Swing Trading Room</a>
 									and
-									<a href={resolve('/alert-services/sunday-alpha-protocol' as '/')}>
+									<a href={resolve('/alert-services/sunday-alpha-protocol')}>
 										Sunday Alpha Protocol
 									</a>
 									alert tier.
@@ -517,12 +512,12 @@
 							{:else}
 								<p class="faq-item__answer">
 									Our
-									<a href={resolve('/store/scanners' as '/')}>Institutional Scanners</a>
+									<a href={resolve('/store/scanners')}>Institutional Scanners</a>
 									automatically scan the entire market in real time to find tickers triggering our
 									indicator conditions (such as Multi-Timeframe Squeezes or Liquidity Sweeps), while
 									our
-									<a href={resolve('/store/courses' as '/')}>Trading Courses</a> teach you the
-									complete Goldman Sachs-mentored execution rules behind every setup.
+									<a href={resolve('/store/courses')}>Trading Courses</a> teach you the complete
+									Goldman Sachs-mentored execution rules behind every setup.
 								</p>
 							{/if}
 						</details>
@@ -556,7 +551,7 @@
 									<h3 class="room-cta-card__title">{room.title}</h3>
 									<p class="room-cta-card__desc">{room.description}</p>
 								</div>
-								<a href={resolve(room.href as '/')} class="btn btn--solid btn--full">
+								<a href={resolveSiteLink(room.href)} class="btn btn--solid btn--full">
 									{room.ctaLabel}
 								</a>
 							</article>

@@ -1,3 +1,4 @@
+import type { SiteHref } from '#lib/links.ts';
 /**
  * Static content for /resources/etf-stocks-list.
  * Lives outside the component so it is created once per module (not once per page instance) and so the
@@ -59,7 +60,7 @@ export interface RoomCta {
 	title: string;
 	description: string;
 	ctaLabel: string;
-	href: string;
+	href: SiteHref;
 }
 
 /* ===========================================================================

@@ -106,23 +106,21 @@
 			.attr('opacity', 0.8);
 	}
 
+	let first = true;
 	function chart(svgEl: SVGSVGElement) {
-		let first = true;
-		$effect(() => {
-			// Read every input now. Values read inside the setTimeout below are not
-			// tracked, so after the first redraw only `data` was a dependency and
-			// later color or size changes were ignored.
-			const inputs = { data: [...data], color, width, height, strokeWidth, gradientOpacity };
-			if (first) {
-				first = false;
-				render(svgEl, inputs);
-				return;
-			}
-			// Debounce re-renders to prevent visual thrashing from rapid updates.
-			// Inner $effect cleanup cancels the pending timer on dep change or unmount.
-			const t = setTimeout(() => render(svgEl, inputs), 50);
-			return () => clearTimeout(t);
-		});
+		// Read every input now. Values read inside the setTimeout below are not
+		// tracked, so after the first redraw only `data` was a dependency and
+		// later color or size changes were ignored.
+		const inputs = { data: [...data], color, width, height, strokeWidth, gradientOpacity };
+		if (first) {
+			first = false;
+			render(svgEl, inputs);
+			return;
+		}
+		// Debounce re-renders to prevent visual thrashing from rapid updates.
+		// Attachment cleanup cancels the pending timer on dep change or unmount.
+		const t = setTimeout(() => render(svgEl, inputs), 50);
+		return () => clearTimeout(t);
 	}
 </script>
 

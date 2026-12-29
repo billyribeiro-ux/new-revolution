@@ -1,5 +1,6 @@
 <!-- src/routes/store/indicators/[slug]/+page.svelte -->
 <script lang="ts">
+	import { resolveSiteLink, type SiteHref } from '#lib/links.ts';
 	import { BRAND } from '#lib/config/brand.ts';
 	import { CONCEPT_PREVIEW, openConceptOffer } from '#lib/shared/development-status.ts';
 	import { resolve } from '$app/paths';
@@ -44,7 +45,7 @@
 		title: string;
 		description: string;
 		ctaLabel: string;
-		href: string;
+		href: SiteHref;
 	}
 
 	/* ===========================================================================
@@ -256,7 +257,7 @@
 						<li aria-hidden="true">
 							<CaretRightIcon size={12} weight="bold" />
 						</li>
-						<li><a href={resolve('/store/indicators' as '/')}>Trading Indicators</a></li>
+						<li><a href={resolve('/store/indicators')}>Trading Indicators</a></li>
 						<li aria-hidden="true">
 							<CaretRightIcon size={12} weight="bold" />
 						</li>
@@ -923,7 +924,7 @@
 							If you would like to speak with our team about how this indicator system fits your
 							platform or account size, call <strong>{indicatorConfig.supportPhone}</strong>, email
 							<a href={`mailto:${indicatorConfig.supportEmail}`}>{indicatorConfig.supportEmail}</a>,
-							or <a href={resolve('/contact' as '/')}>contact us online</a>.
+							or <a href={resolve('/contact')}>contact us online</a>.
 						</p>
 					</div>
 				</div>
@@ -954,7 +955,7 @@
 										<h3 class="room-cta-card__title">{card.title}</h3>
 										<p class="room-cta-card__desc">{card.description}</p>
 									</div>
-									<a href={resolve(card.href as '/')} class="btn btn--solid btn--full">
+									<a href={resolveSiteLink(card.href)} class="btn btn--solid btn--full">
 										{card.ctaLabel}
 									</a>
 								</article>

@@ -9,7 +9,7 @@ import { svelteLintRules } from './svelte-lint-rules.mjs';
 
 describe('package manager enforcement without runtime ambiguity', () => {
 	it('accepts pnpm and rejects other or missing installer agents', () => {
-		expect(() => requirePnpm('pnpm/12.30.1 node/v26.15.1 darwin arm64')).not.toThrow();
+		expect(() => requirePnpm('pnpm/12.31.0 node/v26.15.1 darwin arm64')).not.toThrow();
 		for (const agent of ['npm/11.0.0', 'yarn/4.0.0', 'bun/1.4.0', undefined]) {
 			expect(() => requirePnpm(agent)).toThrow('requires pnpm');
 		}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { resolveSiteLink } from '#lib/links.ts';
 	import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
 	import EnvelopeIcon from 'phosphor-svelte/lib/EnvelopeIcon';
 	import HeadsetIcon from 'phosphor-svelte/lib/HeadsetIcon';
@@ -53,7 +53,7 @@
 			<li>
 				<a
 					class="btn btn-primary"
-					href={resolve(contactHref as '/')}
+					href={resolveSiteLink(contactHref)}
 					onclick={(e) => onPreviewNavigate?.(contactHref, 'footer', e)}
 				>
 					<EnvelopeIcon size={18} weight="bold" aria-hidden="true" />
